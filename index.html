@@ -750,6 +750,36 @@
   @keyframes dustp{0%,10%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:translateX(30px) scale(1)}100%{opacity:0;transform:translateX(90px) scale(1.4)}}
   @keyframes lwinp{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
   .spinbox h2{font-size:clamp(19px,5.3vw,25px);white-space:nowrap;padding:0 34px}
+  /* ---- düello davet ekranları ---- */
+  #ovInvite{background:radial-gradient(circle at 50% 42%,#3b1478f5 0%,#0b0420fa 70%)}
+  .ivx{position:relative;width:min(340px,90vw);text-align:center;color:#fff;animation:ivPop .45s cubic-bezier(.2,1.4,.4,1)}
+  .ivx .rays{position:absolute;left:50%;top:118px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:repeating-conic-gradient(#ffd16626 0 10deg,#0000 10deg 20deg);animation:ivSpin 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 18%,#0000 62%);mask:radial-gradient(circle,#000 18%,#0000 62%);pointer-events:none}
+  .ivx .ttl{position:relative;display:inline-block;font-weight:900;font-size:15px;letter-spacing:3px;padding:7px 18px;border-radius:999px;background:#e63946;box-shadow:0 4px 0 #8f1420;margin-bottom:22px}
+  .ivx .vs{position:relative;display:flex;align-items:center;justify-content:center;gap:14px}
+  .ivx .pl{display:flex;flex-direction:column;align-items:center;gap:8px;width:108px}
+  .ivx .pl .avatar{width:92px;height:92px;font-size:38px;box-shadow:0 0 0 4px #ffd166,0 0 28px #ffd16699}
+  .ivx .pl.me .avatar{box-shadow:0 0 0 4px #4cc9f0,0 0 28px #4cc9f099}
+  .ivx .pl b{font-size:15px;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ivx .vsb{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#f2a100);color:#5a1d00;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #a35f00,0 0 24px #ffd166aa;animation:ivBeat 1.1s ease-in-out infinite;margin-bottom:26px}
+  .ivx .msg{position:relative;font-size:17px;font-weight:700;margin:20px 0 4px;line-height:1.35}
+  .ivx .sub{position:relative;font-size:13px;color:#cdbcff;margin-bottom:20px}
+  .ivx .acc{position:relative;width:100%;height:62px;border:0;border-radius:20px;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(180deg,#3ee08f,#12a85a);box-shadow:inset 0 3px 0 #fff6,0 6px 0 #0b6b39,0 12px 24px #0008;animation:ivPulse 1.4s ease-in-out infinite}
+  .ivx .rej{position:relative;margin-top:14px;background:none;border:0;color:#bfb2e6;font-size:15px;font-weight:700;text-decoration:underline;padding:8px 16px}
+  .ivwait{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 18px}
+  .ivwait .pl{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;position:relative}
+  .ivwait .avatar{width:74px;height:74px;font-size:30px;box-shadow:0 0 0 3px #4cc9f0}
+  .ivwait .pl.fr .avatar{box-shadow:0 0 0 3px #ffd166}
+  .ivwait .pl.fr::before,.ivwait .pl.fr::after{content:"";position:absolute;left:50%;top:37px;width:74px;height:74px;margin:-37px 0 0 -37px;box-sizing:border-box;border-radius:50%;border:3px solid #ffd166;animation:ivRing 1.8s ease-out infinite;pointer-events:none}
+  .ivwait .pl.fr::after{animation-delay:.9s}
+  .ivwait b{font-size:13px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ivwait .vsb{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#f2a100);color:#5a1d00;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #a35f00;margin-bottom:22px;animation:ivBeat 1.1s ease-in-out infinite}
+  .ivdots span{display:inline-block;animation:ivDot 1.2s infinite}.ivdots span:nth-child(2){animation-delay:.2s}.ivdots span:nth-child(3){animation-delay:.4s}
+  @keyframes ivSpin{to{transform:rotate(360deg)}}
+  @keyframes ivPop{from{transform:scale(.6);opacity:0}}
+  @keyframes ivBeat{50%{transform:scale(1.12)}}
+  @keyframes ivPulse{50%{transform:scale(1.04)}}
+  @keyframes ivRing{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+  @keyframes ivDot{0%,60%,100%{opacity:.2}30%{opacity:1}}
 </style>
 </head>
 <body>
@@ -857,11 +887,18 @@
     <div id="frReqList"></div>
     <button id="frReqClose" style="margin-top:10px;width:100%;background:#dee2e6">Kapat</button>
   </div></div>
-  <div class="overlay hidden" id="ovInvite"><div class="box shop" style="text-align:center">
-    <div class="avatar" id="invAv" style="width:72px;height:72px;margin:0 auto 8px;font-size:30px">?</div>
-    <h2 style="margin:4px 0">⚔️ Düello Daveti</h2>
-    <div style="font-size:16px"><b id="invName"></b> seni düelloya çağırıyor!</div>
-    <div style="display:flex;gap:10px;margin-top:14px"><button id="invNo" style="flex:1;background:#dee2e6">Reddet</button><button id="invYes" style="flex:1;background:#2a9d8f;color:#fff">Kabul Et</button></div>
+  <div class="overlay hidden" id="ovInvite"><div class="ivx">
+    <div class="rays"></div>
+    <div class="ttl">⚔️ DÜELLO DAVETİ</div>
+    <div class="vs">
+      <div class="pl"><div class="avatar" id="invAv">?</div><b id="invName2"></b></div>
+      <div class="vsb">VS</div>
+      <div class="pl me"><div class="avatar" id="invMe">?</div><b>Sen</b></div>
+    </div>
+    <div class="msg"><b id="invName" style="color:#ffd166"></b> seni düelloya çağırıyor!</div>
+    <div class="sub">Kabul et, kim daha çok bilecek görelim 🔥</div>
+    <button class="acc" id="invYes">⚔️ Kabul Et</button>
+    <button class="rej" id="invNo">Şimdi değil</button>
   </div></div>
   <div class="overlay hidden" id="ovReport"><div class="box shop">
     <h2>🚩 Şikayet Et / Engelle</h2>
@@ -1033,6 +1070,7 @@
         <div class="dcatpill hidden" id="dWaitCat"></div>
         <div class="dnote" id="dWaitNote">Oda kodunu arkadaşına gönder</div>
         <div class="dcodebig" id="dWaitCode">----</div>
+        <div class="ivwait hidden" id="dInvVs"><div class="pl"><div class="avatar" id="dInvMe">?</div><b>Sen</b></div><div class="vsb">VS</div><div class="pl fr"><div class="avatar" id="dInvFr">?</div><b id="dInvFrN"></b></div></div>
         <div id="dWaitLogo"></div>
         <div style="font-weight:700" id="dWaitTitle">Rakip bekleniyor…</div>
         <div id="dNoOpp" class="hidden" style="margin-top:14px;padding:14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1c">
@@ -1790,7 +1828,7 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="110";
+const APP_VER="111";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
@@ -2259,6 +2297,7 @@ function drawRank(box,rows,rc,wkEmpty){
 // ---------- oda ----------
 function rcode(){ const a="ABCDEFGHJKLMNPRSTUVYZ23456789"; let s=""; for(let i=0;i<4;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
 async function joinRoom(code,asHost){
+  try{ $("dInvVs").classList.add("hidden"); $("dWaitLogo").classList.remove("hidden"); }catch(e){}
   if(!hasLife()){ toast("Canın kalmadı — reklam izle ya da sınırsız can al"); openLife(); return; }
   saveProfile();
   let r; try{ r=await D.room.join("duel-"+code.toLowerCase()); }catch(e){ toast("Odaya bağlanılamadı"); return; }
@@ -2372,7 +2411,8 @@ let frDelAsk=0; function confirmDel(n){ const now=Date.now(); if(now-frDelAsk<25
 async function inviteFriend(uid){ if(banOut()) return; if(!D.room||!window.firebase){ toast("Online bağlantı yok, birazdan tekrar dene"); return; }
   if(!$("dName").value.trim()){ toast("Önce adını yaz"); $("dName").focus(); return; } if(!nameOk()) return;
   needEula(async()=>{ const f=frMap()[uid]||{n:"Arkadaşın"}; D.quick=false; D.retries=0; const code=rcode();
-    await joinRoom(code,true); $("dWaitTitle").textContent=`${f.n} bekleniyor…`; $("dWaitNote").textContent="Davet gönderildi. Arkadaşın kabul edince maç başlayacak."; $("dWaitCode").style.display="";
+    await joinRoom(code,true); try{ setAv($("dInvMe"),myName(),myPh()); setAv($("dInvFr"),f.n,okPh(f.ph)?f.ph:""); $("dInvFrN").textContent=cleanName(f.n); $("dInvVs").classList.remove("hidden"); $("dWaitLogo").classList.add("hidden"); }catch(e){}
+    $("dWaitTitle").innerHTML=`${esc(cleanName(f.n))} bekleniyor<span class="ivdots"><span>.</span><span>.</span><span>.</span></span>`; $("dWaitNote").textContent="Davet gönderildi. Arkadaşın kabul edince maç başlayacak."; $("dWaitCode").style.display="none";
     try{ await firebase.database().ref(`invites/${uid}/${D.uid}`).set({n:myName(),ph:myPh()&&myPh().length<9000?myPh():"",code,t:Date.now()}); }catch(e){ toast("Davet gönderilemedi"); }
     pushSend(uid,"invite",{code}); if(!(await frIsOnline(uid))) $("dWaitNote").textContent="Arkadaşın şu an çevrimdışı; telefonuna bildirim gönderildi. Kabul edince maç başlayacak."; }); }
 // gelen davetleri dinle
@@ -2380,7 +2420,7 @@ function listenInvites(){ if(D.invL||!(D.uid&&window.firebase)) return; D.invL=t
   ref.on("child_added",sn=>{ const v=sn.val()||{}, from=sn.key; sn.ref.remove().catch(()=>{});
     if(!v.code||Date.now()-(v.t||0)>600000||isBlocked(from)) return;
     if(D.g&&(D.g.status==="play"||D.g.status==="intro")) return; // maçtayken davet gösterme
-    D.inv={from,...v}; setAv($("invAv"),v.n,okPh(v.ph)?v.ph:""); $("invName").textContent=cleanName(v.n||"Arkadaşın"); $("ovInvite").classList.remove("hidden"); try{ beep([[660,.1],[880,.15]]); haptic("turn"); }catch(e){} }); }
+    D.inv={from,...v}; setAv($("invAv"),v.n,okPh(v.ph)?v.ph:""); $("invName").textContent=$("invName2").textContent=cleanName(v.n||"Arkadaşın"); setAv($("invMe"),myName(),myPh()); $("ovInvite").classList.remove("hidden"); try{ beep([[660,.1],[880,.15]]); haptic("turn"); }catch(e){} }); }
 $("invNo").onclick=()=>{ $("ovInvite").classList.add("hidden"); D.inv=null; };
 $("invYes").onclick=()=>{ const v=D.inv; $("ovInvite").classList.add("hidden"); D.inv=null; if(!v) return; if(banOut()) return;
   const go=async()=>{ if($("duel").classList.contains("hidden")){ try{ hideHome(); }catch(e){} await openDuel(); }
