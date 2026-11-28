@@ -1673,6 +1673,9 @@ function haptic(kind){ if(!vibOn) return; const H=hapt();
   if(H){ try{ if(kind==="turn"){ H.impact({style:"MEDIUM"}); setTimeout(()=>{ try{ H.impact({style:"LIGHT"}); }catch(e){} },120); }
     else if(kind==="success") H.notification({type:"SUCCESS"}); else if(kind==="error") H.notification({type:"ERROR"}); else if(kind==="heavy") H.impact({style:"HEAVY"}); else H.impact({style:"LIGHT"}); }catch(e){} return; }
   if(navigator.vibrate) try{ navigator.vibrate(kind==="turn"?[40,60,40]:kind==="heavy"?200:kind==="success"?[60,40,60]:kind==="error"?[40,40,40]:25); }catch(e){} }
+function bigBuzz(){ if(!vibOn) return; const H=hapt(); // gerçek telefon titreşimi (iPhone'da sistem titreşimi)
+  if(H){ try{ H.vibrate({duration:350}); setTimeout(()=>{ try{ H.impact({style:"HEAVY"}); }catch(e){} },450); setTimeout(()=>{ try{ H.impact({style:"HEAVY"}); }catch(e){} },600); }catch(e){} return; }
+  if(navigator.vibrate) try{ navigator.vibrate([300,100,120,60,120]); }catch(e){} }
 function buzz(ms){ if(!vibOn) return; const H=hapt();
   if(H){ const tot=Array.isArray(ms)?ms.reduce((a,b)=>a+b,0):ms; haptic(Array.isArray(ms)&&ms.length>=3?(tot>200?"success":"error"):tot>=200?"heavy":"light"); return; }
   if(navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
@@ -1847,7 +1850,7 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="113";
+const APP_VER="114";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
@@ -2558,7 +2561,7 @@ function renderIntro(s){
   const g=D.g, me=myIdx(), op=1-me, A=g.players[me]||{}, B0=g.players[op]||{}, B={...B0,...vis(B0)};
   if(D.mode==="online" && isBlocked(B0.uid) && !D.blkLeft){ D.blkLeft=true; toast("🚫 Engellediğin bir oyuncuyla eşleştin, yeni rakip aranıyor"); setTimeout(()=>{ leaveDuel(); dShow("dLobby"); D.blkLeft=false; quickMatch(); },300); return; }
   if(D.mode==="online") checkOpp(B0); $("iReport").style.display= D.mode==="online"&&B0.uid&&!store.get("rep_"+B0.uid,0) ? "" : "none";
-  if(!D.introShown){ D.introShown=true; D.introEnd=Date.now()+((s&&s.left)||4000); SFX.win&&beep([[523,.1],[659,.1],[784,.18]]); }
+  if(!D.introShown){ D.introShown=true; D.introEnd=Date.now()+((s&&s.left)||4000); SFX.win&&beep([[523,.1],[659,.1],[784,.18]]); try{ bigBuzz(); }catch(e){} D.icLast=0; }
   dShow("dIntro");
   setAv($("iaA"),A.name,A.ph); setAv($("iaB"),B.name,B.ph);
   $("inA").textContent=A.name||"Sen"; $("inB").textContent=B.name||"Rakip";
@@ -2566,7 +2569,7 @@ function renderIntro(s){
   const rec=p=> D.mode==="bot"&&p===B0 ? "🤖 Antrenman botu" : `🏆 ${p.w||0} G · 💔 ${p.l||0} M`;
   $("isA").textContent=rec(A); $("isB").textContent=rec(B0);
   $("ilA").innerHTML=lvHTML(A.w); $("ilB").innerHTML=lvHTML(B0.w);
-  clearInterval(D.tick); const t=()=>{ $("iCount").textContent=Math.max(1,Math.ceil((D.introEnd-Date.now())/1000)); }; t(); D.tick=setInterval(t,200);
+  clearInterval(D.tick); const t=()=>{ const n=Math.max(1,Math.ceil((D.introEnd-Date.now())/1000)); $("iCount").textContent=n; if(D.icLast&&n!==D.icLast){ try{ haptic(n===1?"heavy":"light"); }catch(e){} } D.icLast=n; }; t(); D.tick=setInterval(t,200);
 }
 function startTurn(i){
   const g=D.g; g.status="play"; g.turn=i; g.v++; D.endAt=Date.now()+15000;
