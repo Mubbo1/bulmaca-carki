@@ -239,7 +239,7 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       android_signing:
-        - bulmaca_keystore
+        - cube_keystore
       node: 22
       java: 21
     scripts:
