@@ -28,7 +28,7 @@ workflows:
         XCODE_WORKSPACE: ios/App/App.xcworkspace
         XCODE_SCHEME: App
       node: 22
-      xcode: latest
+      xcode: 26.6
       cocoapods: default
     scripts:
       - name: Paketleri kur
@@ -123,7 +123,7 @@ workflows:
         XCODE_WORKSPACE: ios/App/App.xcworkspace
         XCODE_SCHEME: App
       node: 22
-      xcode: latest
+      xcode: 26.6
       cocoapods: default
     scripts:
       - name: Paketleri kur
