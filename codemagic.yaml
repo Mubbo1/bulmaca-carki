@@ -281,7 +281,12 @@ workflows:
               buildTypes {''',1)
               s=s.replace('release {\n            minifyEnabled','release {\n            signingConfig signingConfigs.release\n            minifyEnabled',1)
           s=s.replace('versionCode 1','versionCode '+__import__('os').environ.get('BUILD_NUMBER','1'))
+          import re
+          s=re.sub(r'versionName\s+"[^"]*"','versionName "1.0.6"',s)
           open(p,'w').write(s); print('imza hazır')
+          v='android/variables.gradle'; t=open(v).read()
+          t=re.sub(r'minSdkVersion\s*=\s*\d+','minSdkVersion = 24',t)
+          open(v,'w').write(t); print('minSdk 24')
           PY
       - name: Android paketini oluştur
         script: |
