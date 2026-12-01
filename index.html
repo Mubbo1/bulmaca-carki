@@ -334,6 +334,23 @@
   .wkprize>*:not(.wrays):not(.confetti):not(.xclose){position:relative;z-index:2}
   .wkprize .xclose,.updbox .xclose,.netbox .xclose{z-index:6}
   .netbox{text-align:center;padding:24px 18px}
+  .wkp{--g1:#ffd166;--g2:#f4a261;text-align:center;position:relative;overflow:hidden;padding:26px 18px 18px!important;background:radial-gradient(circle at 50% 18%,#5b2a86 0%,#2b1055 55%,#14082e 100%)!important;color:#fff!important;border:3px solid var(--g1)}
+  .wkp>*:not(.wkrays):not(.confetti):not(.xclose){position:relative;z-index:2}
+  .wkp .xclose{z-index:6;background:#ffffff22!important;color:#fff!important}
+  .wkrays{position:absolute;left:50%;top:-150px;width:440px;height:440px;margin-left:-220px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--g1) 22%,transparent) 0 9deg,transparent 9deg 18deg);animation:spin 18s linear infinite}
+  .wkmedal{font-size:96px;line-height:1;filter:drop-shadow(0 0 18px var(--g1));animation:ubob 1.8s ease-in-out infinite}
+  .wkcongr{font-size:40px;font-weight:900;letter-spacing:1px;margin-top:6px;background:linear-gradient(180deg,#fff7d1,var(--g1) 55%,var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0006)}
+  .wkrank{font-size:25px;font-weight:800;margin-top:2px}
+  .wkrank b{color:var(--g1);font-weight:900}
+  .wkinfo{font-size:15px;color:#e9dcff;margin-top:8px}
+  .wkgift{display:inline-flex;flex-direction:column;align-items:center;margin:16px auto 4px;padding:10px 30px;border-radius:20px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#3a2500;box-shadow:0 8px 22px #0007}
+  .wkgift small{font-size:12px;font-weight:900;letter-spacing:2px;opacity:.75}
+  .wkgift span{font-size:40px;font-weight:900;line-height:1.1}
+  .wkadded{font-size:15px;font-weight:700;color:#b8f2d0}
+  #wkPrizeOk{background:linear-gradient(135deg,#43d9ad,#1b8a6b)!important;color:#fff!important;font-size:22px!important;margin-top:14px!important}
+  .wkp.r2{--g1:#e8eef5;--g2:#9fb3c8}
+  .wkp.r3{--g1:#ffb27a;--g2:#c8692c}
+  .wkp.r4,.wkp.r5{--g1:#7ee8fa;--g2:#4facfe}
   .updbox{text-align:center;padding:24px 18px 16px;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#fff3d6)!important}
   .updbox>*:not(.wrays):not(.xclose){position:relative;z-index:2}
   .updbox h2{margin:12px 0 2px;font-size:27px;color:#1b262c}
@@ -1023,13 +1040,15 @@
     <button class="gold" id="netRetry" style="background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500">🔄 Tekrar Dene</button>
   </div></div>
 
-  <div class="overlay hidden" id="ovWkPrize"><div class="box xbox wkprize"><button class="xclose" id="wkPrizeClose" aria-label="Kapat">✕</button>
-    <div class="wrays"></div><div class="confetti" id="wkConf"></div>
-    <div class="big" id="wkPrizeMedal">🏆</div>
-    <h2 id="wkPrizeTitle">Tebrikler! Haftanın birincisi oldun!</h2>
-    <div style="font-size:15px;color:#555;position:relative">Geçen haftanın düello sıralamasını <b><span id="wkPrizeRank">1</span>. sırada</b> bitirdin.</div>
-    <div class="amt" style="color:#3a2500"><span id="wkPrizeWhat">15 💎</span> hesabına eklendi</div>
-    <button class="gold" id="wkPrizeOk" style="background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500">Harika!</button>
+  <div class="overlay hidden" id="ovWkPrize"><div class="box xbox wkp" id="wkpBox"><button class="xclose" id="wkPrizeClose" aria-label="Kapat">✕</button>
+    <div class="wkrays"></div><div class="confetti" id="wkConf"></div>
+    <div class="wkmedal" id="wkPrizeMedal">🥇</div>
+    <div class="wkcongr">TEBRİKLER!</div>
+    <div class="wkrank">Haftanın <b id="wkPrizeOrd">BİRİNCİSİ</b> oldun</div>
+    <div class="wkinfo">Geçen haftanın düello sıralamasını <b><span id="wkPrizeRank">1</span>. sırada</b> bitirdin</div>
+    <div class="wkgift"><small>ÖDÜLÜN</small><span id="wkPrizeWhat">25 💎</span></div>
+    <div class="wkadded">hesabına eklendi ✓</div>
+    <button id="wkPrizeOk">Harika! 🎉</button>
   </div></div>
 
   <div class="overlay hidden" id="ovHelp"><div class="box setbox xbox helpbox"><button class="xclose" id="helpClose" aria-label="Kapat">✕</button>
@@ -2480,7 +2499,8 @@ function weekMonday(t){ const d=new Date(t||Date.now()); const off=(d.getUTCDay(
 const wkey=t=>"wk_"+weekMonday(t).toISOString().slice(0,10).replace(/-/g,"_");
 const WK_PRIZE=[["gem",25],["gem",20],["gem",15],["coin",1000],["coin",500]];
 const wkPrizeTxt=i=>{ const p=WK_PRIZE[i]; return p? `${p[1].toLocaleString("tr-TR")} ${p[0]==="gem"?"💎":"🪙"}`:""; };
-const wkOrd=n=>["birincisi","ikincisi","üçüncüsü","dördüncüsü","beşincisi"][n-1]||"";
+const wkOrd=n=>["BİRİNCİSİ","İKİNCİSİ","ÜÇÜNCÜSÜ","DÖRDÜNCÜSÜ","BEŞİNCİSİ"][n-1]||"";
+function wkShow(i){ $("wkpBox").className="box xbox wkp r"+(i+1); $("wkPrizeMedal").textContent=["🥇","🥈","🥉","🏅","🏅"][i]; $("wkPrizeOrd").textContent=wkOrd(i+1); $("wkPrizeRank").textContent=i+1; $("wkPrizeWhat").textContent="+"+wkPrizeTxt(i); }
 function wkLeft(){ const end=weekMonday().getTime()+7*864e5, ms=Math.max(0,end-Date.now());
   const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return d?`${d} gün ${h} saat`:`${h} saat`; }
 let wkWins=store.get("wkWins",{});
@@ -2499,7 +2519,7 @@ async function claimWeekly(){
     const i=top.findIndex(d=>d.id===D.uid);
     if(i<0) return;
     const pz=WK_PRIZE[i]; if(pz[0]==="gem") setGems(gems+pz[1]); else addCoins(pz[1]);
-    $("wkPrizeMedal").textContent=["🥇","🥈","🥉","🏅","🏅"][i]; $("wkPrizeTitle").textContent=`Tebrikler! Haftanın ${wkOrd(i+1)} oldun!`; $("wkPrizeRank").textContent=i+1; $("wkPrizeWhat").textContent=wkPrizeTxt(i);
+    wkShow(i);
     try{ confetti($("wkConf"),24); }catch(e){}
     $("ovWkPrize").classList.remove("hidden");
     setTimeout(()=>{ try{ applause(); }catch(e){} },300);
