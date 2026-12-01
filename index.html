@@ -181,6 +181,7 @@
   .ccard .rk span{background:#0003;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
 
   .winbox{position:relative;overflow:hidden;padding-top:18px}
+  .wclose{position:absolute;top:10px;right:10px;z-index:5;width:36px!important;height:36px;margin:0!important;padding:0!important;border-radius:50%!important;background:#0000000f!important;color:#1b262c!important;font-size:18px!important;line-height:36px}
   .wrays{position:absolute;left:50%;top:-120px;width:360px;height:360px;margin-left:-180px;background:repeating-conic-gradient(#ffb70322 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 20s linear infinite;pointer-events:none}
   .wstars{position:relative;display:flex;justify-content:center;gap:4px;font-size:44px;height:58px;align-items:flex-end}
   .wstars span{opacity:.18;filter:grayscale(1);transform:scale(.6);transition:all .35s cubic-bezier(.3,1.8,.5,1)}
@@ -329,9 +330,30 @@
   .rk .prz{flex:none;background:#0004;border:1px solid #ffffff33;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:800;color:#ffe9a8;white-space:nowrap}
   .rk .wl small{font-size:11px;opacity:.8}
   .rk.top .nm{min-width:54px}
-  .wkprize{text-align:center;padding:22px 18px}
+  .wkprize{text-align:center;padding:22px 18px;position:relative;overflow:hidden}
+  .wkprize>*:not(.wrays):not(.confetti):not(.xclose){position:relative;z-index:2}
+  .wkprize .xclose,.updbox .xclose,.netbox .xclose{z-index:6}
+  .netbox{text-align:center;padding:24px 18px}
+  .updbox{text-align:center;padding:24px 18px 16px;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#fff3d6)!important}
+  .updbox>*:not(.wrays):not(.xclose){position:relative;z-index:2}
+  .updbox h2{margin:12px 0 2px;font-size:27px;color:#1b262c}
+  .uicon{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:28px;background:linear-gradient(135deg,#8e2de2,#4a00e0);font-size:52px;box-shadow:0 10px 24px #4a00e055;animation:ubob 1.6s ease-in-out infinite}
+  .uicon span{position:absolute;top:-8px;right:-14px;background:#e63946;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:3px 8px;box-shadow:0 2px 6px #0004;letter-spacing:1px}
+  @keyframes ubob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+  .usub{font-size:15px;color:#6c5a2b}
+  .ulist{list-style:none;padding:0;margin:14px 0 4px;text-align:left;display:flex;flex-direction:column;gap:7px}
+  .ulist li{background:#fff;border-radius:12px;padding:8px 12px;font-size:15px;font-weight:700;color:#1b262c;box-shadow:0 2px 6px #0001}
+  #updGo{background:linear-gradient(135deg,#43d9ad,#1b8a6b)!important;color:#fff!important;font-size:21px;box-shadow:0 6px 16px #1b8a6b55}
+  .ulater{background:none!important;color:#8a7b55!important;font-size:15px!important;margin-top:4px!important;padding:6px!important}
+  .netbox h2{margin:10px 0 6px}
+  .nicon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#e9ecef,#ced4da);font-size:44px}
+  .nicon span{position:absolute;right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;background:#e63946;color:#fff;font-size:17px;font-weight:900;line-height:30px;box-shadow:0 2px 6px #0004}
   .wkprize .big{font-size:54px;line-height:1}
   .wkprize h2{margin:8px 0 4px;color:#ffd75e}
+  #ovWkPrize .wkprize{background:linear-gradient(180deg,#ffffff,#fff1c9)!important}
+  #ovWkPrize .wkprize h2{color:#7a4a00;font-size:25px;line-height:1.15}
+  #ovWkPrize .wkprize .big{font-size:64px}
+  #ovWkPrize .wkprize .amt{color:#3a2500}
   .wkprize .amt{font-size:26px;font-weight:900;margin:10px 0;color:#fff}
   .vs{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .vp{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:16px;background:#0004;border:2px solid transparent;transition:all .25s}
@@ -871,6 +893,7 @@
     <div class="set"><span>💎 Elmas Mağazası</span><button id="btnSetShop" class="mini">Aç</button></div>
     <div class="set"><span>♻️ Satın Alımları Geri Yükle<small>Telefon değiştirdiysen</small></span><button id="btnRestore" class="mini">Yükle</button></div>
     <div class="ssec">Diğer</div>
+    <div class="set hidden" id="admUpdRow"><span>📣 Güncelleme duyurusu<small>Yönetici: tüm oyunculara "Yeni bölümler geldi" bildirimi gönderir</small></span><button id="btnAdmUpd" class="mini" style="background:#8e2de2;color:#fff">Gönder</button></div>
     <div class="set"><span>⭐ Oyunu Puanla<small>Beğendiysen App Store'da yıldız ver, bize çok destek olur</small></span><button id="btnRate" class="mini" style="background:#ffb703;color:#1b262c">Puanla</button></div>
     <div class="set"><span>❓ Yardım & Destek<small>Sık sorulan sorular, bize yaz</small></span><button id="btnHelp" class="mini">Aç</button></div>
     <div class="set"><span>🗑️ Hesabımı Sil<small>Profilin ve tüm oyun verilerin silinir</small></span><button id="btnDelAcc" class="mini" style="background:#e63946;color:#fff">Sil</button></div>
@@ -880,7 +903,7 @@
     <div id="blkBox" class="hidden" style="margin:4px 0 8px"><div id="blkList"></div></div>
     <div class="set"><span>📜 Kullanım Şartları</span><button class="mini" onclick="window.open('https://mubbo1.github.io/bulmaca-carki/kullanim.html','_blank')">Aç</button></div>
     <div class="set"><span>📄 Gizlilik Politikası</span><button class="mini" onclick="window.open('https://mubbo1.github.io/bulmaca-carki/gizlilik.html','_blank')">Aç</button></div>
-    <div class="set"><span>ℹ️ Sürüm</span><span style="color:#888;font-size:15px">1.0.6</span></div>
+    <div class="set"><span>ℹ️ Sürüm</span><span style="color:#888;font-size:15px" id="setVer">1.0.7</span></div>
     <div class="hidden"><button id="btnReset"></button></div>
     <div id="resetAsk" class="hidden" style="margin-top:8px;font-size:15px">Tüm bölümler, altın ve elmaslar sıfırlanacak. Emin misin?
       <div style="display:flex;gap:8px"><button class="danger" id="btnResetYes">Evet, sıfırla</button><button id="btnResetNo" style="background:#dee2e6">Vazgeç</button></div></div>
@@ -888,11 +911,12 @@
   </div></div>
 
   <div class="overlay hidden" id="ovWin"><div class="box winbox">
+    <button class="wclose" id="winClose" aria-label="Kapat">✕</button>
     <div class="wrays"></div><div class="confetti" id="winConf"></div>
     <div class="wstars" id="winStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
     <h2 id="winTitle">Tebrikler! 🎉</h2>
     <div class="wlevel" id="winLevel"></div>
-    <div class="wreward" style="margin-top:10px"><span><i class="gc"></i> +<b id="winCoins">25</b></span></div>
+    <div class="wreward" id="winRew" style="margin-top:10px"><span><i class="gc"></i> +<b id="winCoins">50</b></span></div>
     <div class="wnext" id="winNext"></div>
     <button id="btnNext">Devam Et ▶</button>
   </div></div>
@@ -981,10 +1005,29 @@
     <button id="nfNo" style="background:#dee2e6">Şimdi değil</button>
   </div></div>
 
+  <div class="overlay hidden" id="ovUpd" style="z-index:48"><div class="box xbox updbox"><button class="xclose" id="updClose" aria-label="Kapat">✕</button>
+    <div class="wrays"></div>
+    <div class="uicon">🎁<span>YENİ</span></div>
+    <h2>Yeni bölümler geldi!</h2>
+    <div class="usub">Bulmaca Çarkı <b id="updVer">1.0.7</b> yayında</div>
+    <ul class="ulist" id="updList"></ul>
+    <button class="gold" id="updGo">🚀 Hemen Güncelle</button>
+    <button class="ulater" id="updLater">Daha sonra</button>
+  </div></div>
+
+  <div class="overlay hidden" id="ovNet" style="z-index:47"><div class="box xbox netbox"><button class="xclose" id="netClose" aria-label="Kapat">✕</button>
+    <div class="nicon">📶<span>✕</span></div>
+    <h2>İnternet bağlantısı gerekli</h2>
+    <div style="font-size:15px;color:#555">Online oynamak ve rakip bulmak için internetin açık olmalı. Wi-Fi'yi ya da mobil veriyi açıp tekrar dene.</div>
+    <div style="font-size:13px;color:#2a9d8f;margin-top:8px;font-weight:700">İnternetsiz de bota karşı oynayabilir ve bölümlere devam edebilirsin 🙂</div>
+    <button class="gold" id="netRetry" style="background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500">🔄 Tekrar Dene</button>
+  </div></div>
+
   <div class="overlay hidden" id="ovWkPrize"><div class="box xbox wkprize"><button class="xclose" id="wkPrizeClose" aria-label="Kapat">✕</button>
-    <div class="big">🏆</div>
-    <h2>Haftanın ödülü senin!</h2>
-    <div style="font-size:15px;color:#555">Geçen haftanın düello sıralamasında <b><span id="wkPrizeRank">1</span>. sırada</b> bitirdin.</div>
+    <div class="wrays"></div><div class="confetti" id="wkConf"></div>
+    <div class="big" id="wkPrizeMedal">🏆</div>
+    <h2 id="wkPrizeTitle">Tebrikler! Haftanın birincisi oldun!</h2>
+    <div style="font-size:15px;color:#555;position:relative">Geçen haftanın düello sıralamasını <b><span id="wkPrizeRank">1</span>. sırada</b> bitirdin.</div>
     <div class="amt" style="color:#3a2500"><span id="wkPrizeWhat">15 💎</span> hesabına eklendi</div>
     <button class="gold" id="wkPrizeOk" style="background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500">Harika!</button>
   </div></div>
@@ -1481,7 +1524,15 @@ let gems=store.get("gems",3), infoOpen=store.get(K("info"),{});
 let coins=store.get("coins",50), unlocked=store.get(K("unlocked"),0), lv=Math.min(store.get(K("lv"),0),LEVELS.length-1);
 let L=null, cellMap=new Map(), selWord=-1, letters=[], wheelPos=[];
 
-function startLevel(i){
+let replay=false, rHints=0;
+function startLevel(i,fromMap){
+  // geçilmiş bölüm: haritadan seçildiyse baştan tekrar oynanır (ödül verilmez);
+  // uygulama açılışında ya da "devam"da geçilmiş bölüme takılmadan sıradaki açık bölüme gidilir
+  replay=false;
+  if(store.get(K("done_"+i),false)){
+    if(fromMap){ replay=true; rHints=0; store.set(K("prog_"+i),null); }
+    else { const u=Math.min(unlocked,LEVELS.length-1); if(u!==i && !store.get(K("done_"+u),false)) i=u; else { replay=true; rHints=0; store.set(K("prog_"+i),null); } }
+  }
   lv=i; store.set(K("lv"),lv);
   const def=LEVELS[i];
   const words=def.words.map(w=>w[0]);
@@ -1616,7 +1667,7 @@ function submit(w){
   // sadece seçili sorunun cevabı kabul edilir
   if(selWord>=0 && L.words[selWord] && !L.words[selWord].found && idx!==selWord){ flash("bad",w); SFX.bad(); toast("Bu, bu sorunun cevabı değil 🙂"); return; }
   const fresh=wordCells(L.words[idx]).map(c=>!cellShown(c.x+","+c.y)); const src=lastPath.length===[...w].length?[...lastPath]:null; lastPath=[];
-  L.words[idx].found=true; const odul=TIERS[tierOf(lv)].odul; coins+=odul; store.set("coins",coins); $("coins").textContent=coins;
+  L.words[idx].found=true; if(!replay){ const odul=TIERS[tierOf(lv)].odul; coins+=odul; store.set("coins",coins); $("coins").textContent=coins; }
   flash("good",w); buzz(30);
   autoFound(); saveProg();
   const next=L.words.findIndex(x=>!x.found);
@@ -1631,14 +1682,16 @@ function autoFound(){ let any=false;
   return any; }
 function win(){ { const c=store.get("lvCount",0)+1; store.set("lvCount",c); if(c%3===0) store.set("adDue",1); if(c===8||c===29||c===80) askReview("lv"+c); }
   SFX.win();
-  coins+=25; store.set("coins",coins); $("coins").textContent=coins;
+  if(replay){ winReplay(); return; }
+  coins+=50; store.set("coins",coins); $("coins").textContent=coins;
+  $("winRew").style.display=""; 
   if(lv+1>unlocked){ unlocked=Math.min(lv+1,LEVELS.length-1); store.set(K("unlocked"),unlocked); }
   const last = lv>=LEVELS.length-1;
   const used=store.get(K("hintUsed_"+lv),0), st= used===0?3:used<=2?2:1;
   const T=TIERS[tierOf(Math.min(lv+1,LEVELS.length-1))], rankUp=!last && tierOf(lv+1)!==tierOf(lv);
   $("winTitle").textContent = rankUp ? `${T.emoji} ${T.ad} oldun!` : ["Harika! 🎉","Süpersin! 🎉","Bravo! 🎉","Muhteşem! 🎉"][lv%4];
   $("winLevel").textContent = last ? "Bu yolun sonuna geldin! Yeni seviyeler yakında." : `${lv+2}. seviyeye hoş geldin!`;
-  $("winCoins").textContent = 25;
+  $("winCoins").textContent = 50;
   $("winNext").textContent = last ? "" : `📍 Sıradaki durak: ${placeName(lv+1)}`;
   $("btnNext").textContent = last ? "Baştan Oyna" : "Devam Et ▶";
   const sp=[...document.querySelectorAll("#winStars span")]; sp.forEach(x=>x.classList.remove("on"));
@@ -1655,14 +1708,30 @@ $("btnHint").onclick=()=>{
   let wi = (selWord>=0 && !L.words[selWord].found) ? selWord : L.words.findIndex(w=>!w.found);
   if(wi<0) return;
   const w=L.words[wi]; const cs=wordCells(w).filter(c=>!cellShown(c.x+","+c.y));
-  if(cs.length){ w.revealed.add(cs[0].k); store.set(K("hintUsed_"+lv),store.get(K("hintUsed_"+lv),0)+1); coins-=25; store.set("coins",coins); $("coins").textContent=coins; }
+  if(cs.length){ w.revealed.add(cs[0].k); if(replay) rHints++; else store.set(K("hintUsed_"+lv),store.get(K("hintUsed_"+lv),0)+1); coins-=25; store.set("coins",coins); $("coins").textContent=coins; }
   selWord=wi;
   if(autoFound()){ SFX.ok(); flash("good",w.w); const next=L.words.findIndex(x=>!x.found); saveProg();
     if(next<0){ refreshGrid(); setQuestion(); setTimeout(win,800); return; }
     selWord=next; }
   saveProg(); refreshGrid(); setQuestion();
 };
-$("btnNext").onclick=()=>{ $("ovWin").classList.add("hidden"); const n = lv>=LEVELS.length-1 ? 0 : lv+1; if(n===0){ LEVELS.forEach((_,i)=>store.set(K("prog_"+i),null)); }
+function winReplay(){
+  const old=store.get(K("hintUsed_"+lv),0), oSt=old===0?3:old<=2?2:1, st=rHints===0?3:rHints<=2?2:1;
+  if(st>oSt) store.set(K("hintUsed_"+lv),rHints);
+  const best=Math.max(st,oSt);
+  $("winTitle").textContent = st>oSt ? "Yıldızlarını artırdın! 🎉" : "Tekrar bitirdin! 🎉";
+  $("winLevel").textContent = `${lv+1}. bölümü yeniden tamamladın.`;
+  $("winRew").style.display="none";
+  $("winNext").textContent = "Daha önce geçtiğin bölümlerden altın kazanılmaz.";
+  $("btnNext").textContent = "🗺️ Haritaya Dön";
+  const sp=[...document.querySelectorAll("#winStars span")]; sp.forEach(x=>x.classList.remove("on"));
+  sp.forEach((x,k)=>{ if(k<best) setTimeout(()=>{ x.classList.add("on"); beep([[700+k*200,.12]]); haptic("light"); },450+k*380); });
+  confetti($("winConf"),30);
+  $("ovWin").classList.remove("hidden");
+}
+$("winClose").onclick=()=>{ $("ovWin").classList.add("hidden"); if(replay){ replay=false; startLevel(lv); } openMap(); };
+$("btnNext").onclick=()=>{ $("ovWin").classList.add("hidden");
+  if(replay){ replay=false; startLevel(lv); openMap(); return; } const n = lv>=LEVELS.length-1 ? 0 : lv+1; if(n===0){ LEVELS.forEach((_,i)=>store.set(K("prog_"+i),null)); }
   // her 3 bölümde bir geçiş reklamı
   startLevel(n); if(store.get("adDue",0)){ store.set("adDue",0); setTimeout(()=>{ try{ showInterstitial(()=>{}); }catch(e){} },350); } };
 const ZONES=[
@@ -1673,7 +1742,9 @@ function levelStars(i){ const d=store.get(K("done_"+i),false); if(!d) return 0; 
 function openMap(){
   const inner=$("mapInner"); inner.innerHTML="";
   const W=$("map").clientWidth||375, STEP=96, HEAD=160, PADB=70, PADT=60;
-  const N=LEVELS.length, n=Math.min(N, unlocked+4);
+  // admin hesabında tüm bölümler açık (kontrol için)
+  const ADM=(()=>{ try{ return isAdmin(); }catch(e){ return false; } })(), OPEN=ADM?LEVELS.length-1:unlocked;
+  const N=LEVELS.length, n=Math.min(N, OPEN+4);
   // her bölümün y'si (aşağıdan yukarı)
   const ys=[], zoneSpans=[]; let y=PADB;
   for(let i=0;i<n;i++){
@@ -1719,7 +1790,7 @@ function openMap(){
   let starsTotal=0, doneCount=0;
   for(let i=0;i<n;i++){
     const d=document.createElement("div"); const Z=ZONES[tierOf(i)];
-    const isDone=store.get(K("done_"+i),false), isCur=(i===Math.min(unlocked,n-1)) && !(isDone && i===n-1), locked=i>unlocked;
+    const isDone=store.get(K("done_"+i),false), isCur=(i===Math.min(unlocked,n-1)) && !(isDone && i===n-1), locked=i>OPEN;
     d.className="node "+(isCur?"cur":isDone?"done":locked?"lock":"done");
     d.style.setProperty("--zc",Z.renk);
     d.style.left=xs[i]+"px"; d.style.top=Y(ys[i])+"px";
@@ -1727,7 +1798,7 @@ function openMap(){
     else{
       const st=levelStars(i); if(isDone){ starsTotal+=st; doneCount++; }
       d.innerHTML=`${isDone?`<div class="stars">${"⭐".repeat(st)}</div>`:""}${i+1}${isCur?'<div class="play">▶ OYNA</div>':""}`;
-      d.onclick=()=>{ $("map").classList.add("hidden"); hideHome(); startLevel(i); };
+      d.onclick=()=>{ $("map").classList.add("hidden"); hideHome(); startLevel(i,true); };
     }
     inner.appendChild(d);
   }
@@ -1782,7 +1853,7 @@ const APPSTORE_ID="6835316819";
 $("btnRate").onclick=()=>{ store.set("rated",1);
   const nat=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
   const web="https://apps.apple.com/tr/app/id"+APPSTORE_ID+"?action=write-review";
-  if(nat){ location.href="itms-apps://itunes.apple.com/app/id"+APPSTORE_ID+"?action=write-review"; }
+  if(nat){ location.href = (window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="android") ? "market://details?id=com.bulmacacarki.game" : "itms-apps://itunes.apple.com/app/id"+APPSTORE_ID+"?action=write-review"; }
   else window.open(web,"_blank"); };
 // ---------- ANA EKRAN / AYARLAR / SES ----------
 let soundOn=store.get("sound",true), vibOn=store.get("vib",true), menuFromHome=false, actx=null;
@@ -1870,7 +1941,7 @@ function sadTrombone(){ if(!soundOn) return; try{ AC(); const t0=actx.currentTim
 const SFX={ ok:()=>{beep([[660,.12],[990,.18]]);buzz(30);}, bad:()=>{beep([[200,.2]]);buzz([40,40,40]);}, win:()=>{beep([[523,.15],[659,.15],[784,.15],[1047,.3]]);buzz(120);} };
 function showHome(){ try{ $("hsCoins").textContent=coins; $("hsGems").textContent=gems; $("hsStars").textContent=["main","spor","sanat","tarih","araba","cografya","bilim"].reduce((a,p)=>a+packStars(p),0); }catch(e){} $("hCont").textContent = `${PACKS[pack].emoji} ${PACKS[pack].ad} · ${TIERS[tierOf(lv)].emoji} ${TIERS[tierOf(lv)].ad}`; $("home").classList.remove("hidden"); }
 function hideHome(){ $("home").classList.add("hidden"); }
-function syncToggles(){ $("tSound").classList.toggle("on",soundOn); $("tVib").classList.toggle("on",vibOn); }
+function syncToggles(){ try{ $("admUpdRow").classList.toggle("hidden",!isAdmin()); }catch(e){} $("tSound").classList.toggle("on",soundOn); $("tVib").classList.toggle("on",vibOn); }
 $("hStart").onclick=()=>{ hideHome(); beep([[523,.08],[784,.12]]); if(L) buildGrid(); };
 $("hMenu").onclick=()=>{ mapFrom=null; menuFromHome=true; $("btnMenu").click(); };
 $("hSet").onclick=()=>{ syncToggles(); renderNoAds(); try{ renderNfSet(); }catch(e){} $("resetAsk").classList.add("hidden"); $("ovSet").classList.remove("hidden"); };
@@ -2000,12 +2071,39 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="117";
+const APP_VER="118";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
+// ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
+const STORE_VER="1.0.7";
+const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
+function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
+function iosLookup(){ return new Promise(res=>{ const cb="__bcLk"+Date.now(), sc=document.createElement("script"); let done=false; const end=v=>{ if(done) return; done=true; try{ delete window[cb]; sc.remove(); }catch(e){} res(v); };
+  window[cb]=d=>{ const r=d&&d.results&&d.results[0]; end(r?{v:r.version,notes:r.releaseNotes||""}:null); }; sc.onerror=()=>end(null); setTimeout(()=>end(null),8000);
+  sc.src="https://itunes.apple.com/lookup?id="+APPSTORE_ID+"&country=tr&callback="+cb+"&t="+Date.now(); document.head.appendChild(sc); }); }
+function showUpd(v,notes){
+  $("updVer").textContent=v;
+  let items=String(notes||"").split(/\n+/).map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean).slice(0,4);
+  if(!items.length) items=["Yepyeni bölümler eklendi","Yenilikler ve iyileştirmeler"];
+  const ic=["🧩","✨","🏆","🎯"]; $("updList").innerHTML=items.map((t,k)=>`<li>${ic[k]} ${t.replace(/[<>]/g,"")}</li>`).join("");
+  $("ovUpd").classList.remove("hidden"); try{ beep([[523,.08],[659,.08],[784,.12]]); }catch(e){}
+}
+let updShown=false;
+async function checkStoreUpdate(force){ try{
+  const p=appPlat(); if(p==="web"&&!force) return; if(updShown&&!force) return;
+  let info=null;
+  if(p==="ios") info=await iosLookup();
+  else { const r=await fetch("https://mubbo1.github.io/bulmaca-carki/surum.json?t="+Date.now(),{cache:"no-store"}); if(r.ok){ const j=await r.json(); info={v:j[p==="android"?"android":"ios"],notes:(j.notes||[]).join("\n")}; } }
+  if(info&&info.v&&(force||verGt(info.v,STORE_VER))){ updShown=true; showUpd(info.v,info.notes); }
+}catch(e){} }
+$("updClose").onclick=$("updLater").onclick=()=>$("ovUpd").classList.add("hidden");
+$("updGo").onclick=()=>{ const u=storeUrl(); $("ovUpd").classList.add("hidden"); if(/^https/.test(u)) window.open(u,"_blank"); else location.href=u; };
+setTimeout(()=>checkStoreUpdate(),2500);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(()=>checkStoreUpdate(),1500); });
 // ---------- yakınlaştırmayı tamamen kapat (iPhone çift dokunma ve iki parmak) ----------
 (function(){ const stop=e=>{ e.preventDefault(); };
   ["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,stop,{passive:false}));
@@ -2286,7 +2384,7 @@ async function initNet(){
   try{ D.user=await window.claude?.use?.("user"); D.uid=D.user? await D.user.id():null; }catch(e){ D.user=null; }
   }
   $("dNet").textContent = D.room ? "🟢 Online hazır. Oda kur ya da arkadaşının kodunu gir." : "Online bağlantı yok; bota karşı antrenman yapabilirsin.";
-  $("dCreate").disabled=$("dJoin").disabled=$("dQuick").disabled=!D.room;
+  $("dCreate").disabled=$("dJoin").disabled=$("dQuick").disabled=false;
   if(D.db && D.uid){
     await loadProfile();
     renderStats(); claimWeekly();
@@ -2380,8 +2478,9 @@ function renderStats(){
 function weekMonday(t){ const d=new Date(t||Date.now()); const off=(d.getUTCDay()+6)%7;
   return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-off)); }
 const wkey=t=>"wk_"+weekMonday(t).toISOString().slice(0,10).replace(/-/g,"_");
-const WK_PRIZE=[[0,"gem",15],[1,"gem",15],[2,"coin",500],[3,"coin",500],[4,"coin",500]];
-const wkPrizeTxt=i=>i<2?"15 💎":"500 🪙";
+const WK_PRIZE=[["gem",25],["gem",20],["gem",15],["coin",1000],["coin",500]];
+const wkPrizeTxt=i=>{ const p=WK_PRIZE[i]; return p? `${p[1].toLocaleString("tr-TR")} ${p[0]==="gem"?"💎":"🪙"}`:""; };
+const wkOrd=n=>["birincisi","ikincisi","üçüncüsü","dördüncüsü","beşincisi"][n-1]||"";
 function wkLeft(){ const end=weekMonday().getTime()+7*864e5, ms=Math.max(0,end-Date.now());
   const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return d?`${d} gün ${h} saat`:`${h} saat`; }
 let wkWins=store.get("wkWins",{});
@@ -2399,8 +2498,9 @@ async function claimWeekly(){
     store.set("rwk",prev);
     const i=top.findIndex(d=>d.id===D.uid);
     if(i<0) return;
-    if(i<2) setGems(gems+15); else addCoins(500);
-    $("wkPrizeRank").textContent=i+1; $("wkPrizeWhat").textContent=wkPrizeTxt(i);
+    const pz=WK_PRIZE[i]; if(pz[0]==="gem") setGems(gems+pz[1]); else addCoins(pz[1]);
+    $("wkPrizeMedal").textContent=["🥇","🥈","🥉","🏅","🏅"][i]; $("wkPrizeTitle").textContent=`Tebrikler! Haftanın ${wkOrd(i+1)} oldun!`; $("wkPrizeRank").textContent=i+1; $("wkPrizeWhat").textContent=wkPrizeTxt(i);
+    try{ confetti($("wkConf"),24); }catch(e){}
     $("ovWkPrize").classList.remove("hidden");
     setTimeout(()=>{ try{ applause(); }catch(e){} },300);
   }catch(e){}
@@ -2457,7 +2557,7 @@ async function loadRank(){
 function drawRank(box,rows,rc,wkEmpty){
   try{
     if(!rows.length){ box.innerHTML=`<div class="dnote">${rc?dcatName(rc)+" kategorisinde henüz":"Henüz"} kimse düello kazanmadı. İlk sen ol! 🏆</div>`; return; }
-    box.innerHTML = rc ? "" : `<div class="wkhead"><b>🏆 Haftanın Sıralaması</b><div>Pazartesi sıfırlanır · bitmesine <b>${wkLeft()}</b><br>1. ve 2. <b>15 💎</b> · 3-4-5. <b>500 🪙</b>${wkEmpty?"<br><span style='opacity:.8'>Bu hafta henüz galibiyet yok — tüm zamanlar sıralaması gösteriliyor</span>":""}</div></div>`;
+    box.innerHTML = rc ? "" : `<div class="wkhead"><b>🏆 Haftanın Sıralaması</b><div>Pazartesi sıfırlanır · bitmesine <b>${wkLeft()}</b><br>🥇 <b>25 💎</b> · 🥈 <b>20 💎</b> · 🥉 <b>15 💎</b> · 4. <b>1.000 🪙</b> · 5. <b>500 🪙</b>${wkEmpty?"<br><span style='opacity:.8'>Bu hafta henüz galibiyet yok — tüm zamanlar sıralaması gösteriliyor</span>":""}</div></div>`;
     rows.forEach((r,i)=>{ const t=(r.wins||0)+(r.losses||0), ra=t?Math.round((r.wins||0)/t*100):0;
       const el=document.createElement("div"); el.className="rk"+(r.id===D.uid?" me":"")+(!rc&&i<5?" top top"+(i+1):"");
       const prize=(!rc&&!wkEmpty&&i<5)?`<span class="prz">${wkPrizeTxt(i)}</span>`:"";
@@ -2611,6 +2711,15 @@ const PUSH_URL="https://bc-push.birhatkayaa36.workers.dev";
 async function pushSend(to,type,extra){ try{ const u=window.firebase&&firebase.auth().currentUser; if(!(D.uid&&u)) return; const t=await u.getIdToken();
   const r=await fetch(PUSH_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({t,from:D.uid,to,type,...(extra||{})})}); const res=(await r.text()).slice(0,300);
   firebase.database().ref("pushLog/"+D.uid+"/_last").set({to,type,res,t:Date.now()}).catch(()=>{}); }catch(e){ try{ firebase.database().ref("pushLog/"+D.uid+"/_last").set({to,type,res:"ERR "+String(e&&e.message||e).slice(0,200),t:Date.now()}); }catch(_){} } }
+// yönetici: herkese "yeni bölümler geldi" bildirimi (sunucu kişi başı 12 saatte bir sınırlar)
+async function broadcastUpdate(){ if(!isAdmin()||!D.db) return;
+  if(!confirm("Tüm oyunculara 'Yeni bölümler geldi' bildirimi gönderilsin mi?")) return;
+  const b=$("btnAdmUpd"); b.disabled=true;
+  try{ const snap=await D.db.collection("profiles").get(); const ids=snap.docs.map(d=>d.id).filter(u=>u!==D.uid); let k=0;
+    for(const u of ids){ await pushSend(u,"update"); k++; if(k%10===0) b.textContent=k+"/"+ids.length; }
+    toast(`📣 ${ids.length} oyuncuya gönderildi`); }catch(e){ toast("Gönderilemedi: "+(e.message||e)); }
+  b.disabled=false; b.textContent="Gönder"; }
+$("btnAdmUpd").onclick=broadcastUpdate;
 async function frIsOnline(u){ try{ const o=(await firebase.database().ref("online/"+u).get()).val(); return !!(o&&Date.now()-(o.t||0)<10*60e3); }catch(e){ return false; } }
 async function notifyFriendsOnline(){ try{ if(Date.now()-store.get("pushOnAt",0)<10*60e3) return; const ks=Object.keys(frMap()); if(!ks.length) return; store.set("pushOnAt",Date.now());
   for(const u of ks.slice(0,40)){ if(!(await frIsOnline(u))) pushSend(u,"online"); } }catch(e){} }
@@ -3031,8 +3140,16 @@ $("eulaYes").onclick=()=>{ store.set("eulaOk",1); $("ovEula").classList.add("hid
 $("eulaNo").onclick=()=>{ D.eulaCb=null; $("ovEula").classList.add("hidden"); };
 $("eulaLink").onclick=e=>{ e.preventDefault(); window.open("https://mubbo1.github.io/bulmaca-carki/kullanim.html","_blank"); };
 $("btnBlk").onclick=()=>{ renderBlocked(); $("blkBox").classList.toggle("hidden"); };
-$("dQuick").onclick=()=>needEula(quickMatch);
-{ const c0=$("dCreate").onclick, j0=$("dJoin").onclick; $("dCreate").onclick=()=>{ if(!banOut()) needEula(c0); }; $("dJoin").onclick=()=>{ if(!banOut()) needEula(j0); }; }
+// internet yoksa ya da online bağlantı kurulamadıysa açıklama göster
+function netReady(){ return navigator.onLine!==false && !!D.room; }
+function needNet(cb){ if(netReady()) return cb(); $("ovNet").classList.remove("hidden"); }
+$("netClose").onclick=()=>$("ovNet").classList.add("hidden");
+$("netRetry").onclick=async()=>{ const b=$("netRetry"); b.disabled=true; b.textContent="Bağlanıyor…";
+  try{ if(navigator.onLine!==false && !D.room){ D.inited=true; await Promise.race([initNet(),new Promise(r=>setTimeout(r,6000))]); } }catch(e){}
+  b.disabled=false; b.textContent="🔄 Tekrar Dene";
+  if(netReady()){ $("ovNet").classList.add("hidden"); toast("🟢 Bağlantı kuruldu"); } else toast("Hâlâ internet yok gibi görünüyor"); };
+$("dQuick").onclick=()=>needNet(()=>needEula(quickMatch));
+{ const c0=$("dCreate").onclick, j0=$("dJoin").onclick; $("dCreate").onclick=()=>needNet(()=>{ if(!banOut()) needEula(c0); }); $("dJoin").onclick=()=>needNet(()=>{ if(!banOut()) needEula(j0); }); }
 $("dAdLife").onclick=()=>showAd(()=>{ setLives(lives+1); toast("+1 ❤️ kazandın"); },"❤️");
 
 // ---------- İZLEME MODU (Claude'un oynaması için) ----------

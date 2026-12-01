@@ -3,7 +3,9 @@
 // Gizli anahtar: Cloudflare'de APNS_KEY adlı "Secret" olarak saklanır (AuthKey_U73NLUGMLA.p8 dosyasının içeriği).
 const DB = "https://bulmaca-carki-default-rtdb.firebaseio.com";
 const KEY_ID = "U73NLUGMLA", TEAM_ID = "RQ28S62U63", TOPIC = "com.bulmacacarki.game";
-const LIMIT = { online: 30 * 60e3, invite: 20e3 }; // aynı kişiye aynı türde en sık bildirim aralığı
+const LIMIT = { online: 30 * 60e3, invite: 20e3, update: 12 * 3600e3 }; // aynı kişiye aynı türde en sık bildirim aralığı
+// "yeni güncelleme" duyurusunu yalnızca yöneticiler herkese gönderebilir
+const ADMINS = ["OBuZveNqaJOg3CRQQU1721vIEfN2", "XlpT4r43bpaet2LEE6nkWJRYAeB3", "XLa0C3B7bpRJgZdxJzEcCCQ2h4o2"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
 const ok = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...CORS } });
 const safe = s => /^[A-Za-z0-9_-]{6,64}$/.test(s || "");
@@ -43,6 +45,10 @@ const MSG = {
     [`👀 ${n} seni bekliyor`, `${n} şu an oyunda. Hemen meydan oku!`],
     [`🏆 ${n} çevrimiçi`, `Sıralamada ${n}'ı geçmek için tam zamanı. Düelloya gel!`],
   ],
+  update: () => [
+    ["🎉 Yeni bölümler geldi!", "Bulmaca Çarkı güncellendi. Hemen güncelle, yeni bölümleri oyna!"],
+    ["🧩 Yeni bölümler seni bekliyor", "Oyun bitti sanma! Güncelle, yepyeni bölümlerle devam et."],
+  ],
   invite: n => [
     [`⚔️ ${n} sana düello gönderiyor!`, `${n} seni düelloya çağırıyor. Dokun ve hemen kabul et!`],
     [`🎯 Düello daveti`, `${n} seninle kapışmak istiyor. Bekletme, hemen gir!`],
@@ -56,12 +62,18 @@ export default {
     const { t, from, to, type } = j || {};
     if (!t || !safe(from) || !safe(to) || from === to || !MSG[type]) return ok({ err: "bad" }, 400);
     try {
+      if (type === "update") {
+        // yönetici mi? (friends/from düğümünü yalnızca sahibi okuyabilir; okunabiliyorsa jeton gerçekten ona aittir)
+        if (!ADMINS.includes(from)) return ok({ err: "notadmin" }, 403);
+        await db(`friends/${from}`, t);
+      } else {
       // 1) gönderen gerçekten "from" mu ve "to" onun arkadaşı mı? (friends/from yalnızca sahibi okuyabilir)
       const a = await db(`friends/${from}/${to}`, t);
       if (!a) return ok({ err: "notfriend" }, 403);
       // 2) karşı taraf da onu arkadaş olarak eklemiş mi?
       const b = await db(`friends/${to}/${from}`, t).catch(() => null);
       if (!b) return ok({ err: "notmutual" }, 403);
+      }
       // 3) sıklık sınırı
       const lk = `pushLog/${from}/${to}_${type}`;
       const last = await db(lk, t).catch(() => 0);
@@ -72,7 +84,7 @@ export default {
       if (!p || !p.tk) return ok({ skip: "notoken" });
       const prof = await db(`profiles/${from}/name`, t).catch(() => "");
       const n = cleanName(prof);
-      const [title, body] = pick(MSG[type](n));
+      const [title, body] = pick(type === "update" ? MSG.update() : MSG[type](n));
       const r = await apns(env, p.tk, title, body, { k: type, f: from, c: j.code ? String(j.code).slice(0, 8) : "" });
       return ok({ sent: r.s === 200, s: r.s, t: r.t });
     } catch (e) { return ok({ err: String(e.message || e) }, 500); }
