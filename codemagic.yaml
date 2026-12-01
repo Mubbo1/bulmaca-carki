@@ -286,7 +286,9 @@ workflows:
           open(p,'w').write(s); print('imza hazır')
           v='android/variables.gradle'; t=open(v).read()
           t=re.sub(r'minSdkVersion\s*=\s*\d+','minSdkVersion = 24',t)
-          open(v,'w').write(t); print('minSdk 24')
+          t=re.sub(r'compileSdkVersion\s*=\s*\d+','compileSdkVersion = 36',t)
+          t=re.sub(r'targetSdkVersion\s*=\s*\d+','targetSdkVersion = 36',t)
+          open(v,'w').write(t); print(t)
           PY
       - name: Android paketini oluştur
         script: |
