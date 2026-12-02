@@ -146,6 +146,14 @@
   @keyframes pulse{0%{box-shadow:0 6px 0 #a36f00,0 0 0 0 #ffb703aa}70%{box-shadow:0 6px 0 #a36f00,0 0 0 18px #ffb70300}100%{box-shadow:0 6px 0 #a36f00,0 0 0 0 #ffb70300}}
   .node.lock{background:radial-gradient(circle at 35% 30%,#ffffff40,transparent 55%),#1b2a3acc;color:#fff;border:3px solid #ffffffcc;font-size:22px;cursor:default;z-index:3;box-shadow:0 4px 0 #0008,0 0 0 4px #0003;backdrop-filter:blur(3px);text-shadow:0 2px 4px #000a}
   .node.lock span{position:absolute;bottom:-6px;right:-6px;font-size:18px;opacity:1;filter:drop-shadow(0 2px 2px #000a)}
+  .crowd{position:absolute;z-index:4;display:flex;align-items:center;transform:translateY(-50%);pointer-events:auto;cursor:pointer}
+  .crowd .av{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;box-shadow:0 2px 4px #0006;text-shadow:0 1px 2px #0006}
+  .crowd .av:first-child{margin-left:0}
+  .crowd .cnt{margin-left:-6px;background:#fff;color:#1b262c;font-weight:800;font-size:13px;padding:3px 8px 3px 10px;border-radius:999px;box-shadow:0 2px 5px #0006;white-space:nowrap}
+  .crowd .cnt.hot{background:linear-gradient(135deg,#ff4d6d,#c9184a);color:#fff;padding:5px 12px 5px 14px;line-height:1.1;text-align:left;animation:cpop 1.8s ease-in-out infinite}
+  .crowd .cnt.hot b{display:block;font-size:16px}.crowd .cnt.hot small{font-size:11px;font-weight:700;opacity:.95}
+  @keyframes cpop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .crowd.l{flex-direction:row-reverse}.crowd.l .av{margin-left:0;margin-right:-9px}.crowd.l .av:first-child{margin-right:0}.crowd.l .cnt{margin-left:0;margin-right:-6px;padding:3px 10px 3px 8px}
   .node .stars{position:absolute;top:-18px;font-size:12px;letter-spacing:-2px;white-space:nowrap}
 
   .hbtn.cat{background:linear-gradient(135deg,#c77dff,#7b2cbf);color:#fff}
@@ -282,6 +290,14 @@
   .icount{text-align:center;font-weight:800;font-size:20px;margin-top:14px}
   .icount b{color:#ffb703;font-size:30px}
   .repbtn{font-size:14px;opacity:.8}
+  #ovCrowd .box{padding:16px 14px 14px;text-align:left;max-width:380px;width:92%}
+  #ovCrowd h3{margin:0 36px 2px 4px;font-size:19px;color:#1b262c}
+  #ovCrowd .csub{margin:0 0 10px 4px;font-size:13px;color:#6b7785;font-weight:600}
+  #crowdList{max-height:58vh;overflow-y:auto;border-radius:14px;background:#f3f5f8}
+  #crowdList .cr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #e3e7ec;color:#1b262c;font-weight:700;font-size:15px}
+  #crowdList .cr:last-child{border-bottom:0}
+  #crowdList .cr .avatar{width:34px;height:34px;flex:0 0 34px;font-size:14px}
+  #crowdList .cr .me{margin-left:auto;font-size:11px;background:#ffb703;color:#3a2500;padding:2px 8px;border-radius:999px}
   #ovReport .rpbox{padding:16px 16px 14px;text-align:left;max-width:380px}
   .rphead{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #eceef2}
   .rpav{width:46px!important;height:46px!important;flex:none;font-size:20px}
@@ -948,7 +964,7 @@
     <div id="blkBox" class="hidden" style="margin:4px 0 8px"><div id="blkList"></div></div>
     <div class="set"><span>📜 Kullanım Şartları</span><button class="mini" onclick="window.open('https://mubbo1.github.io/bulmaca-carki/kullanim.html','_blank')">Aç</button></div>
     <div class="set"><span>📄 Gizlilik Politikası</span><button class="mini" onclick="window.open('https://mubbo1.github.io/bulmaca-carki/gizlilik.html','_blank')">Aç</button></div>
-    <div class="set"><span>ℹ️ Sürüm</span><span style="color:#888;font-size:15px" id="setVer">1.0.7</span></div>
+    <div class="set"><span>ℹ️ Sürüm</span><span style="color:#888;font-size:15px" id="setVer">1.0.8</span></div>
     <div class="hidden"><button id="btnReset"></button></div>
     <div id="resetAsk" class="hidden" style="margin-top:8px;font-size:15px">Tüm bölümler, altın ve elmaslar sıfırlanacak. Emin misin?
       <div style="display:flex;gap:8px"><button class="danger" id="btnResetYes">Evet, sıfırla</button><button id="btnResetNo" style="background:#dee2e6">Vazgeç</button></div></div>
@@ -985,6 +1001,8 @@
     <button class="acc" id="invYes">⚔️ Kabul Et</button>
     <button class="rej" id="invNo">Şimdi değil</button>
   </div></div>
+  <div class="overlay hidden" id="ovCrowd"><div class="box xbox"><button class="xclose" id="crowdX" aria-label="Kapat">✕</button>
+    <h3 id="crowdTtl"></h3><div class="csub" id="crowdSub"></div><div id="crowdList"></div></div></div>
   <div class="overlay hidden" id="ovReport"><div class="box rpbox">
     <div class="rphead"><div class="avatar rpav" id="repAv"></div><div class="rpwho"><div class="rpname" id="repName"></div><div class="rpsub">Oyuncu<span id="repDone" class="hidden"> · Şikayetin alındı ✓</span></div></div><button class="rpx" id="repX" aria-label="Kapat">✕</button></div>
     <div id="repUser">
@@ -1062,7 +1080,7 @@
     <div class="wrays"></div>
     <div class="uicon">🎁<span>YENİ</span></div>
     <h2>Yeni bölümler geldi!</h2>
-    <div class="usub">Bulmaca Çarkı <b id="updVer">1.0.7</b> yayında</div>
+    <div class="usub">Bulmaca Çarkı <b id="updVer">1.0.8</b> yayında</div>
     <ul class="ulist" id="updList"></ul>
     <button class="gold" id="updGo">🚀 Hemen Güncelle</button>
     <button class="ulater" id="updLater">Daha sonra</button>
@@ -1740,7 +1758,7 @@ function win(){ { const c=store.get("lvCount",0)+1; store.set("lvCount",c); if(c
   if(replay){ winReplay(); return; }
   coins+=50; store.set("coins",coins); $("coins").textContent=coins;
   $("winRew").style.display=""; 
-  if(lv+1>unlocked){ unlocked=Math.min(lv+1,LEVELS.length-1); store.set(K("unlocked"),unlocked); }
+  if(lv+1>unlocked){ unlocked=Math.min(lv+1,LEVELS.length-1); store.set(K("unlocked"),unlocked); crowdPut(true); }
   const last = lv>=LEVELS.length-1;
   const used=store.get(K("hintUsed_"+lv),0), st= used===0?3:used<=2?2:1;
   const T=TIERS[tierOf(Math.min(lv+1,LEVELS.length-1))], rankUp=!last && tierOf(lv+1)!==tierOf(lv);
@@ -1794,6 +1812,57 @@ const ZONES=[
  {ad:"Kalfa Tepesi",emoji:"🔥",alt:"Orta zorlukta sorular",img:"z_kalfa.jpg",renk:"#f4a261",bg:["#7a4a1e","#4a2a10"],deco:["⛰️","🏜️","🌵","🦅","🔥"]},
  {ad:"Usta Zirvesi",emoji:"👑",alt:"Zor sorular",img:"z_usta.jpg",renk:"#e63946",bg:["#5a1430","#2a0a24"],deco:["🏔️","❄️","⭐","🌙","🏰"]}];
 function levelStars(i){ const d=store.get(K("done_"+i),false); if(!d) return 0; const used=store.get(K("hintUsed_"+i),0); return used===0?3:used<=2?2:1; }
+// ===== Bölümdeki gerçek oyuncu sayısı (Candy Crush tarzı) =====
+// lvl/{kategori}/{uid} = {l: bulunduğu bölüm, t: son oynama, n: ismin baş harfi}
+const CROWD_DAYS=7; let crowdRef=null, crowdPack=null, crowdRaw={};
+function crowdPut(force){ try{
+  if(!D.fb||!D.uid||!window.firebase) return; const k="crowdPut_"+pack, last=store.get(k,null)||{};
+  if(!force && last.l===unlocked && Date.now()-(last.t||0)<6*3600e3) return;
+  const nm=(myName()||"O").trim().charAt(0).toLocaleUpperCase("tr")||"O";
+  firebase.database().ref(`lvl/${pack}/${D.uid}`).set({l:unlocked,t:Date.now(),n:nm}).then(()=>store.set(k,{l:unlocked,t:Date.now()})).catch(()=>{});
+}catch(e){} }
+function crowdListen(){ try{
+  if(!D.fb||!window.firebase||crowdPack===pack) return;
+  if(crowdRef) crowdRef.off(); crowdPack=pack; crowdRaw={};
+  crowdRef=firebase.database().ref("lvl/"+pack);
+  crowdRef.on("value",s=>{ crowdRaw=s.val()||{}; drawCrowd(); });
+}catch(e){} }
+function crowdCounts(){ const lim=Date.now()-CROWD_DAYS*864e5, c={};
+  Object.entries(crowdRaw).forEach(([u,v])=>{ if(!v||u===D.uid||(+v.t||0)<lim||typeof v.l!=="number") return;
+    if(banOfSafe(u)) return; (c[v.l]=c[v.l]||{k:0,a:[]}); c[v.l].k++; if(c[v.l].a.length<3) c[v.l].a.push(v.n||"O"); });
+  // kendini de say
+  (c[unlocked]=c[unlocked]||{k:0,a:[]}); c[unlocked].k++; c[unlocked].a.unshift((myName()||"S").charAt(0).toLocaleUpperCase("tr"));
+  if(window.CROWD) Object.entries(window.CROWD).forEach(([l,k])=>{ c[l]={k,a:[]}; }); // önizleme
+  return c; }
+function banOfSafe(u){ try{ const b=banOf(u); return !!(b&&b.out); }catch(e){ return false; } }
+function drawCrowd(){ const g0=window._mg; if(!g0||!g0.inner.isConnected) return; const {xs,ys,Y,W,n,inner}=g0;
+  inner.querySelectorAll(".crowd").forEach(e=>e.remove());
+  const C=crowdCounts(), CC=["#e63946","#2a9d8f","#7b2cbf","#f4a261","#3a86ff","#ff006e"], CL="AEMZBKSDYH";
+  for(let i=0;i<n;i++){ const o=C[i]; const c=o?o.k:0; const isCur=(i===Math.min(unlocked,n-1));
+    if(!c || (isCur&&c<2)) continue; // sadece sen varsan gösterme
+    const left=xs[i]>W/2, g=document.createElement("div"); g.className="crowd"+(left?" l":""); const off=isCur?50:40;
+    g.style.top=Y(ys[i])+"px"; if(left) g.style.right=(W-xs[i]+off)+"px"; else g.style.left=(xs[i]+off)+"px";
+    const k=Math.min(3,c); let h=""; for(let a=0;a<k;a++){ const q=(i*3+a)%CC.length, L=(o.a[a]||CL[(i*7+a*3)%CL.length]); h+=`<div class="av" style="background:${CC[q]}">${L.replace(/[<>&"]/g,"")}</div>`; }
+    g.innerHTML=h+(isCur?`<div class="cnt hot"><b>${c} kişi</b><small>seninle burada 🔥</small></div>`:`<div class="cnt">${c} kişi</div>`);
+    g.onclick=e=>{ e.stopPropagation(); let adm=false; try{ adm=isAdmin(); }catch(x){}
+      if(adm) crowdNames(i); else toast(`👥 ${i+1}. bölümde şu an ${c} kişi var`+(isCur?" — seninle birlikte!":"")); };
+    inner.appendChild(g);
+  }
+}
+// sadece yönetici: bölümdeki oyuncuların isim listesi
+async function crowdNames(i){ let adm=false; try{ adm=isAdmin(); }catch(e){} if(!adm) return;
+  const lim=Date.now()-CROWD_DAYS*864e5;
+  const ids=Object.entries(crowdRaw).filter(([u,v])=>v&&u!==D.uid&&(+v.t||0)>=lim&&v.l===i&&!banOfSafe(u)).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([u])=>u);
+  if(i===unlocked&&D.uid) ids.unshift(D.uid);
+  $("crowdTtl").textContent=`👥 ${i+1}. bölümdekiler`; $("crowdSub").textContent=`${ids.length} kişi · ${PACKS[pack].ad}`;
+  const box=$("crowdList"); box.innerHTML="";
+  const rows=ids.map(u=>{ const r=document.createElement("div"); r.className="cr"; r.innerHTML=`<div class="avatar"></div><span class="nm">…</span>${u===D.uid?'<span class="me">SEN</span>':""}`; box.appendChild(r); return [u,r]; });
+  if(!ids.length) box.innerHTML='<div class="cr">Bu bölümde şu an kimse yok</div>';
+  $("ovCrowd").classList.remove("hidden");
+  rows.forEach(async([u,r])=>{ let n="Oyuncu", ph=""; try{ const p=await D.db.doc("profiles/"+u).get(); if(p.exists){ const d=p.data()||{}; n=cleanName(d.name||n); ph=d.ph||""; } }catch(e){}
+    r.querySelector(".nm").textContent=n; try{ setAv(r.querySelector(".avatar"),n,ph); }catch(e){} });
+}
+$("crowdX").onclick=()=>$("ovCrowd").classList.add("hidden");
 function openMap(){
   const inner=$("mapInner"); inner.innerHTML="";
   const W=$("map").clientWidth||375, STEP=96, HEAD=160, PADB=70, PADT=60;
@@ -1857,6 +1926,8 @@ function openMap(){
     }
     inner.appendChild(d);
   }
+
+  window._mg={xs,ys,Y,W,n,inner}; try{ drawCrowd(); crowdPut(); crowdListen(); }catch(e){}
   if(n<N){ const f=document.createElement("div"); f.className="fog"; f.style.height=(FOG+120)+"px"; f.innerHTML="☁️ ☁️ ☁️<div>Yol devam ediyor…</div><small>Yeni bölümler sen ilerledikçe açılır</small>"; inner.appendChild(f); }
   $("mapStars").textContent=starsTotal;
   const T=TIERS[tierOf(Math.min(unlocked,N-1))]; $("mapProgTxt").innerHTML=`${PACKS[pack].emoji} ${PACKS[pack].ad} <span class="zp" style="background:${T.g};font-size:13px;padding:2px 10px;margin-left:6px">${T.emoji} ${T.ad}</span>`;
@@ -2126,14 +2197,14 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="118";
+const APP_VER="119";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
 // ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
-const STORE_VER="1.0.7";
+const STORE_VER="1.0.8";
 const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
 function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
@@ -2432,7 +2503,7 @@ async function openDuel(){
 async function initNet(){
   if(!IN_ARTIFACT){
     $("dNet").textContent="Sunucuya bağlanılıyor…";
-    try{ const f=await fbInit(); D.room=f.room; D.db=f.db; D.uid=f.uid; D.fb=true; checkMine(); listenInvites(); goOnline(); listenFrIn(); listenFrReq(); regCode(); syncFriends().then(()=>{ renderFriends(); setTimeout(notifyFriendsOnline,4000); }); pushInit(); if(D.pendCode){ const c=D.pendCode; D.pendCode=null; setTimeout(()=>addByCode(c,true),800); } }catch(e){ D.room=null; D.db=null; }
+    try{ const f=await fbInit(); D.room=f.room; D.db=f.db; D.uid=f.uid; D.fb=true; crowdPut(); crowdListen(); checkMine(); listenInvites(); goOnline(); listenFrIn(); listenFrReq(); regCode(); syncFriends().then(()=>{ renderFriends(); setTimeout(notifyFriendsOnline,4000); }); pushInit(); if(D.pendCode){ const c=D.pendCode; D.pendCode=null; setTimeout(()=>addByCode(c,true),800); } }catch(e){ D.room=null; D.db=null; }
   }else{
   try{ D.room=await window.claude?.use?.("room"); }catch(e){ D.room=null; }
   try{ D.db=await window.claude?.use?.("db"); }catch(e){ D.db=null; }
