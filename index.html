@@ -282,6 +282,34 @@
   .icount{text-align:center;font-weight:800;font-size:20px;margin-top:14px}
   .icount b{color:#ffb703;font-size:30px}
   .repbtn{font-size:14px;opacity:.8}
+  #ovReport .rpbox{padding:16px 16px 14px;text-align:left;max-width:380px}
+  .rphead{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #eceef2}
+  .rpav{width:46px!important;height:46px!important;flex:none;font-size:20px}
+  .rpwho{flex:1;min-width:0}
+  .rpname{font-size:19px;font-weight:900;color:#1b262c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rpsub{font-size:13px;color:#8a94a6;font-weight:700}
+  .rpsub span{color:#2a9d8f}
+  #ovReport .rpx{width:34px!important;height:34px;margin:0!important;padding:0!important;border-radius:50%!important;background:#f1f3f6!important;color:#5c677a!important;font-size:16px!important;flex:none}
+  .rpsec{font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#8a94a6;margin:14px 2px 6px}
+  .rplist{background:#f6f7fa;border-radius:14px;overflow:hidden}
+  #ovReport .rplist button{display:flex;align-items:center;gap:10px;width:100%;margin:0!important;padding:13px 14px!important;border-radius:0!important;background:transparent!important;color:#1b262c!important;font-size:16px!important;font-weight:700;text-align:left;box-shadow:none!important;border-bottom:1px solid #e7e9ef}
+  #ovReport .rplist button:last-child{border-bottom:0}
+  .rplist i{font-style:normal;width:22px;text-align:center}
+  .rplist span{flex:1}
+  .rplist b{color:#b3bac7;font-size:22px;line-height:1}
+  #ovReport .rpblock{width:100%;margin:10px 0 0!important;padding:12px!important;border-radius:14px!important;background:#fff0f1!important;color:#d62839!important;font-size:16px!important;font-weight:800;box-shadow:none!important;border:1px solid #ffd4d8}
+  .rphint{font-size:12px;color:#8a94a6;text-align:center;margin-top:5px}
+  .rpadm{margin-top:6px;padding-top:2px;border-top:1px dashed #e3e6ec}
+  .rpstat{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 8px}
+  .rpstat span{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:#eef1f5;color:#5c677a}
+  .rpstat span.on{background:#ffe3e6;color:#c1121f}
+  .rpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #ovReport .rpgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0!important;padding:12px 6px!important;border-radius:14px!important;background:#f6f7fa!important;color:#1b262c!important;font-size:14px!important;font-weight:800;box-shadow:none!important;border:1px solid #e7e9ef}
+  .rpgrid i{font-style:normal;font-size:20px}
+  #ovReport .rpgrid .rpdanger{background:#1b262c!important;color:#fff!important;border-color:#1b262c}
+  #ovReport .rpgrid .rpok{background:#e8f7f3!important;color:#1b8a6b!important;border-color:#c9ede2}
+  #ovReport .note{font-size:12px;color:#8a94a6;margin-top:12px;text-align:center}
+  #ovReport .rpclose{width:100%;margin:12px 0 0!important;padding:12px!important;border-radius:14px!important;background:#eef1f5!important;color:#1b262c!important;font-size:17px!important;box-shadow:none!important}
   .repmini{border:0;background:#0000;color:#ffb3c1;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-top:8px;text-decoration:underline}
   .lvbox{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;height:40px;padding:0 5px;border-radius:10px;border:2px solid;color:#fff;line-height:1;vertical-align:middle;text-shadow:0 1px 2px #0009;position:relative;flex:none}
   .lvbox b{font-size:15px;font-weight:900}.lvbox .ic{font-size:10px}.lvbox .st{font-size:6px;letter-spacing:-.5px;color:#fff6c8}
@@ -957,22 +985,30 @@
     <button class="acc" id="invYes">⚔️ Kabul Et</button>
     <button class="rej" id="invNo">Şimdi değil</button>
   </div></div>
-  <div class="overlay hidden" id="ovReport"><div class="box shop">
-    <h2>🚩 Şikayet Et / Engelle</h2>
-    <div style="font-size:15px"><b id="repName"></b> adlı oyuncuyu neden şikayet ediyorsun? <span id="repDone" class="hidden" style="color:#2a9d8f;font-weight:700">(Şikayetin alındı)</span></div>
-    <div class="row"><span>🖼️ Uygunsuz fotoğraf</span><button data-rep="foto">Seç</button></div>
-    <div class="row"><span>🤬 Uygunsuz isim</span><button data-rep="isim">Seç</button></div>
-    <div class="row"><span>⚠️ Hile / diğer</span><button data-rep="diger">Seç</button></div>
-    <div class="row"><span>🚫 <b>Engelle</b><br><small>Bu oyuncu bir daha karşına çıkmaz</small></span><button id="repBlock" style="background:#e63946;color:#fff">Engelle</button></div>
-    <div id="admBox" class="hidden" style="margin:6px 0;padding:8px;border-radius:12px;background:#fff3cd;border:2px solid #ffb703">
-      <div style="font-weight:800;margin-bottom:4px">🔨 Yönetici: <span id="admName"></span></div>
-      <div class="row"><span>🖼️ Fotoğrafını sil</span><button data-ban="foto" style="background:#e63946;color:#fff">Banla</button></div>
-      <div class="row"><span>🤬 İsmini sil</span><button data-ban="isim" style="background:#e63946;color:#fff">Banla</button></div>
-      <div class="row"><span>⛔ Online'dan tamamen at</span><button data-ban="out" style="background:#7b0d1e;color:#fff">Banla</button></div>
-      <div class="row"><span>♻️ Banları kaldır</span><button data-ban="clear" style="background:#2a9d8f;color:#fff">Kaldır</button></div>
+  <div class="overlay hidden" id="ovReport"><div class="box rpbox">
+    <div class="rphead"><div class="avatar rpav" id="repAv"></div><div class="rpwho"><div class="rpname" id="repName"></div><div class="rpsub">Oyuncu<span id="repDone" class="hidden"> · Şikayetin alındı ✓</span></div></div><button class="rpx" id="repX" aria-label="Kapat">✕</button></div>
+    <div id="repUser">
+      <div class="rpsec">Şikayet et</div>
+      <div class="rplist">
+        <button data-rep="foto"><i>🖼️</i><span>Uygunsuz fotoğraf</span><b>›</b></button>
+        <button data-rep="isim"><i>💬</i><span>Uygunsuz isim</span><b>›</b></button>
+        <button data-rep="diger"><i>⚠️</i><span>Hile / diğer</span><b>›</b></button>
+      </div>
+      <button id="repBlock" class="rpblock">Engelle</button>
+      <div class="rphint">Engellediğin oyuncu bir daha karşına çıkmaz.</div>
     </div>
-    <div class="note">3 farklı oyuncudan şikayet alan kişinin fotoğrafı veya ismi otomatik kaldırılır. 15 hile şikayeti alan sıralama tablosundan çıkarılır. Tüm şikayetler ekibimizce 24 saat içinde incelenir.</div>
-    <button id="repClose" style="background:#dee2e6">Vazgeç</button>
+    <div id="admBox" class="hidden rpadm">
+      <div class="rpsec">Yönetici işlemleri<span id="admName" class="hidden"></span></div>
+      <div class="rpstat" id="admStat"></div>
+      <div class="rpgrid">
+        <button data-ban="foto"><i>🖼️</i>Fotoğrafı kaldır</button>
+        <button data-ban="isim"><i>✏️</i>İsmi kaldır</button>
+        <button data-ban="out" class="rpdanger"><i>⛔</i>Online'dan çıkar</button>
+        <button data-ban="clear" class="rpok"><i>↺</i>Yasakları kaldır</button>
+      </div>
+    </div>
+    <div class="note" id="repNote">3 farklı oyuncudan şikayet alan kişinin fotoğrafı veya ismi otomatik kaldırılır. 15 hile şikayeti alan sıralama tablosundan çıkarılır. Tüm şikayetler ekibimizce 24 saat içinde incelenir.</div>
+    <button id="repClose" class="rpclose">Kapat</button>
   </div></div>
 
   <div class="overlay hidden" id="ovEula"><div class="box shop">
@@ -2583,7 +2619,7 @@ function drawRank(box,rows,rc,wkEmpty){
       const prize=(!rc&&!wkEmpty&&i<5)?`<span class="prz">${wkPrizeTxt(i)}</span>`:"";
       const main=rc?`<b>${r.wins||0}</b> G · ${r.losses||0} M<br>%${ra}`:`<b>${r.sc}</b> G<br><small>toplam ${r.wins||0}</small>`;
       el.innerHTML=`<div class="no">${["🥇","🥈","🥉"][i]||i+1}</div><div class="avatar sm"></div>${lvHTML(r.wins||0,"sm")}<div class="nm"></div>${prize}<div class="wl">${main}</div>`;
-      const bn=banOf(r.id); setAv(el.querySelector(".avatar"),bn.isim?"Oyuncu":r.name,bn.foto?"":r.ph); el.querySelector(".nm").textContent=bn.isim?"Oyuncu":cleanName(r.name); if(r.id!==D.uid&&!isFriend(r.id)&&!frSent()[r.id]&&!(banOf(r.id).out)){ const fb=document.createElement("button"); fb.className="fadd"; fb.textContent="➕"; fb.title="Arkadaş ekle"; fb.onclick=e=>{ e.stopPropagation(); sendFrReq(r.id,r.name); fb.remove(); }; el.querySelector(".nm").after(fb); } if(isAdmin()&&r.id!==D.uid){ el.style.cursor="pointer"; el.onclick=()=>{ $("repName").textContent=cleanName(r.name); document.querySelectorAll("[data-rep]").forEach(b=>{ b.disabled=true; b.style.opacity=.4; }); $("repDone").classList.add("hidden"); openAdmin(r.id,r.name); $("ovReport").classList.remove("hidden"); }; } if(r.bd){ const sm=document.createElement("small"); sm.textContent=String(r.bd).split(",").filter(id=>BMAP[id]).slice(0,3).map(id=>BMAP[id][1]).join(""); el.querySelector(".nm").appendChild(sm); } box.appendChild(el); });
+      const bn=banOf(r.id); setAv(el.querySelector(".avatar"),bn.isim?"Oyuncu":r.name,bn.foto?"":r.ph); el.querySelector(".nm").textContent=bn.isim?"Oyuncu":cleanName(r.name); if(r.id!==D.uid&&!isFriend(r.id)&&!frSent()[r.id]&&!(banOf(r.id).out)){ const fb=document.createElement("button"); fb.className="fadd"; fb.textContent="➕"; fb.title="Arkadaş ekle"; fb.onclick=e=>{ e.stopPropagation(); sendFrReq(r.id,r.name); fb.remove(); }; el.querySelector(".nm").after(fb); } if(isAdmin()&&r.id!==D.uid){ el.style.cursor="pointer"; el.onclick=()=>{ $("repName").textContent=cleanName(r.name); try{ setAv($("repAv"),cleanName(r.name),banOf(r.id).foto?"":r.ph); }catch(e){} $("repUser").classList.add("hidden"); $("repNote").classList.add("hidden"); $("repDone").classList.add("hidden"); openAdmin(r.id,r.name); $("ovReport").classList.remove("hidden"); }; } if(r.bd){ const sm=document.createElement("small"); sm.textContent=String(r.bd).split(",").filter(id=>BMAP[id]).slice(0,3).map(id=>BMAP[id][1]).join(""); el.querySelector(".nm").appendChild(sm); } box.appendChild(el); });
   }catch(e){}
 }
 
@@ -2656,7 +2692,9 @@ function openReport(){ const p=opp(); if(D.mode!=="online"||!p||!p.uid){ toast("
   const done=!!store.get("rep_"+p.uid,0); $("repDone").classList.toggle("hidden",!done);
   document.querySelectorAll("[data-rep]").forEach(b=>{ b.disabled=done; b.style.opacity=done?.4:1; });
   $("repBlock").disabled=isBlocked(p.uid); $("repBlock").textContent=isBlocked(p.uid)?"Engellendi":"Engelle";
-  $("repName").textContent=vis(p).name; $("admBox").classList.add("hidden"); if(isAdmin()) openAdmin(p.uid,p.name); $("ovReport").classList.remove("hidden"); }
+  $("repName").textContent=vis(p).name; $("repUser").classList.remove("hidden"); $("repNote").classList.toggle("hidden",isAdmin());
+  try{ setAv($("repAv"),vis(p).name,banOf(p.uid).foto?"":(p.ph||"")); }catch(e){}
+  $("admBox").classList.add("hidden"); if(isAdmin()) openAdmin(p.uid,p.name); $("ovReport").classList.remove("hidden"); }
 
 // ---------- YÖNETİCİ BANI (yalnızca yönetici hesabında görünür) ----------
 const ADMINS=["OBuZveNqaJOg3CRQQU1721vIEfN2","XlpT4r43bpaet2LEE6nkWJRYAeB3","XLa0C3B7bpRJgZdxJzEcCCQ2h4o2"]; D.bans={};
@@ -2664,12 +2702,16 @@ const isAdmin=()=>!!(D.uid&&ADMINS.includes(D.uid));
 async function loadBans(){ if(!D.db) return D.bans; try{ const sn=await D.db.doc("bans").get(); D.bans=(sn.exists?sn.data():{})||{}; }catch(e){} return D.bans; }
 const banOf=uid=>(uid&&D.bans&&D.bans[uid])||{};
 let admTarget=null;
-function openAdmin(uid,name){ if(!isAdmin()||!uid) return; admTarget={uid,name}; $("admName").textContent=name||"Oyuncu"; $("admBox").classList.remove("hidden"); }
+function openAdmin(uid,name){ if(!isAdmin()||!uid) return; admTarget={uid,name}; $("admName").textContent=name||"Oyuncu";
+  const b=banOf(uid), on=[["foto","Fotoğraf kaldırıldı"],["isim","İsim kaldırıldı"],["out","Online'dan çıkarıldı"]].filter(x=>b[x[0]]);
+  $("admStat").innerHTML = on.length ? on.map(x=>`<span class="on">${x[1]}</span>`).join("") : `<span>Aktif yasak yok</span>`;
+  $("admBox").classList.remove("hidden"); }
 document.querySelectorAll("[data-ban]").forEach(b=>b.onclick=async()=>{ if(!isAdmin()||!admTarget||!D.db) return; const k=b.dataset.ban, uid=admTarget.uid; if(uid===D.uid){ toast("Kendini banlayamazsın"); return; }
+  if(k==="out" && !confirm((admTarget.name||"Oyuncu")+" online'dan tamamen çıkarılsın mı?")) return;
   try{ const cur=Object.assign({},banOf(uid)); let v;
     if(k==="clear") v=null; else { cur[k]=1; if(k==="out"){ cur.foto=1; } cur.t=Date.now(); cur.n=String(admTarget.name||"").slice(0,20); v=cur; }
     await D.db.doc("bans/"+uid).set(v); if(v) D.bans[uid]=v; else delete D.bans[uid];
-    toast(k==="clear"?"♻️ Banlar kaldırıldı":k==="out"?"⛔ Oyuncu online'dan atıldı":k==="foto"?"🖼️ Fotoğrafı herkes için silindi":"🤬 İsmi herkes için silindi");
+    toast(k==="clear"?"↺ Yasaklar kaldırıldı":k==="out"?"⛔ Oyuncu online'dan çıkarıldı":k==="foto"?"🖼️ Fotoğrafı herkes için kaldırıldı":"✏️ İsmi herkes için kaldırıldı");
     $("ovReport").classList.add("hidden"); try{ if(D.g&&D.g.status!=="end") applyState(D.host?pub():D.g); }catch(e){} try{ if(!$("dTabRank")||!$("dTabRank").classList.contains("hidden")) loadRank(); }catch(e){} }
   catch(e){ toast("Ban kaydedilemedi: "+(e&&e.message||e)); } });
 
@@ -2833,7 +2875,7 @@ $("repBlock").onclick=()=>{ const p=opp(); if(!p||!p.uid) return; blockUser(p.ui
   toast("🚫 Oyuncu engellendi, bir daha karşına çıkmayacak");
   if(D.g&&(D.g.status==="intro"||D.g.status==="play")){ $("duelBack").click(); } };
 $("dReport").onclick=openReport; $("iReport").onclick=openReport;
-$("repClose").onclick=()=>$("ovReport").classList.add("hidden");
+$("repClose").onclick=$("repX").onclick=()=>$("ovReport").classList.add("hidden");
 document.querySelectorAll("[data-rep]").forEach(b=>b.onclick=async()=>{ const p=opp(); $("ovReport").classList.add("hidden"); if(!p||!p.uid||!D.db||p.uid===D.uid) return;
   try{ await D.db.doc(`reports/${p.uid}/${D.uid}`).set({r:b.dataset.rep,t:Date.now()}); store.set("rep_"+p.uid,1); toast("✅ Şikayetin alındı, teşekkürler"); }
   catch(e){ toast("Şikayet gönderilemedi, tekrar dene"); } });
