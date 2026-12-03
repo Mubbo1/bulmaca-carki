@@ -1595,6 +1595,9 @@ let LEVELS = pack==="main"?MAIN_LEVELS:CATS[pack].levels;
 let INFO = pack==="main"?MAIN_INFO:Object.assign({},MAIN_INFO,CATS[pack].info);
 let gems=store.get("gems",3), infoOpen=store.get(K("info"),{});
 let coins=store.get("coins",50), unlocked=store.get(K("unlocked"),0), lv=Math.min(store.get(K("lv"),0),LEVELS.length-1);
+// eski sürümde son bölümü bitirenler (ör. 100/100) yeni bölümler gelince takılı kalmasın
+function fixUnlocked(){ try{ let u=Math.min(unlocked,LEVELS.length-1); while(u<LEVELS.length-1 && store.get(K("done_"+u),false)) u++; if(u!==unlocked){ unlocked=u; store.set(K("unlocked"),u); } }catch(e){} }
+fixUnlocked();
 let L=null, cellMap=new Map(), selWord=-1, letters=[], wheelPos=[];
 
 let replay=false, rHints=0;
@@ -1863,7 +1866,7 @@ async function crowdNames(i){ let adm=false; try{ adm=isAdmin(); }catch(e){} if(
     r.querySelector(".nm").textContent=n; try{ setAv(r.querySelector(".avatar"),n,ph); }catch(e){} });
 }
 $("crowdX").onclick=()=>$("ovCrowd").classList.add("hidden");
-function openMap(){
+function openMap(){ fixUnlocked();
   const inner=$("mapInner"); inner.innerHTML="";
   const W=$("map").clientWidth||375, STEP=96, HEAD=160, PADB=70, PADT=60;
   // admin hesabında tüm bölümler açık (kontrol için)
@@ -2099,7 +2102,7 @@ function setPack(p){
   pack=p; store.set("pack",p);
   LEVELS = p==="main"?MAIN_LEVELS:CATS[p].levels;
   INFO = p==="main"?MAIN_INFO:Object.assign({},MAIN_INFO,CATS[p].info);
-  unlocked=store.get(K("unlocked"),0); infoOpen=store.get(K("info"),{});
+  unlocked=store.get(K("unlocked"),0); infoOpen=store.get(K("info"),{}); fixUnlocked();
   lv=Math.min(store.get(K("lv"),0),LEVELS.length-1);
   startLevel(lv);
 }
