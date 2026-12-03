@@ -964,7 +964,7 @@
     <div id="blkBox" class="hidden" style="margin:4px 0 8px"><div id="blkList"></div></div>
     <div class="set"><span>📜 Kullanım Şartları</span><button class="mini" onclick="window.open('https://mubbo1.github.io/bulmaca-carki/kullanim.html','_blank')">Aç</button></div>
     <div class="set"><span>📄 Gizlilik Politikası</span><button class="mini" onclick="window.open('https://mubbo1.github.io/bulmaca-carki/gizlilik.html','_blank')">Aç</button></div>
-    <div class="set"><span>ℹ️ Sürüm</span><span style="color:#888;font-size:15px" id="setVer">1.0.8</span></div>
+    <div class="set"><span>ℹ️ Sürüm</span><span style="color:#888;font-size:15px" id="setVer">1.0.9</span></div>
     <div class="hidden"><button id="btnReset"></button></div>
     <div id="resetAsk" class="hidden" style="margin-top:8px;font-size:15px">Tüm bölümler, altın ve elmaslar sıfırlanacak. Emin misin?
       <div style="display:flex;gap:8px"><button class="danger" id="btnResetYes">Evet, sıfırla</button><button id="btnResetNo" style="background:#dee2e6">Vazgeç</button></div></div>
@@ -1080,7 +1080,7 @@
     <div class="wrays"></div>
     <div class="uicon">🎁<span>YENİ</span></div>
     <h2>Yeni bölümler geldi!</h2>
-    <div class="usub">Bulmaca Çarkı <b id="updVer">1.0.8</b> yayında</div>
+    <div class="usub">Bulmaca Çarkı <b id="updVer">1.0.9</b> yayında</div>
     <ul class="ulist" id="updList"></ul>
     <button class="gold" id="updGo">🚀 Hemen Güncelle</button>
     <button class="ulater" id="updLater">Daha sonra</button>
@@ -2200,14 +2200,14 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="119";
+const APP_VER="120";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
 // ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
-const STORE_VER="1.0.8";
+const STORE_VER="1.0.9";
 const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
 function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
