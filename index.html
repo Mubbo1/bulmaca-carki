@@ -3501,12 +3501,22 @@ function nfNext(){ // tekrar etmeyen sırayla bildirim seç (hepsi bitince yenid
   let bag=store.get("nfBag",[]); if(!Array.isArray(bag)) bag=[]; const last=store.get("nfLast",-1);
   if(!bag.length){ bag=NOTIFS.map((_,i)=>i).filter(i=>i!==1); for(let i=bag.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [bag[i],bag[j]]=[bag[j],bag[i]]; } if(bag[0]===last) bag.push(bag.shift()); }
   const k=bag.shift(); store.set("nfBag",bag); store.set("nfLast",k); return k; }
+// kişiye özel hatırlatma: kaldığı kategori ve bölüm
+function nfPersonal(k){ try{ const cat=PACKS[pack].ad, tot=LEVELS.length, n=Math.min(unlocked,tot-1)+1;
+  if(unlocked>=tot) return [["🎉 Yeni kategoriler seni bekliyor","Genel Kültür'ü bitirdin! Spor, Tarih, Bilim… diğer kategorilerde sıra sende."],["😴 Seni özledik!","Bulmaca Çarkı'nda seni bekleyen yüzlerce bölüm var."]][k%2];
+  const L=[["😴 Seni özledik!",`${cat} ${n}. bölüm seni bekliyor. Hadi kaldığın yerden devam et!`],
+    ["🧩 Kaldığın yer hazır",`${n}. bölümde kalmıştın. Sadece 2 dakikanı alır!`],
+    ["📍 Haritada yerin bekliyor",`${cat} kategorisinde ${n}. bölümdesin. Bir sonraki durağa ilerle!`],
+    ["🧠 Beynini çalıştırma vakti",`${n}. bölümdeki sorular seni bekliyor. Kaç tanesini bileceksin?`]];
+  return L[k%L.length]; }catch(e){ return NOTIFS[18]||["😴 Seni özledik!","Bulmacalar seni bekliyor, hemen bir bölüm çöz."]; } }
 async function nativeSchedule(){ if(!NAT.LN||nfPerm()!=="granted"||nfBusy) return; nfBusy=true;
   try{ const pend=await NAT.LN.getPending(); if(pend&&pend.notifications&&pend.notifications.length) await NAT.LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
     const now=new Date(), list=[];
     // her gün öğlen ve akşam birer hatırlatma (oyundan 3 saatten yakın olanlar atlanır), 7 gün boyunca
     let id=1; for(let d=0; d<=7 && id<=14; d++){ for(const [h,m] of [[13,0],[20,30]]){ const at=new Date(now); at.setDate(at.getDate()+d); at.setHours(h,m,0,0);
-      if(at-now<3*3600e3) continue; const [t,b]=NOTIFS[nfNext()]; list.push({id:id++,title:t,body:b,schedule:{at,allowWhileIdle:true}}); if(id>14) break; } }
+      if(at-now<3*3600e3) continue; const [t,b]=(h===20&&(d===1||d===3||d===6))?nfPersonal(d):NOTIFS[nfNext()]; list.push({id:id++,title:t,body:b,schedule:{at,allowWhileIdle:true}}); if(id>14) break; } }
+    // uzun süre girmeyenlere: 10, 14, 21 ve 30. günlerde kişiye özel "seni özledik"
+    [10,14,21,30].forEach((d,j)=>{ const at=new Date(now); at.setDate(at.getDate()+d); at.setHours(19,30,0,0); const [t,b]=nfPersonal(j); list.push({id:60+j,title:t,body:b,schedule:{at,allowWhileIdle:true}}); });
     const lt=store.get("lifeT",0); if(!unlimited&&lives<LIFE_MAX&&lt){ const ms=lt+LIFE_REGEN*(LIFE_MAX-lives)-Date.now(); if(ms>60e3) list.push({id:50,title:NOTIFS[1][0],body:NOTIFS[1][1],schedule:{at:new Date(Date.now()+ms),allowWhileIdle:true}}); }
     await NAT.LN.schedule({notifications:list}); }catch(e){} nfBusy=false; }
 if(NAT.native) document.addEventListener("visibilitychange",()=>{ if(document.hidden) nativeSchedule(); });
