@@ -2832,6 +2832,7 @@ async function loadProfile(){ if(!(D.db&&D.uid)) return false;
       if(d.fix1) D.fix1=1; if(D.uid==="OBuZveNqaJOg3CRQQU1721vIEfN2"&&!store.get("statFix1",0)&&!d.fix1){ ns.w+=3; ns.l+=1; store.set("statFix1",1); D.needFix=1; D.fix1=1; }
       if(d.fix2) D.fix2=1; if(D.uid==="XLa0C3B7bpRJgZdxJzEcCCQ2h4o2"&&!store.get("statFix2",0)&&!d.fix2){ ns.w+=8; ns.l+=1; store.set("statFix2",1); try{ addCoins(15000); setGems(gems+150); toast("🎁 Eski hesabın: +15000 🪙 +150 💎"); }catch(e){} D.needFix=1; D.fix2=1; }
       if(d.g100k) D.g100k=1; if(D.uid==="XLa0C3B7bpRJgZdxJzEcCCQ2h4o2"&&!store.get("gift100k",0)&&!d.g100k){ store.set("gift100k",1); try{ addCoins(100000); toast("🎁 Hediye: +100.000 🪙"); }catch(e){} D.needFix=1; D.g100k=1; }
+      if(d.g5kB) D.g5kB=1; if(D.uid==="ryphA0HMvsfFAHgmjxh0MNVhAtI3"&&!store.get("gift5kB",0)&&!d.g5kB){ store.set("gift5kB",1); try{ addCoins(5000); toast("🎁 Hediye: +5.000 🪙"); }catch(e){} D.needFix=1; D.g5kB=1; }
       D.stat=ns; D.profLoaded=true; statBackup();
       if(!$("dName").value && d.name){ $("dName").value=d.name; store.set("pname",d.name); }
       if(D.needFix||ns.w!==(+d.wins||0)||ns.l!==(+d.losses||0)) setTimeout(saveProfile,300);
@@ -2841,7 +2842,7 @@ async function saveProfile(){
   store.set("pname",myName()); setAv($("dAvatar"),myName(),myPh());
   if(!(D.db&&D.uid)) return; statBackup();
   if(!D.profLoaded && !(await loadProfile())) return; // profil okunamadıysa sunucudaki sonuçların üstüne yazma
-  try{ await D.db.doc("profiles/"+D.uid).set(Object.assign({name:myName(),...(D.fix1?{fix1:1}:{}),...(D.fix2?{fix2:1}:{}),...(D.g100k?{g100k:1}:{}),bd:myBd(),ph:myPh(),wins:D.stat.w,losses:D.stat.l,draws:D.stat.d,updated:Date.now(),[wkey()]:myWeekWins()}, ...DCATS.map(([c])=>({["w_"+c]:catStat(c).w,["l_"+c]:catStat(c).l})))); }catch(e){}
+  try{ await D.db.doc("profiles/"+D.uid).set(Object.assign({name:myName(),...(D.fix1?{fix1:1}:{}),...(D.fix2?{fix2:1}:{}),...(D.g100k?{g100k:1}:{}),...(D.g5kB?{g5kB:1}:{}),bd:myBd(),ph:myPh(),wins:D.stat.w,losses:D.stat.l,draws:D.stat.d,updated:Date.now(),[wkey()]:myWeekWins()}, ...DCATS.map(([c])=>({["w_"+c]:catStat(c).w,["l_"+c]:catStat(c).l})))); }catch(e){}
 }
 // sıralama: önce cihazdaki son liste anında gösterilir, sunucudan yenisi gelince güncellenir
 let rankCache={}; try{ rankCache=JSON.parse(localStorage.getItem("bc_rankCache")||"{}")||{}; }catch(e){}
