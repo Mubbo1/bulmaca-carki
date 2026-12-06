@@ -87,6 +87,24 @@
   .setbox{max-height:88vh;overflow-y:auto;position:relative}
   .spinbox{background:linear-gradient(180deg,#2b1055,#14082e);color:#fff;text-align:center}
   .spinbox h2{color:#ffd166}.spinbox .note{color:#cdb8ff}
+  /* ===== İlk açılış isim ekranı ===== */
+  #ovName{z-index:60;background:#000c}
+  #ovName .box{padding:26px 22px 20px;max-width:360px}
+  .nmav{width:92px;height:92px;margin:4px auto 10px;font-size:40px;box-shadow:0 0 0 4px #ffd166,0 0 26px #ffd16688;position:relative}
+  .nmwrap{position:relative;display:inline-block}
+  .nmwrap .camb{position:absolute;right:-2px;bottom:6px;width:30px;height:30px;border-radius:50%;background:#ffd166;color:#3a2500;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 8px #0006}
+  #ovName h2{font-size:28px;margin:2px 0 4px}
+  .nmsub{font-size:15px;color:#e0d4ff;line-height:1.35;margin-bottom:16px}
+  .nmfield{position:relative}
+  #nmInput{width:100%;box-sizing:border-box;background:#ffffff14;border:2px solid #ffffff33;border-radius:14px;color:#fff;font:inherit;font-weight:800;font-size:21px;padding:12px 56px 12px 16px;outline:none;text-align:left}
+  #nmInput::placeholder{color:#a99bd0;font-weight:700}
+  #nmInput:focus{border-color:#ffd166;background:#ffffff1f}
+  #nmInput.err{border-color:#ff5d73;animation:nmShake .35s}
+  @keyframes nmShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .nmcnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:#a99bd0;font-weight:700}
+  .nmerr{min-height:20px;font-size:13.5px;color:#ff8fa0;font-weight:700;margin-top:6px;text-align:left}
+  #ovName button.gold:disabled{opacity:.45;filter:grayscale(.4)}
+  #ovName .note{font-size:12.5px;margin-top:12px;line-height:1.35}
   .spinsub{font-size:14px;color:#e0d4ff;margin-bottom:6px}
   .swrap{position:relative;width:min(74vw,280px);height:min(74vw,280px);margin:6px auto 4px;touch-action:none}
   #spinSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 16px #000a)}
@@ -263,6 +281,10 @@
   .dbtn{font:inherit;font-weight:800;font-size:19px;border:0;border-radius:16px;padding:13px;cursor:pointer;background:#ffffff26;color:#fff;border:1.5px solid #ffffff40}
   .dbtn.gold{background:var(--acc);color:#1b262c;border:0;box-shadow:0 5px 0 #a36f00}
   .dbtn.ghost{background:#0004}
+  #duel #dRematch{width:100%;margin-bottom:8px}
+  #duel #dRematch.ask{animation:rmPulse 1.1s ease-in-out infinite}
+  #duel #dRematch:disabled{opacity:.6;animation:none}
+  @keyframes rmPulse{50%{transform:scale(1.03);box-shadow:0 0 0 6px #8b5cf655,0 10px 24px #6366f155}}
   .dbtn small{font-weight:600;font-size:13px;opacity:.8}
   .drow{display:flex;gap:8px}
   .drow input{flex:1;min-width:0;background:#0005;border:1.5px solid #ffffff40;border-radius:16px;color:#fff;font:inherit;font-weight:800;font-size:20px;text-align:center;letter-spacing:4px;text-transform:uppercase;outline:none}
@@ -1042,6 +1064,16 @@
     <button id="eulaNo" style="background:#dee2e6">Vazgeç</button>
   </div></div>
 
+  <div class="overlay hidden" id="ovName"><div class="box spinbox">
+    <div class="nmwrap"><div class="avatar nmav" id="nmAv">?</div></div>
+    <h2>👋 Hoş geldin!</h2>
+    <div class="nmsub">Başlamadan önce adını yaz.</div>
+    <div class="nmfield"><input id="nmInput" maxlength="16" placeholder="Adını yaz" autocomplete="off"><span class="nmcnt" id="nmCnt">0/16</span></div>
+    <div class="nmerr" id="nmErr"></div>
+    <button class="gold" id="nmGo" disabled>Başla</button>
+    <div class="note">Küfürlü veya uygunsuz isimler yasaktır.<br>İsmini daha sonra Düello ekranından değiştirebilirsin.</div>
+  </div></div>
+
   <div class="overlay hidden" id="ovSpin"><div class="box spinbox xbox"><button class="xclose" id="spinClose" aria-label="Kapat">✕</button>
     <h2>🎁 Günlük Şans Çarkı</h2>
     <div class="spinsub" id="spinSub">Her gün 1 bedava çevirme hakkın var!</div>
@@ -1263,6 +1295,7 @@
         <div id="dEndLvUp"></div>
       </div>
       <button class="dbtn" id="dAddFr" style="display:none;width:100%;margin-bottom:8px">➕ Arkadaş olarak ekle</button>
+      <button class="dbtn gold" id="dRematch" style="display:none">🔁 Tekrar Oyna</button>
       <button class="dbtn gold" id="dAgain">Lobiye Dön</button>
       <button class="dbtn ghost repbtn" id="dReport">🚩 Şikayet et / Engelle</button>
     </div>
@@ -2263,14 +2296,15 @@ async function fbInit(){
       let got=false; await rdb.ref("queue/"+code).transaction(v=>{ if(v){ got=true; return null; } return; }); return got;
     },
     async join(name){
-      const base=rdb.ref("rooms/"+name), me=Math.random().toString(36).slice(2,10), t0=Date.now();
+      let off=0; try{ off=+((await rdb.ref(".info/serverTimeOffset").once("value")).val())||0; }catch(e){}
+      const base=rdb.ref("rooms/"+name), me=Math.random().toString(36).slice(2,10), t0=Date.now()+off;
       const pref=base.child("peers/"+me); await pref.set({uid,ts:t0}); pref.onDisconnect().remove();
       const evRef=base.child("ev"); evRef.onDisconnect().remove();
       const offs=[];
       return {
         name,
-        emit(topic,data){ return evRef.push({topic,d:data,t:Date.now()}); },
-        on(topic,fn){ const q=evRef.orderByChild("t").startAt(t0-3000); const h=q.on("child_added",s=>{ const v=s.val(); if(v&&v.topic===topic) fn({topic,data:v.d}); }); offs.push(()=>q.off("child_added",h)); return ()=>q.off("child_added",h); },
+        emit(topic,data){ return evRef.push({topic,d:data,t:firebase.database.ServerValue.TIMESTAMP}); },
+        on(topic,fn){ const q=evRef.orderByChild("t").startAt(t0-5000); const h=q.on("child_added",s=>{ const v=s.val(); if(v&&v.topic===topic) fn({topic,data:v.d}); }); offs.push(()=>q.off("child_added",h)); return ()=>q.off("child_added",h); },
         onPeers(fn){ let prev=[]; const r=base.child("peers"); const h=r.on("value",s=>{ const cur=Object.keys(s.val()||{}); const left=prev.filter(x=>!cur.includes(x)); prev=cur; fn({peers:cur,left,joined:[]}); }); offs.push(()=>r.off("value",h)); return ()=>r.off("value",h); },
         presence(){ return Promise.resolve(); },
         async leave(){ offs.forEach(f=>{try{f();}catch(e){}}); try{ await pref.remove(); }catch(e){} },
@@ -2706,7 +2740,7 @@ async function joinRoom(code,asHost){
   let r; try{ r=await D.room.join("duel-"+code.toLowerCase()); }catch(e){ toast("Odaya bağlanılamadı"); return; }
   D.r=r; D.code=code; D.mode="online"; D.host=asHost; D.me=Math.random().toString(36).slice(2,10);
   D.offs.push(r.on("duel",m=>onMsg(m.data,m)));
-  D.offs.push(r.onPeers(ch=>{ if(D.g&&(D.g.status==="play"||D.g.status==="intro")&&ch.left.length&&ch.peers.length<2) finish(D.g.players.findIndex(p=>p.id===D.me),"left"); }));
+  D.offs.push(r.onPeers(ch=>{ if(D.g&&(D.g.status==="play"||D.g.status==="intro")&&ch.left.length&&ch.peers.length<2) finish(D.g.players.findIndex(p=>p.id===D.me),"left"); else if(D.g&&D.g.status==="end"&&ch.left.length&&ch.peers.length<2){ D.rm.gone=true; renderRm(); } }));
   if(asHost){
     D.g={status:"wait",code,players:[{id:D.me,uid:D.uid||"",name:myName(),bd:myBd(),ph:myPh(),w:D.stat.w,l:D.stat.l}],qs:makeQuestions(),cat:D.cat,turn:0,done:[],v:1};
     $("dWaitCode").textContent=code; dShow("dWait"); $("dWaitCat").textContent=dcatName(D.cat);
@@ -2722,6 +2756,7 @@ function send(o){ if(D.mode==="online"&&D.r){ try{ D.r.emit("duel",o); }catch(e)
 function pub(){ const g=D.g; return {...g, left: g.status==="play"? Math.max(0,D.endAt-Date.now()) : g.status==="intro"? Math.max(0,D.introAt-Date.now()) : 0}; }
 function onMsg(d,m){
   if(!d||typeof d!=="object") return;
+  if(d.t==="rm"||d.t==="rmx"){ if(d.id!==D.me && D.g && D.g.status==="end" && D.mode==="online" && !D.quick){ if(d.t==="rmx") D.rm.gone=true; else { D.rm.op=true; try{ beep([[660,.1],[880,.15]]); haptic("turn"); }catch(e){} } renderRm(); if(D.host&&D.rm.me&&D.rm.op&&!D.rm.gone) hostRematch(); } return; }
   if(D.host){
     if(d.t==="hello" && D.g.status==="wait" && d.id!==D.me){
       D.g.players[1]={id:d.id,name:cleanName(d.name||"Rakip"),bd:String(d.bd||"").slice(0,60),ph:okPh(d.ph)?d.ph:"",w:+d.w||0,l:+d.l||0,uid:String(d.uid||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,64)};
@@ -2732,6 +2767,7 @@ function onMsg(d,m){
     if(d.t==="joker" && D.g.status==="play" && d.i===D.g.turn && D.g.players[d.i%2].id===d.id) hostJoker(d.i);
   }else if(d.t==="state" && d.s && d.s.players && d.s.players[1] && d.s.players[1].id===D.me){
     const arr=o=>Array.isArray(o)?o:Object.keys(o||{}).reduce((r,k)=>{ r[+k]=o[k]; return r; },[]);
+    if(D.g&&D.g.status==="end"&&d.s.status!=="end") rmReset();
     d.s.done=arr(d.s.done); d.s.jk=arr(d.s.jk); d.s.gm=arr(d.s.gm); d.s.qs=arr(d.s.qs); d.s.players=arr(d.s.players); d.s.players.forEach(p=>{ if(p) p.name=cleanName(p.name); });
     applyState(d.s);
   }
@@ -2742,6 +2778,27 @@ function startIntro(){ D.retries=0;
   send({t:"state",s:pub()}); applyState(pub());
   clearTimeout(D.timer); D.timer=setTimeout(()=>{ if(D.g===g && g.status==="intro") startTurn(0); },4000);
 }
+// ---------- TEKRAR OYNA (arkadaş maçları) ----------
+D.rm={me:false,op:false,gone:false};
+function rmReset(){ D.rm={me:false,op:false,gone:false}; D.lastTurn=-1; D.counted=false; D.introShown=false; D.ansTurn=-1; D.ansGame=null; D.endSfx=false; D.endAd=false; D.endAdShown=false; D.endMsg=null; D.endConf=false; clearTimeout(D.adT); try{ $("dEndConf").innerHTML=""; }catch(e){} }
+function renderRm(){ const b=$("dRematch"); if(!b) return; const g=D.g;
+  const on=!!(D.mode==="online"&&!D.quick&&D.r&&g&&g.status==="end");
+  b.style.display=on?"":"none"; $("dAgain").classList.toggle("gold",!on); if(!on) return;
+  const me=myIdx(), op=vis(g.players[1-me]).name||"Arkadaşın";
+  b.classList.remove("ask"); b.disabled=false;
+  if(D.rm.gone){ b.textContent=`${op} oyundan ayrıldı`; b.disabled=true; }
+  else if(D.rm.me&&!D.rm.op){ b.textContent=`⏳ ${op} bekleniyor…`; b.disabled=true; }
+  else if(D.rm.op&&!D.rm.me){ b.textContent=`🔁 ${op} tekrar oynamak istiyor · Kabul Et`; b.classList.add("ask"); }
+  else if(D.rm.me&&D.rm.op){ b.textContent="Maç başlıyor…"; b.disabled=true; }
+  else b.textContent="🔁 Tekrar Oyna"; }
+function hostRematch(){ const old=D.g; if(!old||old.status!=="end") return; rmReset();
+  const ps=old.players.map(p=>({...p})); const mi=ps.findIndex(p=>p.id===D.me); if(mi>=0){ ps[mi].w=D.stat.w; ps[mi].l=D.stat.l; ps[mi].name=myName(); ps[mi].ph=myPh(); ps[mi].bd=myBd(); }
+  D.g={status:"wait",code:D.code,players:ps,qs:makeQuestions(),cat:old.cat,turn:0,done:[],v:(old.v||1)+1};
+  clearInterval(D.rebro); D.rebro=setInterval(()=>{ if(D.g&&D.g.status!=="end") send({t:"state",s:pub()}); },2500);
+  startIntro(); }
+$("dRematch").onclick=()=>{ if(!D.g||D.g.status!=="end"||D.rm.gone||D.rm.me) return;
+  if(!hasLife()){ toast("Canın kalmadı — reklam izle ya da sınırsız can al"); openLife(); return; }
+  D.rm.me=true; send({t:"rm",id:D.me}); renderRm(); if(D.host&&D.rm.op) hostRematch(); };
 // ---------- ŞİKAYET SİSTEMİ ----------
 const REP_LIMIT=3, CHEAT_LIMIT=15; D.hide={};
 async function cheaters(){ const out=new Set(); if(!D.db) return out; try{ const sn=await D.db.doc("reports").get(); const v=sn.exists?sn.data():{};
@@ -2967,9 +3024,11 @@ function renderIntro(s){
   $("ilA").innerHTML=lvHTML(A.w); $("ilB").innerHTML=lvHTML(B0.w);
   clearInterval(D.tick); const t=()=>{ const n=Math.max(1,Math.ceil((D.introEnd-Date.now())/1000)); $("iCount").textContent=n; if(D.icLast&&n!==D.icLast){ try{ haptic(n===1?"heavy":"light"); }catch(e){} } D.icLast=n; }; t(); D.tick=setInterval(t,200);
 }
+// karşı taraf internetten oynuyorsa soru ona geç ulaşır, cevabı da bize geç gelir: süre dolduğunda hemen kaybettirme
+function turnGrace(i){ try{ const p=D.g.players[i%2]; return (D.mode==="online"&&p&&p.id!==D.me)?2500:300; }catch(e){ return 300; } }
 function startTurn(i){
   const g=D.g; g.status="play"; g.turn=i; g.v++; D.endAt=Date.now()+15000;
-  clearTimeout(D.timer); D.timer=setTimeout(()=>{ if(g.status==="play"&&g.turn===i) finish(1-(i%2),"time"); },15000+300);
+  clearTimeout(D.timer); D.timer=setTimeout(()=>{ if(g.status==="play"&&g.turn===i) finish(1-(i%2),"time"); },15000+turnGrace(i));
   send({t:"state",s:pub()}); applyState(pub());
   if(D.mode==="bot" && i%2===1) botPlay(i);
 }
@@ -2977,7 +3036,7 @@ function hostJoker(i){
   const g=D.g; if(g.status!=="play"||g.turn!==i) return;
   g.jk=g.jk||[]; if(g.jk[i]) return; g.jk[i]=1; g.v++;
   D.endAt+=5000; clearTimeout(D.timer);
-  D.timer=setTimeout(()=>{ if(g.status==="play"&&g.turn===i) finish(1-(i%2),"time"); },Math.max(0,D.endAt-Date.now())+300);
+  D.timer=setTimeout(()=>{ if(g.status==="play"&&g.turn===i) finish(1-(i%2),"time"); },Math.max(0,D.endAt-Date.now())+turnGrace(i));
   send({t:"state",s:pub()}); applyState(pub());
 }
 function hostAnswer(i,w,gm){
@@ -3138,12 +3197,13 @@ function showEnd(){
   $("dEndLives").innerHTML = D.mode==="bot" ? "🤖 Antrenman — can harcanmadı" : unlimited ? "♾️ Sınırsız can — can gitmedi" : (!draw&&!won ? `❤️ −1 · Kalan can: ${lives}` : `Canların: ${"❤️".repeat(lives)||"0"}`);
   $("dEndLvUp").innerHTML="";
   if(D.lvUp){ const L=D.lvUp; D.lvUp=0; $("dEndLvUp").innerHTML=`<div class="lvup"><span class="t">🎉 SEVİYE ATLADIN!</span>${lvHTML(D.stat.w,"lg")}<small>Seviye ${L} · ${LV_TIERS[tierOf2(L)][1]}</small></div>`; setTimeout(()=>{ try{ applause(); }catch(e){} },1200); }
+  renderRm();
   dShow("dEnd");
 }
 function leaveDuel(){ try{ invMode(false); }catch(e){} stopSeek(); clearInterval(D.seekTimer); clearTimeout(D.noOppT); try{ $("dNoOpp").classList.add("hidden"); }catch(e){}
   clearTimeout(D.timer); clearInterval(D.tick); clearInterval(D.rebro);
   D.offs.forEach(f=>{try{f();}catch(e){}}); D.offs=[];
-  try{ D.r&&D.r.leave(); }catch(e){} D.r=null; D.g=null; D.lastTurn=-1; D.counted=false; D.mode=null; D.introShown=false; D.ansTurn=-1; D.ansGame=null; D.endSfx=false; D.endAd=false; D.endMsg=null; D.endConf=false; clearTimeout(D.adT);
+  try{ D.r&&D.r.leave(); }catch(e){} D.r=null; D.g=null; D.rm={me:false,op:false,gone:false}; D.lastTurn=-1; D.counted=false; D.mode=null; D.introShown=false; D.ansTurn=-1; D.ansGame=null; D.endSfx=false; D.endAd=false; D.endMsg=null; D.endConf=false; clearTimeout(D.adT);
 }
 
 // ---------- düello çarkı ----------
@@ -3155,7 +3215,7 @@ function buildDWheel(letters){
     const el=document.createElement("div"); el.className="L"; el.textContent=ch; el.style.left=(x*100)+"%"; el.style.top=(y*100)+"%"; wh.appendChild(el); dPos.push({x,y,el,ch}); });
   dLines();
 }
-function dHit(px,py){ const r=$("dWheel").getBoundingClientRect(), x=(px-r.left)/r.width, y=(py-r.top)/r.height; let bi=-1; dPos.forEach((p,i)=>{ if(Math.hypot(p.x-x,p.y-y)<0.11) bi=i; }); return {bi,x,y}; }
+function dHit(px,py){ const r=$("dWheel").getBoundingClientRect(), x=(px-r.left)/r.width, y=(py-r.top)/r.height; let bi=-1, bd=0.135; dPos.forEach((p,i)=>{ const d=Math.hypot(p.x-x,p.y-y); if(d<bd){ bd=d; bi=i; } }); return {bi,x,y}; }
 function dLines(){
   const svg=$("dLines"), r=$("dWheel").getBoundingClientRect(); svg.setAttribute("viewBox",`0 0 ${r.width} ${r.height}`);
   const pts=dPath.map(i=>[dPos[i].x*r.width,dPos[i].y*r.height]); if(dDraw&&dPtr&&dPath.length) pts.push([dPtr.x*r.width,dPtr.y*r.height]);
@@ -3174,7 +3234,8 @@ function dSubmit(w,gm){
   if(w!==QW(D.g.qs[i])){ const c=$("dCur").parentElement; $("dCur").textContent=w; c.className="dcur bad"; SFX.bad(); setTimeout(()=>{c.className="dcur";$("dCur").textContent="";},600); return; }
   SFX.ok(); D.myTurn=false; D.ansTurn=i; D.ansGame=D.g.code; $("dWheel").classList.add("off");
   if(D.mode==="online" && D.turnAt && Date.now()-D.turnAt<=3000 && !store.get("bFast",0)){ store.set("bFast",1); try{ checkBadges(); saveProfile(); }catch(e){} }
-  if(D.host) hostAnswer(i,w,gm); else send({t:"ans",i,w,id:D.me,gm:gm?1:0});
+  if(D.host) hostAnswer(i,w,gm); else { const msg={t:"ans",i,w,id:D.me,gm:gm?1:0}, code=D.g.code; send(msg);
+    clearInterval(D.ansRetry); let n=0; D.ansRetry=setInterval(()=>{ if(++n>10||!D.g||D.g.code!==code||D.g.status!=="play"||D.g.turn!==i||D.ansTurn!==i){ clearInterval(D.ansRetry); return; } send(msg); },1000); }
 }
 
 // ---------- düğmeler ----------
@@ -3215,7 +3276,7 @@ $("dFriendBtn").onclick=()=>{ const f=$("dFriend"); f.classList.toggle("hidden")
 $("dCreate").onclick=()=>{ D.quick=false; D.retries=0; if(!nameOk()) return; if(!$("dName").value.trim()){ toast("Önce adını yaz"); $("dName").focus(); return; } joinRoom(rcode(),true).then(()=>{ $("dWaitNote").textContent="Oda kodunu arkadaşına gönder"; $("dWaitCode").style.display=""; $("dWaitTitle").textContent="Arkadaşın bekleniyor…"; }); };
 $("dJoin").onclick=()=>{ D.quick=false; D.retries=0; if(!nameOk()) return; const c=$("dCode").value.trim().toUpperCase(); if(c.length<4){ toast("4 haneli oda kodunu gir"); return; } if(!$("dName").value.trim()){ toast("Önce adını yaz"); return; } joinRoom(c,false).then(()=>{ $("dWaitCode").style.display=""; $("dWaitTitle").textContent="Odaya bağlanılıyor…"; }); };
 $("dCancel").onclick=()=>{ D.quick=false; D.retries=0; leaveDuel(); dShow("dLobby"); };
-$("dAgain").onclick=()=>{ const go=()=>{ leaveDuel(); dShow("dLobby"); renderLives(); };
+$("dAgain").onclick=()=>{ try{ if(D.g&&D.g.status==="end"&&D.mode==="online"&&!D.quick) send({t:"rmx",id:D.me}); }catch(e){} const go=()=>{ leaveDuel(); dShow("dLobby"); renderLives(); };
   // maç sonu reklamı: oyuncu sonuç ekranından hızlı çıksa da reklam bir kez gösterilir
   if(D.endAd&&!D.endAdShown){ D.endAdShown=true; clearTimeout(D.adT); showInterstitial(go); } else go(); };
 $("dBot").onclick=()=>{ leaveDuel(); D.mode="bot"; D.host=true; D.me="me";
@@ -3339,6 +3400,16 @@ function renderSpin(){ const st=spinState(); const can=st.free>0;
   $("spinAdBtn").classList.toggle("hidden", can||st.ad<=0); $("spinAdBtn").disabled=spinning;
   $("spinSub").textContent= can?"Her gün 1 bedava çevirme hakkın var!": st.ad>0?"Reklam izleyerek 1 kez daha çevirebilirsin.":"Yarın yeni çevirme hakkın gelecek 🌙";
   $("hDaily").classList.toggle("has", st.free>0||st.ad>0); $("hDailyDot").textContent= st.free+st.ad; }
+
+// ===== İlk açılış isim ekranı =====
+function nmCheck(show){ const v=$("nmInput").value.trim(); $("nmCnt").textContent=$("nmInput").value.length+"/16"; setAv($("nmAv"),v||"?",myPh());
+  let e=""; if(v.length&&v.length<2) e="En az 2 harf yazmalısın"; else if(v && /^oyuncu\d*$/i.test(v)) e="Lütfen kendi adını yaz"; else if(v && badName(v)) e="🚫 Bu isim uygun değil";
+  $("nmErr").textContent=show?e:""; $("nmInput").classList.toggle("err",!!(show&&e)); $("nmGo").disabled=!v||!!e; return !e&&!!v; }
+$("nmInput").addEventListener("input",()=>nmCheck(true));
+$("nmInput").addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("nmGo").click(); });
+function openNameAsk(){ $("nmInput").value=""; nmCheck(false); $("ovName").classList.remove("hidden"); setTimeout(()=>{ try{$("nmInput").focus();}catch(e){} },300); }
+$("nmGo").onclick=()=>{ if(!nmCheck(true)) return; const v=$("nmInput").value.trim().slice(0,16); store.set("pname",v); try{ $("dName").value=v; }catch(e){} try{ saveProfile(); }catch(e){} try{ crowdPut(true); }catch(e){} $("ovName").classList.add("hidden"); toast("👋 Hoş geldin "+v+"!"); const nx=D.nmAfter; D.nmAfter=null; if(nx) setTimeout(nx,700); };
+window.openNameAsk=openNameAsk;
 function openSpin(){ spinState(); drawSpin(); $("spinRes").textContent=""; renderSpin(); $("ovSpin").classList.remove("hidden"); }
 function doSpin(dir){ if(spinning) return; const st=spinState(); if(st.free<=0) return;
   store.set("spinFree",0); spinning=true; renderSpin(); $("spinRes").textContent=""; $("spinRes").classList.remove("pop");
@@ -3464,7 +3535,13 @@ document.addEventListener("visibilitychange",()=>{ clearTimeout(nfLifeT); if(!do
 renderSpin();
 showHome();
 // oyuna her gün ilk girişte çark kendiliğinden açılır
-setTimeout(()=>{ const st=spinState(); if(st.free>0 && !store.get("spinShown",0)){ store.set("spinShown",1); openSpin(); } else setTimeout(maybeAskNotif,1500); },900);
+function startPopups(){ const st=spinState(); if(st.free>0 && !store.get("spinShown",0)){ store.set("spinShown",1); openSpin(); } else setTimeout(maybeAskNotif,1500); }
+const hasRealName=()=>{ const n=String(store.get("pname","")||"").trim(); return n.length>=2 && !/^oyuncu\d*$/i.test(n) && !badName(n); };
+setTimeout(async()=>{ try{
+  if(!hasRealName()){ // oyunu silip yükleyenlerin ismi sunucudan gelebilir: kısa bir süre bekle
+    for(let k=0;k<16&&!hasRealName()&&!(D.profLoaded)&&navigator.onLine!==false;k++) await new Promise(r=>setTimeout(r,250));
+    if(!hasRealName()){ D.nmAfter=startPopups; openNameAsk(); return; } }
+}catch(e){} startPopups(); },900);
 </script>
 
 <script>
