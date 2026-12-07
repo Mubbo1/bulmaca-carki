@@ -2383,7 +2383,7 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="121";
+const APP_VER="122";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
@@ -2806,9 +2806,12 @@ async function claimWeekly(){
   const prev=wkey(Date.now()-7*864e5);
   if(store.get("rwk","")===prev) return;
   try{
-    const s=await D.db.collection("profiles").orderBy(prev,"desc").limit(12).get();
-    const ban=await cheaters();
-    const top=s.docs.filter(d=>!ban.has(d.id)&&(d.data()[prev]||0)>0).slice(0,5);
+    // Not: RTDB'de haftalık alan için index olmadığından sıralama sunucuda değil cihazda yapılır
+    // (önceki orderBy(prev) sorgusu "Index not defined" hatası verip ödülü hiç dağıtmıyordu).
+    const s=await D.db.collection("profiles").limit(5000).get();
+    const ban=await cheaters(); try{ await loadBans(); Object.entries(D.bans||{}).forEach(([u,b])=>{ if(b&&b.out) ban.add(u); }); }catch(e){}
+    let rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!ban.has(r.id)&&(r[prev]||0)>0).sort((a,b)=>(b[prev]||0)-(a[prev]||0));
+    const top=rankDedup(rows).slice(0,5);
     store.set("rwk",prev);
     const i=top.findIndex(d=>d.id===D.uid);
     if(i<0) return;
@@ -2858,7 +2861,7 @@ function rankDedup(rows){ const seen=new Set(), out=[];
   return out; }
 async function fetchRank(rc){
   const wk=wkey(), wf=rc?"w_"+rc:wk;
-  const [snap,ban]=await Promise.all([ D.db.collection("profiles").get(), cheatersCached().then(async s=>{ await loadBans(); Object.entries(D.bans||{}).forEach(([u,b])=>{ if(b&&b.out) s.add(u); }); return s; }) ]);
+  const [snap,ban]=await Promise.all([ D.db.collection("profiles").limit(5000).get(), cheatersCached().then(async s=>{ await loadBans(); Object.entries(D.bans||{}).forEach(([u,b])=>{ if(b&&b.out) s.add(u); }); return s; }) ]);
   const all=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!ban.has(r.id));
   let rows=all.map(r=>rc?{...r,sc:r["w_"+rc]||0,wins:r["w_"+rc]||0,losses:r["l_"+rc]||0,draws:0}:{...r,sc:r[wk]||0}).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,50);
   let wkEmpty=false;
