@@ -2848,14 +2848,22 @@ async function saveProfile(){
 let rankCache={}; try{ rankCache=JSON.parse(localStorage.getItem("bc_rankCache")||"{}")||{}; }catch(e){}
 let cheatCache={t:0,v:null};
 async function cheatersCached(){ if(cheatCache.v&&Date.now()-cheatCache.t<300000) return new Set(cheatCache.v); const s=await cheaters(); cheatCache={t:Date.now(),v:[...s]}; return s; }
+// Aynı kişinin birden çok hesabı (uygulamayı silip kurma, web + telefon) sıralamada tekrar görünmesin:
+// aynı isimli satırlardan sadece en yüksek puanlısı kalır. "Oyuncu" / isimsizler birleştirilmez.
+function rankDedup(rows){ const seen=new Set(), out=[];
+  for(const r of rows){ const n=String(cleanName(r.name||"")||"").trim().toLocaleLowerCase("tr").replace(/\s+/g," ");
+    if(!n||n==="oyuncu"){ out.push(r); continue; }
+    if(r.id===D.uid){ /* kendi satırın her zaman görünsün; aynı isimli daha yüksek eski hesabın yerine geçmez ama kaybolmaz */ }
+    if(seen.has(n) && r.id!==D.uid) continue; seen.add(n); out.push(r); }
+  return out; }
 async function fetchRank(rc){
   const wk=wkey(), wf=rc?"w_"+rc:wk;
   const [snap,ban]=await Promise.all([ D.db.collection("profiles").get(), cheatersCached().then(async s=>{ await loadBans(); Object.entries(D.bans||{}).forEach(([u,b])=>{ if(b&&b.out) s.add(u); }); return s; }) ]);
   const all=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!ban.has(r.id));
-  let rows=all.map(r=>rc?{...r,sc:r["w_"+rc]||0,wins:r["w_"+rc]||0,losses:r["l_"+rc]||0,draws:0}:{...r,sc:r[wk]||0}).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)).slice(0,50);
+  let rows=all.map(r=>rc?{...r,sc:r["w_"+rc]||0,wins:r["w_"+rc]||0,losses:r["l_"+rc]||0,draws:0}:{...r,sc:r[wk]||0}).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,50);
   let wkEmpty=false;
   // Hafta yeni başladıysa kimsede haftalık galibiyet olmaz; tablo boş kalmasın diye tüm zamanlar gösterilir
-  if(!rows.length && !rc){ wkEmpty=true; rows=all.map(r=>({...r,sc:r.wins||0})).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)).slice(0,50); }
+  if(!rows.length && !rc){ wkEmpty=true; rows=all.map(r=>({...r,sc:r.wins||0})).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,50); }
   return {rows:rows.map(r=>({id:r.id,name:r.name,ph:r.ph,bd:r.bd,wins:r.wins,losses:r.losses,sc:r.sc})),wkEmpty,wk};
 }
 async function loadRank(){
