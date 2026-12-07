@@ -2791,6 +2791,8 @@ function renderStats(){
 function weekMonday(t){ const d=new Date(t||Date.now()); const off=(d.getUTCDay()+6)%7;
   return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-off)); }
 const wkey=t=>"wk_"+weekMonday(t).toISOString().slice(0,10).replace(/-/g,"_");
+// 30 Kas haftası: eski sürümdeki kayıt hatası BİRHAT ve Battal'ın haftalık puanını sildi; doğru değerler (sıralama kaydından)
+const WK_FIX={wk_2026_11_30:{"XLa0C3B7bpRJgZdxJzEcCCQ2h4o2":20,"ryphA0HMvsfFAHgmjxh0MNVhAtI3":17}};
 const WK_PRIZE=[["gem",25],["gem",20],["gem",15],["coin",1000],["coin",500]];
 const wkPrizeTxt=i=>{ const p=WK_PRIZE[i]; return p? `${p[1].toLocaleString("tr-TR")} ${p[0]==="gem"?"💎":"🪙"}`:""; };
 const wkOrd=n=>["BİRİNCİSİ","İKİNCİSİ","ÜÇÜNCÜSÜ","DÖRDÜNCÜSÜ","BEŞİNCİSİ"][n-1]||"";
@@ -2810,7 +2812,8 @@ async function claimWeekly(){
     // (önceki orderBy(prev) sorgusu "Index not defined" hatası verip ödülü hiç dağıtmıyordu).
     const s=await D.db.collection("profiles").limit(5000).get();
     const ban=await cheaters(); try{ await loadBans(); Object.entries(D.bans||{}).forEach(([u,b])=>{ if(b&&b.out) ban.add(u); }); }catch(e){}
-    let rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!ban.has(r.id)&&(r[prev]||0)>0).sort((a,b)=>(b[prev]||0)-(a[prev]||0));
+    const fx=WK_FIX[prev]||{};
+    let rows=s.docs.map(d=>({id:d.id,...d.data()})).map(r=>(fx[r.id]?{...r,[prev]:Math.max(+r[prev]||0,fx[r.id])}:r)).filter(r=>!ban.has(r.id)&&(r[prev]||0)>0).sort((a,b)=>(b[prev]||0)-(a[prev]||0));
     const top=rankDedup(rows).slice(0,5);
     store.set("rwk",prev);
     const i=top.findIndex(d=>d.id===D.uid);
@@ -2837,7 +2840,7 @@ async function loadProfile(){ if(!(D.db&&D.uid)) return false;
       if(d.g100k) D.g100k=1; if(D.uid==="XLa0C3B7bpRJgZdxJzEcCCQ2h4o2"&&!store.get("gift100k",0)&&!d.g100k){ store.set("gift100k",1); try{ addCoins(100000); toast("🎁 Hediye: +100.000 🪙"); }catch(e){} D.needFix=1; D.g100k=1; }
       if(d.g5kB) D.g5kB=1; if(D.uid==="ryphA0HMvsfFAHgmjxh0MNVhAtI3"&&!store.get("gift5kB",0)&&!d.g5kB){ store.set("gift5kB",1); try{ addCoins(5000); toast("🎁 Hediye: +5.000 🪙"); }catch(e){} D.needFix=1; D.g5kB=1; }
       // haftalık alanlar korunur: profil set() ile baştan yazıldığı için geçen haftanın puanı siliniyordu
-      { const keep=wkey(Date.now()-14*864e5); D.wkKeep={}; Object.keys(d).forEach(k=>{ if(/^wk_\d{4}_\d{2}_\d{2}$/.test(k) && k>=keep) D.wkKeep[k]=+d[k]||0; }); }
+      { const keep=wkey(Date.now()-14*864e5); D.wkKeep={}; Object.keys(d).forEach(k=>{ if(/^wk_\d{4}_\d{2}_\d{2}$/.test(k) && k>=keep) D.wkKeep[k]=+d[k]||0; }); Object.entries(WK_FIX).forEach(([k,m])=>{ if(k>=keep&&m[D.uid]) D.wkKeep[k]=Math.max(D.wkKeep[k]||0,m[D.uid]); }); }
       D.stat=ns; D.profLoaded=true; statBackup();
       if(!$("dName").value && d.name){ $("dName").value=d.name; store.set("pname",d.name); }
       if(D.needFix||ns.w!==(+d.wins||0)||ns.l!==(+d.losses||0)) setTimeout(saveProfile,300);
