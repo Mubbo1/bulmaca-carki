@@ -2868,10 +2868,10 @@ async function fetchRank(rc){
   const wk=wkey(), wf=rc?"w_"+rc:wk;
   const [snap,ban]=await Promise.all([ D.db.collection("profiles").limit(5000).get(), cheatersCached().then(async s=>{ await loadBans(); Object.entries(D.bans||{}).forEach(([u,b])=>{ if(b&&b.out) s.add(u); }); return s; }) ]);
   const all=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!ban.has(r.id));
-  let rows=all.map(r=>rc?{...r,sc:r["w_"+rc]||0,wins:r["w_"+rc]||0,losses:r["l_"+rc]||0,draws:0}:{...r,sc:r[wk]||0}).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,50);
+  let rows=all.map(r=>rc?{...r,sc:r["w_"+rc]||0,wins:r["w_"+rc]||0,losses:r["l_"+rc]||0,draws:0}:{...r,sc:r[wk]||0}).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,100);
   let wkEmpty=false;
   // Hafta yeni başladıysa kimsede haftalık galibiyet olmaz; tablo boş kalmasın diye tüm zamanlar gösterilir
-  if(!rows.length && !rc){ wkEmpty=true; rows=all.map(r=>({...r,sc:r.wins||0})).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,50); }
+  if(!rows.length && !rc){ wkEmpty=true; rows=all.map(r=>({...r,sc:r.wins||0})).filter(r=>(r.sc||0)>0).sort((a,b)=>(b.sc||0)-(a.sc||0)); rows=rankDedup(rows).slice(0,100); }
   return {rows:rows.map(r=>({id:r.id,name:r.name,ph:r.ph,bd:r.bd,wins:r.wins,losses:r.losses,sc:r.sc})),wkEmpty,wk};
 }
 async function loadRank(){
@@ -3082,7 +3082,7 @@ async function broadcastUpdate(){ if(!isAdmin()||!D.db) return;
 $("btnAdmUpd").onclick=broadcastUpdate;
 async function frIsOnline(u){ try{ const o=(await firebase.database().ref("online/"+u).get()).val(); return !!(o&&Date.now()-(o.t||0)<10*60e3); }catch(e){ return false; } }
 async function notifyFriendsOnline(){ try{ if(Date.now()-store.get("pushOnAt",0)<10*60e3) return; const ks=Object.keys(frMap()); if(!ks.length) return; store.set("pushOnAt",Date.now());
-  for(const u of ks.slice(0,40)){ if(!(await frIsOnline(u))) pushSend(u,"online"); } }catch(e){} }
+  for(const u of ks.slice(0,100)){ if(!(await frIsOnline(u))) pushSend(u,"online"); } }catch(e){} }
 async function pushInit(){ try{ const C=window.Capacitor; if(!(C&&C.isNativePlatform&&C.isNativePlatform())||D.pushInit) return; const PN=C.Plugins&&C.Plugins.PushNotifications; if(!PN) return; D.pushInit=true;
   PN.addListener("registration",async tk=>{ try{ const v=tk&&tk.value; if(!v||!D.uid) return; if(store.get("pushTk","")===v&&store.get("pushTkU","")===D.uid&&Date.now()-store.get("pushTkT",0)<7*864e5) return;
     await firebase.database().ref("push/"+D.uid).set({tk:v,t:Date.now()}); store.set("pushTk",v); store.set("pushTkU",D.uid); store.set("pushTkT",Date.now()); }catch(e){} });
