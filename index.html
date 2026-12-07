@@ -2463,7 +2463,7 @@ async function fbInit(){
   };
   const db={
     doc(path){ const ref=rdb.ref(path); return { async get(){ const s=await ref.get(); return {exists:s.exists(), data:()=>s.val()}; }, set(v){ return ref.set(v); } }; },
-    collection(path){ const q={o:null,n:50}; const api={ orderBy(f){ q.o=f; return api; }, limit(n){ q.n=n; return api; },
+    collection(path){ const q={o:null,n:5000}; const api={ orderBy(f){ q.o=f; return api; }, limit(n){ q.n=n; return api; },
       async get(){ const s=await rdb.ref(path).orderByChild(q.o||"wins").limitToLast(q.n).get(); const docs=[]; s.forEach(c=>{ docs.push({id:c.key,data:()=>c.val()}); }); docs.reverse(); return {docs}; } }; return api; }
   };
   return {room:lobby, db, uid};
