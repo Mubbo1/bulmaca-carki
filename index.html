@@ -262,7 +262,11 @@
   .hbtn.cat{box-shadow:0 5px 0 #4a148c,0 6px 20px #7b2cbf88}
   #home .cont{color:#fff;text-shadow:0 1px 4px #000}
 
-  #duel{position:absolute;inset:0;z-index:28;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,#3b1f6b,#0b1d2e 70%);overflow-y:auto}
+  #duel{position:absolute;inset:0;z-index:28;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,#3b1f6b,#0b1d2e 70%);overflow-y:auto;overflow-x:hidden;overscroll-behavior:none}
+#duel.ingame{overflow:hidden}
+#duel.ingame #dGame{min-height:0;flex:1 1 auto}
+#duel.ingame #dGame>*{flex-shrink:0}
+@media(max-width:340px){#dFrInbox .t{display:none}}
   .dpage{padding:12px 14px 20px;display:flex;flex-direction:column;gap:12px}
   .dtabs{display:flex;background:#0006;border-radius:14px;padding:4px}
   .dtabs button{flex:1;border:0;background:none;color:#cfd8ff;font:inherit;font-weight:800;font-size:16px;padding:8px;border-radius:10px;cursor:pointer}
@@ -2383,7 +2387,7 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="123";
+const APP_VER="124";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
@@ -2679,7 +2683,16 @@ function logoClone(){ const l=document.querySelector("#home .logo").cloneNode(tr
 setTimeout(()=>{ try{ $("dWaitLogo").appendChild(logoClone()); $("dIntroLogo").appendChild(logoClone()); }catch(e){} },0);
 
 // ---------- ekranlar ----------
-function dShow(id){ ["dLobby","dWait","dIntro","dGame","dEnd"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); }
+function dShow(id){ ["dLobby","dWait","dIntro","dGame","dEnd"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); const du=$("duel"), g=(id==="dGame"||id==="dIntro"); du.classList.toggle("ingame",g); if(g){ du.scrollTop=0; du.scrollLeft=0; requestAnimationFrame(fitDWheel); } }
+// çark kalan boşluğa sığsın (küçük ekranlarda soru uzunsa çark küçülür, ekran kaymaz)
+function fitDWheel(){ try{ const du=$("duel"); if(!du.classList.contains("ingame")||$("dGame").classList.contains("hidden")) return; const wh=$("dWheel");
+  wh.style.width=wh.style.height="0px"; const avail=du.getBoundingClientRect().bottom - wh.getBoundingClientRect().top - 16;
+  const sz=Math.round(Math.max(100,Math.min(innerWidth*0.64,250,avail))); wh.style.width=wh.style.height=sz+"px"; if(typeof dLines==="function") dLines(); }catch(e){} }
+addEventListener("resize",()=>requestAnimationFrame(fitDWheel));
+try{ new ResizeObserver(()=>requestAnimationFrame(fitDWheel)).observe($("dQ")); }catch(e){}
+// oyun sırasında düello ekranı kaymasın (iPhone'da çarkı sürüklerken sayfa kayıyordu)
+$("duel").addEventListener("touchmove",e=>{ if($("duel").classList.contains("ingame")) e.preventDefault(); },{passive:false});
+$("duel").addEventListener("scroll",()=>{ const du=$("duel"); if(du.classList.contains("ingame")&&(du.scrollTop||du.scrollLeft)){ du.scrollTop=0; du.scrollLeft=0; } });
 async function openDuel(){
   $("duel").classList.remove("hidden"); dShow("dLobby"); renderLives();
   try{ $("dName").value=store.get("pname",""); }catch(e){}
