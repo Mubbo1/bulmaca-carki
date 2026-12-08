@@ -92,7 +92,7 @@ workflows:
         script: |
           cd ios/App
           agvtool new-version -all ${BUILD_NUMBER:-1}
-          agvtool new-marketing-version 1.0.11
+          agvtool new-marketing-version 1.0.12
       - name: iOS uygulamasını paketle
         script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
     artifacts:
@@ -187,7 +187,7 @@ workflows:
         script: |
           cd ios/App
           agvtool new-version -all ${BUILD_NUMBER:-1}
-          agvtool new-marketing-version 1.0.11
+          agvtool new-marketing-version 1.0.12
       - name: iOS uygulamasını paketle
         script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
     artifacts:
@@ -282,7 +282,7 @@ workflows:
               s=s.replace('release {\n            minifyEnabled','release {\n            signingConfig signingConfigs.release\n            minifyEnabled',1)
           s=s.replace('versionCode 1','versionCode '+__import__('os').environ.get('BUILD_NUMBER','1'))
           import re
-          s=re.sub(r'versionName\s+"[^"]*"','versionName "1.0.11"',s)
+          s=re.sub(r'versionName\s+"[^"]*"','versionName "1.0.12"',s)
           open(p,'w').write(s); print('imza hazır')
           v='android/variables.gradle'; t=open(v).read()
           t=re.sub(r'minSdkVersion\s*=\s*\d+','minSdkVersion = 24',t)
