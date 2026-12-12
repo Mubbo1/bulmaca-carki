@@ -2387,14 +2387,14 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="125";
+const APP_VER="126";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
 // ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
-const STORE_VER="1.0.12";
+const STORE_VER="1.0.13";
 const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
 function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
