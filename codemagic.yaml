@@ -214,7 +214,7 @@ workflows:
         script: npx @capacitor/assets generate --android --iconBackgroundColor '#5a189a' --splashBackgroundColor '#3c096c' --splashBackgroundColorDark '#3c096c'
       - name: AdMob kimliği ve dikey ekran
         script: |
-          AID="${ADMOB_ANDROID_APP_ID:-ca-app-pub-3940256099942544~3347511713}"
+          AID="${ADMOB_ANDROID_APP_ID:-ca-app-pub-4184102551865093~2556813205}"
           python3 - "$AID" <<'PY2'
           import sys,re
           aid=sys.argv[1]; p='android/app/src/main/AndroidManifest.xml'; s=open(p).read()
@@ -255,7 +255,7 @@ workflows:
         script: npx @capacitor/assets generate --android --iconBackgroundColor '#5a189a' --splashBackgroundColor '#3c096c' --splashBackgroundColorDark '#3c096c'
       - name: AdMob kimliği ve dikey ekran
         script: |
-          AID="${ADMOB_ANDROID_APP_ID:-ca-app-pub-3940256099942544~3347511713}"
+          AID="${ADMOB_ANDROID_APP_ID:-ca-app-pub-4184102551865093~2556813205}"
           python3 - "$AID" <<'PY'
           import sys,re
           aid=sys.argv[1]; p='android/app/src/main/AndroidManifest.xml'; s=open(p).read()
