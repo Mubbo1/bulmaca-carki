@@ -280,7 +280,7 @@ workflows:
               }
               buildTypes {''',1)
               s=s.replace('release {\n            minifyEnabled','release {\n            signingConfig signingConfigs.release\n            minifyEnabled',1)
-          s=s.replace('versionCode 1','versionCode '+__import__('os').environ.get('BUILD_NUMBER','1'))
+          s=s.replace('versionCode 1','versionCode '+str(1000+int(__import__('os').environ.get('BUILD_NUMBER','1'))))
           import re
           s=re.sub(r'versionName\s+"[^"]*"','versionName "1.0.13"',s)
           open(p,'w').write(s); print('imza hazır')
