@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bulmaca Çarkı — Ücretsiz İndir</title>
+<meta property="og:title" content="Bulmaca Çarkı — Bu soruyu sen bilir misin? 🤔">
+<meta property="og:description" content="Harfleri kaydır, bulmacayı çöz! Ücretsiz Türkçe kelime ve genel kültür oyunu.">
+<meta property="og:image" content="https://mubbo1.github.io/bulmaca-carki/icons/icon-512.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;
+    background:radial-gradient(circle at 50% 0%,#7b2cbf,#3c096c 55%,#10002b);display:flex;align-items:center;justify-content:center;padding:24px}
+  .c{max-width:380px;width:100%;text-align:center}
+  img{width:110px;height:110px;border-radius:26px;box-shadow:0 10px 30px #0007}
+  h1{margin:14px 0 4px;font-size:30px}
+  p{opacity:.88;line-height:1.45;margin:6px 0 18px}
+  .code{display:none;background:#ffffff1f;border:2px dashed #ffd166;border-radius:16px;padding:12px;margin:0 0 18px}
+  .code b{display:block;font-size:32px;letter-spacing:4px;color:#ffd166;margin:4px 0}
+  .code small{opacity:.85}
+  a.b{display:block;margin:10px 0;padding:15px;border-radius:16px;font-weight:800;font-size:18px;text-decoration:none}
+  .y{background:#ffb703;color:#240046}.w{background:#fff;color:#240046}
+</style>
+</head>
+<body><div class="c">
+  <img src="icons/icon-512.png" alt="Bulmaca Çarkı">
+  <h1>Bulmaca Çarkı</h1>
+  <p>Harfleri kaydır, soruları çöz, dünyayı gez! Ücretsiz Türkçe kelime ve genel kültür oyunu.</p>
+  <div class="code" id="code">🎁 Davet kodun:<b id="cv"></b><small>Oyunu indirince ana ekrandaki <b style="display:inline;font-size:inherit;letter-spacing:0;color:#fff">🤝 Davet</b> butonuna bu kodu yaz, 5 bölüm geçince ikinize de 10 💎!</small></div>
+  <a class="b y" id="ios" href="https://apps.apple.com/tr/app/id6835316819">📲 App Store'dan İndir</a>
+  <a class="b w" id="and" href="https://play.google.com/store/apps/details?id=com.bulmacacarki.game">▶ Google Play'den İndir</a>
+</div>
+<script>
+  var q=new URLSearchParams(location.search), c=(q.get("d")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  if(c.length===6){ document.getElementById("cv").textContent=c; document.getElementById("code").style.display="block"; }
+  var ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), isAnd=/Android/i.test(ua);
+  if(isIOS) document.getElementById("and").style.display="none";
+  if(isAnd) document.getElementById("ios").style.display="none";
+</script>
+</body></html>

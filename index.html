@@ -115,6 +115,62 @@
   .sres.pop{animation:pulse .6s ease-in-out 2}
   .spinbox button.gold{background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500}
   .spinbox button:disabled{opacity:.45}
+  .dsbox{background:linear-gradient(180deg,#0f3d5e,#081f33);color:#fff;text-align:center}
+  .dsbox h2{color:#ffd166;margin-bottom:2px;white-space:nowrap;padding:0 34px;font-size:clamp(19px,5.6vw,25px)}.dsbox .note{color:#b9d7ee}
+  .dssub{font-size:14px;color:#cfe6f7;margin-bottom:10px}
+  .dsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:6px 0 12px}
+  .dscell{position:relative;background:#ffffff14;border:2px solid #ffffff26;border-radius:12px;padding:6px 2px 7px;font-weight:800}
+  .dscell .dn{font-size:11px;color:#9fc3dd;font-weight:700}
+  .dscell .di{font-size:22px;line-height:1.25}
+  .dscell .dv{font-size:14px}
+  .dscell.big{grid-column:span 2;background:linear-gradient(135deg,#ffd16633,#f4a26133);border-color:#ffd16688}
+  .dscell.done{opacity:.55}.dscell.done::after{content:"✔";position:absolute;top:-7px;right:-5px;width:20px;height:20px;line-height:20px;border-radius:50%;background:#06d6a0;color:#fff;font-size:12px}
+  .dscell.today{border-color:#ffd166;background:#ffd16633;box-shadow:0 0 0 3px #ffd16644;animation:dsPulse 1.2s ease-in-out infinite}
+  @keyframes dsPulse{50%{transform:scale(1.06)}}
+  .dsbox button.gold{background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500}
+  .dsbox button,#winDbl{white-space:nowrap;font-size:clamp(15px,4.6vw,19px)}
+  .dsbox button.ghost{background:#ffffff1f;color:#fff}
+  .hchips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:nowrap}
+  .hchip{position:relative;font:inherit;font-weight:800;font-size:15px;color:#fff;border:1.5px solid #ffffff55;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px #0005}
+  .hchip.dpz{background:linear-gradient(135deg,#ef476f,#b5179e)}
+  .hchip.inv{background:linear-gradient(135deg,#06d6a0,#118ab2)}
+  .hchip.off{background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500;animation:offPulse 2s ease-in-out infinite}
+  @keyframes offPulse{50%{transform:scale(1.06)}}
+  .hchip.dpz span{position:absolute;top:-7px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+  .hchip.dpz.has span{display:flex}
+  @media (max-height:620px){ #home .tag{display:none} .hchips{margin-top:8px} .hchip{font-size:13px;padding:5px 10px} }
+  .hchips{flex-shrink:0}
+  #homeSnow{position:absolute!important;inset:0;z-index:1!important;opacity:.45}
+  .invbox,.offbox{color:#fff;text-align:center}
+  .invbox{background:linear-gradient(180deg,#0b4f6c,#062a3a)}
+  .invbox h2,.offbox h2{color:#ffd166}
+  .invtxt{font-size:15px;color:#d6f1ff;line-height:1.45;margin:4px 0 12px}
+  .invcode{background:#ffffff1a;border:2px dashed #ffd166;border-radius:14px;padding:8px;margin-bottom:10px}
+  .invcode b{display:block;font-size:30px;letter-spacing:5px;color:#ffd166}
+  .invcode small{color:#bfe3f5;font-size:12px}
+  .invstat{font-size:14px;color:#d6f1ff;margin:8px 0}
+  .invsep{border-top:1px solid #ffffff2a;margin:12px 0 10px;padding-top:10px;font-weight:800;color:#ffd166}
+  .invrow{display:flex;gap:8px}.invrow input{flex:1;min-width:0;font-size:18px;padding:10px;border-radius:12px;border:0;text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:800}
+  .invrow button{width:auto;padding:0 16px;margin:0}
+  .invbox button.gold,.offbox button.gold{background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500}
+  #invShare{background:#25d366;color:#fff}
+  .offbox{background:radial-gradient(circle at 50% 15%,#7b2cbf,#240046 75%);border:2px solid #ffd16699}
+  .offtag{display:inline-block;background:#ff3b5c;color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:6px}
+  .offitems{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+  .offitems div{background:#ffffff17;border-radius:14px;padding:10px 12px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px;text-align:left}
+  .offitems div i{font-style:normal;font-size:26px}
+  .offitems small{display:block;font-weight:600;font-size:12px;color:#e0c3fc}
+  .offtime{font-size:14px;color:#ffd166;font-weight:800;margin-bottom:10px}
+  .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .snow i{position:absolute;top:-10px;color:#fff;font-style:normal;opacity:.7;animation:snowfall linear infinite}
+  @keyframes snowfall{to{transform:translateY(110vh) rotate(360deg)}}
+  .dpzbox{background:linear-gradient(180deg,#5c1a4a,#2a0a24);color:#fff;text-align:center}
+  .dpzbox h2{color:#ffd166;white-space:nowrap;padding:0 34px;font-size:clamp(19px,5.6vw,25px)}
+  .dpzdate{font-size:15px;color:#f7c6e0;margin:2px 0 10px}
+  .dpzrew{display:inline-flex;gap:10px;background:#ffffff1a;border-radius:999px;padding:8px 18px;font-weight:900;font-size:19px;margin-bottom:12px}
+  .dpzst{font-size:15px;color:#ffe8f4;margin-bottom:12px;line-height:1.4}
+  .dpzbox button.gold{background:linear-gradient(135deg,#ffd166,#f4a261);color:#3a2500}
+  #winDbl{background:linear-gradient(135deg,#06d6a0,#118ab2);color:#fff;margin-top:8px}
   #spinAdBtn{background:#7b2cbf;color:#fff}
   .dailybtn{position:absolute!important;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:3!important;width:54px;height:54px;border-radius:50%;border:2px solid #ffd166;background:radial-gradient(circle at 35% 30%,#ffffff55,#7b2cbf 60%);font-size:26px;cursor:pointer;box-shadow:0 0 16px #ffd16699;animation:dpulse 2s ease-in-out infinite}
   .dailybtn span{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center;padding:0 4px}
@@ -957,6 +1013,8 @@
     <div class="tag">Harfleri kaydır, soruları çöz, dünyayı gez!</div>
     <button class="dailybtn" id="hDaily">🎁<span id="hDailyDot"></span></button>
     <div class="hstats"><span id="hsCoinBtn" class="tap">🪙 <b id="hsCoins">0</b> <i class="plus">+</i></span><span id="hsGemBtn" class="tap">💎 <b id="hsGems">0</b> <i class="plus">+</i></span><span>⭐ <b id="hsStars">0</b></span></div>
+    <span class="snow hidden" id="homeSnow"></span>
+    <div class="hchips"><button class="hchip dpz" id="hDpz">🧩 Günlük<span>1</span></button><button class="hchip inv" id="hInv">🤝 Davet</button><button class="hchip off hidden" id="hOffer">⭐ <b id="hOfferT">Paket</b></button></div>
     <div class="btns">
       <button class="hbtn main" id="hStart">BAŞLA</button>
       <div class="cont" id="hCont"></div>
@@ -1005,6 +1063,7 @@
     <div class="wlevel" id="winLevel"></div>
     <div class="wreward" id="winRew" style="margin-top:10px"><span><i class="gc"></i> +<b id="winCoins">50</b></span></div>
     <div class="wnext" id="winNext"></div>
+    <button id="winDbl" class="hidden">📺 Reklam izle, +50 🪙 daha</button>
     <button id="btnNext">Devam Et ▶</button>
   </div></div>
 
@@ -1088,6 +1147,45 @@
     <div class="note">Parmağınla çarkı kaydırarak da çevirebilirsin. Elmaslar daha zor çıkar!</div>
   </div></div>
 
+  <div class="overlay hidden" id="ovInv"><div class="box invbox xbox"><button class="xclose" id="invClose" aria-label="Kapat">✕</button>
+    <h2>🤝 Arkadaşını Davet Et</h2>
+    <div class="invtxt">Arkadaşın oyunu indirip davet kodunu girsin. <b>5 bölüm</b> geçince <b>ikinize de 10 💎</b>!</div>
+    <div class="invcode">Davet kodun<b id="invMy">······</b><small>Arkadaşın: 🤝 Davet → Davet kodun var mı?</small></div>
+    <button id="invShare">💬 Davet linkini gönder</button>
+    <div class="invstat" id="invStat"></div>
+    <div id="invEnterBox"><div class="invsep">Davet kodun var mı?</div>
+      <div class="invrow"><input id="invIn" maxlength="6" placeholder="KOD" autocomplete="off"><button class="gold" id="invGo">Onayla</button></div>
+      <div class="note" id="invNote">Seni davet edenin kodunu yaz, 5 bölüm geçince 10 💎 senin!</div></div>
+  </div></div>
+
+  <div class="overlay hidden" id="ovOffer"><div class="box offbox xbox"><button class="xclose" id="offClose" aria-label="Kapat">✕</button>
+    <div class="offtag">SADECE YENİ OYUNCULARA</div>
+    <h2>⭐ Başlangıç Paketi</h2>
+    <div class="offitems"><div><i>🚫</i><span>Reklamlar kalıcı olarak kalkar<small>Geçiş reklamı yok, reklamlı ödüller anında gelir</small></span></div>
+      <div><i>💎</i><span>+30 elmas hediye<small>Sadece bu teklifte, normalde ayrı satılır</small></span></div></div>
+    <div class="offtime" id="offTime"></div>
+    <button class="gold" id="offBuy">Satın Al · 199,99 ₺</button>
+    <div class="note">Tek seferlik ödeme. Teklif süresi bitince paket kalkar.</div>
+  </div></div>
+
+  <div class="overlay hidden" id="ovDpz"><div class="box dpzbox xbox"><button class="xclose" id="dpzClose" aria-label="Kapat">✕</button>
+    <h2>🧩 Günlük Bulmaca</h2>
+    <div class="dpzdate" id="dpzDate"></div>
+    <div class="dpzrew">🪙 +100 <span>💎 +1</span></div>
+    <div class="dpzst" id="dpzSt"></div>
+    <button class="gold" id="dpzGo">▶ Bugünkü Bulmacayı Çöz</button>
+    <div class="note">Herkese her gün aynı bulmaca! Bu kelimeler oyunun başka hiçbir yerinde çıkmaz.</div>
+  </div></div>
+
+  <div class="overlay hidden" id="ovStreak"><div class="box dsbox xbox"><button class="xclose" id="dsClose" aria-label="Kapat">✕</button>
+    <h2>🔥 Günlük Ödül</h2>
+    <div class="dssub" id="dsSub"></div>
+    <div class="dsgrid" id="dsGrid"></div>
+    <button class="gold" id="dsDbl">📺 Reklam izle, 2 katını al</button>
+    <button class="ghost" id="dsTake">🎁 Ödülü al</button>
+    <div class="note">Her gün gir, ödülün büyüsün! Bir gün kaçırırsan seri 1. günden başlar.</div>
+  </div></div>
+
   <div class="overlay hidden" id="ovFund" style="z-index:45"><div class="box xbox fundbox"><button class="xclose" id="fundClose" aria-label="Kapat">✕</button>
     <div class="fi" id="fundIcon">🪙</div>
     <h2 id="fundTitle">Altının yetmiyor</h2>
@@ -1144,7 +1242,7 @@
   <div class="overlay hidden" id="ovHelp"><div class="box setbox xbox helpbox"><button class="xclose" id="helpClose" aria-label="Kapat">✕</button>
     <h2>❓ Yardım & Destek</h2>
     <div class="ssec">Sık sorulan sorular</div>
-    <details class="faq"><summary>🎮 Nasıl oynanır?</summary><div>Bulmacadaki bir kutucuğa dokun, sorusu ekranda çıkar. Aşağıdaki çarkta harflerin üzerinden parmağını kaydırarak cevabı yaz ve parmağını kaldır. Doğruysa harfler kutucuklara yerleşir. Sadece ekrandaki sorunun cevabı kabul edilir.</div></details><details class="faq"><summary>💡 Takıldım, ne yapabilirim?</summary><div>💡 ampul 25 🪙 karşılığında bir harf açar. 🔍 büyüteç 1 💎 karşılığında soruyla ilgili ipucu verir. 🔀 harfleri karıştırır. Bütün harfleri açarsan kelime kendiliğinden tamamlanır.</div></details><details class="faq"><summary>🪙 Altın nasıl kazanılır?</summary><div>Her doğru kelimede ve bölüm sonunda altın kazanırsın. Giriş ekranındaki altının yanındaki + ile 1 reklam izleyip 100 🪙 alabilirsin. Günlük çarktan da altın çıkar.</div></details><details class="faq"><summary>💎 Elmas nasıl kazanılır?</summary><div>Elmas mağazasından satın alabilir, reklam izleyerek 1 💎 kazanabilir ya da günlük şans çarkından kazanabilirsin.</div></details><details class="faq"><summary>🎁 Günlük şans çarkı nedir?</summary><div>Her gün 1 bedava çevirme hakkın var. Kullandıktan sonra reklam izleyerek 1 kez daha çevirebilirsin. Altın, elmas ve bonus can çıkabilir.</div></details><details class="faq"><summary>⚔️ Düello nasıl oynanır?</summary><div>20 soru sırayla sorulur: bir soru sana, bir soru rakibine. Sorular kolaydan zora gider ve cevabın kaç harfli olduğu gösterilmez. Her soru için 15 saniyen var; süresinde bilemeyen kaybeder. Rastgele rakip bulabilir, arkadaş listenden birini davet edebilir ya da oda kodu ile arkadaşınla oynayabilirsin.</div></details><details class="faq"><summary>👥 Arkadaş listesi nasıl çalışır?</summary><div>Online bir maçtan sonra sonuç ekranındaki <b>➕ Arkadaş olarak ekle</b> ile, Sıralama'daki ➕ ile ya da arkadaşlık kodu / WhatsApp linkiyle <b>arkadaşlık isteği</b> gönderirsin. İstek, Düello ekranında üst köşedeki <b>📬 İstekler</b> butonuna düşer; karşı taraf <b>Kabul Et</b> derse ikiniz de birbirinizin listesine eklenirsiniz. Düello → Arkadaşınla Oyna'da arkadaşlarını ve çevrimiçi olup olmadıklarını görürsün. <b>⚔️ Davet Et</b>'e dokununca arkadaşına davet gider; kabul edince maç başlar.</div></details><details class="faq"><summary>❤️ Canlar nasıl çalışır?</summary><div>Online düelloda kaybedersen 1 can gider. En fazla 3 canın olur ve 3'ün altındayken her 15 dakikada 1 can kendiliğinden dolar. Reklam izleyerek can kazanabilir ya da sınırsız can alabilirsin.</div></details><details class="faq"><summary>🏅 Seviye ve rozetler</summary><div>Online galibiyetlerle seviye atlarsın; her seviye bir öncekinden daha fazla galibiyet ister. Toplam galibiyet, üst üste galibiyet, doğru cevap sayısı, özel başarılar (10'da 10, 3 saniyede cevap, yardımsız zafer, rövanş) ve her gün girişle rozet kazanırsın. Kazanmadığın rozetin altında ne kadar kaldığını görürsün; en fazla 3'ünü profilinde gösterebilirsin.</div></details><details class="faq"><summary>🚫 Reklamları nasıl kaldırırım?</summary><div>Ayarlar → Premium → Reklamları Kaldır ile reklamsız oynayabilirsin. Reklam izleyerek kazanılan ödüller o zaman anında gelir.</div></details><details class="faq"><summary>🚩 Uygunsuz bir oyuncu gördüm</summary><div>Maç ekranındaki 🚩 Şikayet et butonunu kullan. 3 farklı oyuncudan şikayet alan kişinin fotoğrafı veya ismi otomatik kaldırılır.</div></details><details class="faq demoOnly"><summary>📱 Uygulama gibi nasıl kullanırım?</summary><div>iPhone'da Safari → Paylaş → Ana Ekrana Ekle. Android'de Chrome menüsü → Ana ekrana ekle. Oyun tam ekran açılır.</div></details><details class="faq"><summary>💾 İlerlemem kaybolur mu?</summary><div>Oyunu güncellemek ilerlemeni silmez. Bölüm ilerlemen bu cihazda saklanır; oyunu silip yeniden yüklersen ya da başka cihaza geçersen sıfırlanabilir. Düello galibiyetlerin, seviyen ve arkadaş listen sunucuda da tutulur.</div></details>
+    <details class="faq"><summary>🎮 Nasıl oynanır?</summary><div>Bulmacadaki bir kutucuğa dokun, sorusu ekranda çıkar. Aşağıdaki çarkta harflerin üzerinden parmağını kaydırarak cevabı yaz ve parmağını kaldır. Doğruysa harfler kutucuklara yerleşir. Sadece ekrandaki sorunun cevabı kabul edilir.</div></details><details class="faq"><summary>💡 Takıldım, ne yapabilirim?</summary><div>💡 ampul 25 🪙 karşılığında bir harf açar. 🔍 büyüteç 1 💎 karşılığında soruyla ilgili ipucu verir. 🔀 harfleri karıştırır. Bütün harfleri açarsan kelime kendiliğinden tamamlanır.</div></details><details class="faq"><summary>🪙 Altın nasıl kazanılır?</summary><div>Her doğru kelimede ve bölüm sonunda altın kazanırsın. Giriş ekranındaki altının yanındaki + ile 1 reklam izleyip 100 🪙 alabilirsin. Günlük çarktan da altın çıkar.</div></details><details class="faq"><summary>💎 Elmas nasıl kazanılır?</summary><div>Elmas mağazasından satın alabilir, reklam izleyerek 1 💎 kazanabilir ya da günlük şans çarkından kazanabilirsin.</div></details><details class="faq"><summary>🎁 Günlük şans çarkı nedir?</summary><div>Her gün 1 bedava çevirme hakkın var. Kullandıktan sonra reklam izleyerek 1 kez daha çevirebilirsin. Altın, elmas ve bonus can çıkabilir.</div></details><details class="faq"><summary>🔥 Günlük ödül nedir?</summary><div>Her gün ilk girişte günlük ödülünü alırsın. Üst üste girdikçe ödül büyür: 7. gün 5 💎! Bir gün girmezsen seri 1. günden başlar. Reklam izleyerek ödülü 2 katına çıkarabilirsin.</div></details><details class="faq"><summary>🧩 Günlük Bulmaca nedir?</summary><div>Ana ekrandaki 🧩 Günlük butonuyla her gün herkese aynı olan özel bir bulmaca çözersin. Çözünce +100 🪙 ve +1 💎 kazanırsın. Bu bulmacadaki kelimeler oyunun başka hiçbir yerinde çıkmaz.</div></details><details class="faq"><summary>🤝 Arkadaşımı nasıl davet ederim?</summary><div>Ana ekrandaki 🤝 Davet butonuna dokun, davet linkini gönder. Arkadaşın oyunu indirip senin davet kodunu girer ve 5 bölüm geçerse ikinize de 10 💎 verilir.</div></details><details class="faq"><summary>⚔️ Düello nasıl oynanır?</summary><div>20 soru sırayla sorulur: bir soru sana, bir soru rakibine. Sorular kolaydan zora gider ve cevabın kaç harfli olduğu gösterilmez. Her soru için 15 saniyen var; süresinde bilemeyen kaybeder. Rastgele rakip bulabilir, arkadaş listenden birini davet edebilir ya da oda kodu ile arkadaşınla oynayabilirsin.</div></details><details class="faq"><summary>👥 Arkadaş listesi nasıl çalışır?</summary><div>Online bir maçtan sonra sonuç ekranındaki <b>➕ Arkadaş olarak ekle</b> ile, Sıralama'daki ➕ ile ya da arkadaşlık kodu / WhatsApp linkiyle <b>arkadaşlık isteği</b> gönderirsin. İstek, Düello ekranında üst köşedeki <b>📬 İstekler</b> butonuna düşer; karşı taraf <b>Kabul Et</b> derse ikiniz de birbirinizin listesine eklenirsiniz. Düello → Arkadaşınla Oyna'da arkadaşlarını ve çevrimiçi olup olmadıklarını görürsün. <b>⚔️ Davet Et</b>'e dokununca arkadaşına davet gider; kabul edince maç başlar.</div></details><details class="faq"><summary>❤️ Canlar nasıl çalışır?</summary><div>Online düelloda kaybedersen 1 can gider. En fazla 3 canın olur ve 3'ün altındayken her 15 dakikada 1 can kendiliğinden dolar. Reklam izleyerek can kazanabilir ya da sınırsız can alabilirsin.</div></details><details class="faq"><summary>🏅 Seviye ve rozetler</summary><div>Online galibiyetlerle seviye atlarsın; her seviye bir öncekinden daha fazla galibiyet ister. Toplam galibiyet, üst üste galibiyet, doğru cevap sayısı, özel başarılar (10'da 10, 3 saniyede cevap, yardımsız zafer, rövanş) ve her gün girişle rozet kazanırsın. Kazanmadığın rozetin altında ne kadar kaldığını görürsün; en fazla 3'ünü profilinde gösterebilirsin.</div></details><details class="faq"><summary>🚫 Reklamları nasıl kaldırırım?</summary><div>Ayarlar → Premium → Reklamları Kaldır ile reklamsız oynayabilirsin. Reklam izleyerek kazanılan ödüller o zaman anında gelir.</div></details><details class="faq"><summary>🚩 Uygunsuz bir oyuncu gördüm</summary><div>Maç ekranındaki 🚩 Şikayet et butonunu kullan. 3 farklı oyuncudan şikayet alan kişinin fotoğrafı veya ismi otomatik kaldırılır.</div></details><details class="faq demoOnly"><summary>📱 Uygulama gibi nasıl kullanırım?</summary><div>iPhone'da Safari → Paylaş → Ana Ekrana Ekle. Android'de Chrome menüsü → Ana ekrana ekle. Oyun tam ekran açılır.</div></details><details class="faq"><summary>💾 İlerlemem kaybolur mu?</summary><div>Oyunu güncellemek ilerlemeni silmez. Bölüm ilerlemen bu cihazda saklanır; oyunu silip yeniden yüklersen ya da başka cihaza geçersen sıfırlanabilir. Düello galibiyetlerin, seviyen ve arkadaş listen sunucuda da tutulur.</div></details>
     <div class="ssec">Bize ulaş</div>
     <div class="hcontact">Sorun mu yaşıyorsun, bir sorunun cevabı mı yanlış, yoksa bir önerin mi var? Bize yaz, en kısa sürede dönelim.
       <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff4d6;border:1.5px solid #ffd166;font-size:16px;text-align:center">📧 <b id="helpAddr" style="user-select:all;-webkit-user-select:all">bulmacacarki.destek@gmail.com</b>
@@ -1776,7 +1874,12 @@ function bounds(P){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; P.forEach(p=>{ const n=[.
 // ---------- DURUM ----------
 const $=id=>document.getElementById(id);
 const store={ get(k,d){ try{ const v=localStorage.getItem("bc_"+k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem("bc_"+k,JSON.stringify(v)); }catch(e){} } };
-let pack=store.get("pack","main"); if(!PACKS[pack]) pack="main";
+let pack=store.get("pack","main"); if(!PACKS[pack]||pack==="daily") pack="main"; let dpzPrev="main";
+// ===== Günlük Bulmaca: oyunda başka hiçbir yerde geçmeyen kelimelerle, her gün herkese aynı bölüm =====
+const DAILY_LEVELS=[{"letters":"TRALNAKO","words":[["LOKANTA","Esnafın öğle yemeği yediği, sulu yemek çıkaran yer; 'esnaf …sı' denir."],["KANTAR","Kamyonların yüküyle birlikte tartıldığı büyük terazi."],["KATRAN","Çam ağacından ya da kömürden elde edilen kara, yapışkan madde; çok koyu renge '… karası' denir."]]},{"letters":"CRÇOBAIY","words":[["ÇORBACI","Sabahın erken saatlerinde mercimek ve işkembe satan dükkân; yeniçeri ortası komutanının da unvanıdır."],["BOYACI","Ayakkabıları fırçayla parlatan sokak esnafı."],["ÇAYCI","Çarşıda tepsiyle dükkân dükkân çay dağıtan kişi."]]},{"letters":"ŞMIFRÇAA","words":[["ÇARŞAF","Yatağın üstüne serilen, üzerine yatılan örtü."],["FIRÇA","Ressamın boyayı tuvale sürdüğü araç; dişler de bununla temizlenir."],["ÇAMAŞIR","Makineye atılıp yıkanan kirli giysilerin genel adı."]]},{"letters":"YHARUMUT","words":[["YUMURTA","Haşlanmışı, sahandası, menemenlisi olur; kahvaltının vazgeçilmezi."],["HURMA","Ramazanda iftar bununla açılır; çölde palmiye ağacında yetişir."],["MUHTAR","Mahallenin ya da köyün seçilmiş yöneticisi."]]},{"letters":"KYSMUUCU","words":[["UYKUCU","Sabah bir türlü kalkamayan, çok uyuyan kimse."],["KUYUMCU","Altın, gümüş ve mücevher satan esnaf."],["SUCUK","Kayseri'ninki meşhurdur; kahvaltıda yumurtayla pişirilir."]]},{"letters":"PITÇADNR","words":[["TIRPAN","Uzun saplı, eğri bıçaklı ot ve ekin biçme aleti."],["TANDIR","Toprağa gömülü fırın; bu fırında pişen ekmek ve kuzu ünlüdür."],["TARÇIN","Ağaç kabuğundan elde edilir; sütlacın ve salebin üstüne serpilir."]]},{"letters":"PEEİSÇET","words":[["SEPETÇİ","Hasır ve söğüt dallarından örgü yapan zanaatkâr; İstanbul'da bu adla anılan bir kasır vardır."],["PEÇETE","Yemekte ağız ve el silmek için kullanılan kâğıt ya da bez."],["SEPET","Pazar alışverişinde taşınan, sapı olan örgü kap."]]},{"letters":"SAPKIDNA","words":[["SANDIK","Çeyizin saklandığı kapaklı ahşap kutu; seçimde oyların atıldığı yer de böyle anılır."],["ISPANAK","Temel Reis bunu yiyince güçlenir."],["KASAP","Et satan esnaf; kıyma bu dükkândan alınır."]]},{"letters":"EMERTNDA","words":[["RENDE","Havucu ve peyniri ince ince doğrayan mutfak aleti."],["EMANET","Geri alınmak üzere güvenilen birine bırakılan eşya."],["MERDANE","Hamur açmakta kullanılan kalın oklava."]]},{"letters":"AAINBKRA","words":[["KABAN","Denizcilerin de giydiği, kalın kumaştan kısa kışlık palto."],["AKRABA","Kan bağı olan kişiler: amca, teyze, kuzen…"],["BARINAK","Sokak hayvanlarının bakıldığı, korunduğu yer."]]},{"letters":"MGAŞNLAV","words":[["ŞALGAM","Adana'da kebabın yanında içilen, mor renkli ekşi içecek."],["MANAV","Meyve ve sebze satan dükkân."],["MANGAL","Kömürle et pişirilen ızgara; piknikte yakılır."]]},{"letters":"İİPRBKKN","words":[["İBRİK","Kulplu, uzun emzikli su kabı; eskiden el yıkamak için kullanılırdı."],["KİRPİK","Göz kapağının kenarındaki kısa kıllar; maskara bunlara sürülür."],["PİKNİK","Çimenlerde örtü serilip yapılan açık hava yemeği."]]},{"letters":"ÇMNİDELK","words":[["ÇİMEN","Parklarda biçilen yeşil ot örtüsü; futbol sahası bununla kaplanır."],["DEMLİK","Çaydanlığın üst kısmı; çay yaprakları bunun içinde bekletilir, alttakinde su kaynar."],["MENDİL","Burun silmek için cepte taşınan küçük bez ya da kâğıt."]]},{"letters":"TFRAAÜUZ","words":[["ZÜRAFA","Boynu en uzun hayvan; Afrika savanlarında yaşar."],["FATURA","Elektrik, su, doğalgaz için her ay gelen ödeme kâğıdı."],["TARAF","Kavgada ya da maçta tutulan yan; '… tutmak' denir."]]},{"letters":"ZLSBMEEİ","words":[["ZEMBİL","Hasırdan örülmüş, iki kulplu yumuşak sepet."],["ELBİSE","Kadınların giydiği tek parça giysi; bayramda yenisi alınır."],["SEBZE","Patlıcan, kabak, ıspanak gibi bitkilerin genel adı."]]},{"letters":"ZGAAVNOK","words":[["VAGON","Trende lokomotifin çektiği yolcu ya da yük bölmesi."],["KAVANOZ","Turşu ve reçel saklanan kapaklı cam kap."],["KAVGA","Bağırışlı, kimi zaman yumruklu tartışma."]]},{"letters":"UPZEKMTE","words":[["PETEK","Arıların bal depoladığı altıgen gözlerden oluşan yapı; kaloriferin dilimleri de böyle anılır."],["MEKTUP","Zarfa konup postayla gönderilen yazı."],["PEKMEZ","Üzüm şırasının kaynatılmasıyla yapılan koyu tatlı; tahinle karıştırılıp yenir."]]},{"letters":"MAAPRKNH","words":[["PARMAK","Elde beş tane bulunur; en küçüğüne serçe … denir."],["HAMAK","İki ağaç arasına gerilip üzerinde sallanılan ağ yatak."],["HARMAN","Biçilen ekinin dövülüp sapından ayrıldığı yer; farklı çayların karışımına da denir."]]},{"letters":"KCANYOUK","words":[["OYUNCAK","Bebek, araba, top… çocukların oynadığı eşya."],["KONAK","Eski zamanların büyük, gösterişli ahşap evi."],["KONUK","Eve gelen misafir; ona ikram edilir."]]},{"letters":"UAMABRCK","words":[["KUMBARA","Çocukların bozuk para biriktirdiği, yarıklı kutu."],["BACAK","Kalçadan ayağa kadar uzanan uzuv; diz de bunun üzerindedir."],["BUCAK","Eskiden ilçeye bağlı yönetim birimi; 'köşe … aramak' deyiminde geçer."]]},{"letters":"EOSMETDA","words":[["DOMATES","Kırmızı rengiyle salatanın ve menemenin vazgeçilmezi."],["DEMET","Bir araya bağlanmış çiçek ya da maydanoz tutamı."],["DESTE","Oyun kâğıtlarının tamamı; 52 kâğıttan oluşur."]]},{"letters":"MKITSYA","words":[["YASTIK","Uyurken başın altına konan yumuşak şey."],["KASIM","Yılın on birinci ayı; Öğretmenler Günü bu aydadır."],["MAYIS","Yılın beşinci ayı; 19'unda Gençlik ve Spor Bayramı kutlanır."]]},{"letters":"LŞKBUOM","words":[["LOKUM","Bayramda kahvenin yanında ikram edilen, pudra şekerli tatlı."],["BOŞLUK","İçi dolu olmayan yer; klavyede en uzun tuşun adı."],["KOMŞU","Yan dairede ya da yan evde oturan kişi."]]},{"letters":"ŞGMNVEİÖ","words":[["ŞÖMİNE","Duvara yapılmış, odun yakılan açık ocak."],["GENİŞ","'Dar'ın zıt anlamlısı."],["VİŞNE","Kirazdan ekşi, koyu kırmızı meyve; şurubu ve reçeli yapılır."]]},{"letters":"EŞNRKEEM","words":[["ŞEKER","Çaya atılan tatlandırıcı; bayram adlarından birinde de geçer."],["MENEKŞE","Mor renkli küçük çiçek; saksıda da yetiştirilir."],["NEŞE","Sevinç, keyif; '… içinde' denir."]]},{"letters":"UDAPRÇPİ","words":[["ÇİPURA","İki gözü arasında altın sarısı bir bant bulunan, ızgarası sevilen deniz balığı."],["PAPUÇ","Burnu kalkık, arkası basık geleneksel ayakkabı; '… bırakmamak' deyiminde geçer."],["PUDRA","Makyajda yüze sürülen ince toz; '… şekeri' tatlılara serpilir."]]},{"letters":"TEÇENGZY","words":[["YENGEÇ","Yan yan yürüyen, kıskaçlı deniz canlısı; bir burcun da adıdır."],["TEYZE","Annenin kız kardeşi."],["YENGE","Ağabeyin ya da amcanın eşi."]]},{"letters":"AKÇUUTVN","words":[["TAVUKÇU","Pilav üstü döner ve kanat satan, beyaz et ağırlıklı dükkân."],["AVUÇ","Elin içi; '… … para' çok para demektir."],["KAVUN","Yazın karpuzla birlikte yenen, sarı içli meyve; Kırkağaç'ınki ünlüdür."]]},{"letters":"MKSFURAT","words":[["MUTFAK","Evde yemeklerin pişirildiği oda."],["ARMUT","Deveci türü meşhur meyve; '… piş ağzıma düş' deyiminde geçer."],["MUSKA","Nazara karşı taşındığına inanılan, üçgen katlanmış yazılı kâğıt."]]},{"letters":"FNBEKÜED","words":[["KÜNEFE","Hatay'ın meşhur, peynirli ve kadayıflı sıcak tatlısı."],["BENEK","Uğur böceğinin sırtındaki küçük nokta."],["DEFNE","Yaprağı yemeklere koku verir; Antik Yunan'da kazananlara bundan taç yapılırdı."]]},{"letters":"İZEVANEC","words":[["ECZANE","İlaçların satıldığı yer; gece açık olanına 'nöbetçi' denir."],["AVİZE","Tavandan sarkan, çok kollu süslü lamba."],["CEVİZ","Kabuğu kırılarak yenen, içi beyne benzeyen kuruyemiş."]]},{"letters":"MALUBCAV","words":[["BULMACA","Gazetelerde soldan sağa ve yukarıdan aşağıya çözülen kelime oyunu."],["BAVUL","Yolculukta eşya taşınan büyük çanta; tekerleklisi de olur."],["CUMA","Haftanın beşinci günü; hafta sonundan önceki son iş günü."]]},{"letters":"ŞZKFVKAA","words":[["ŞAFAK","Güneş doğmadan önceki alaca aydınlık; askerlikte geri sayım da bu adla anılır."],["KAVAK","Boyu uzun, ince gövdeli ağaç; '… yelleri esiyor' deyiminde geçer."],["KAZAK","Yünden örülen kışlık üst giysi."]]},{"letters":"ÇABVUHLO","words":[["HAVUÇ","Tavşanların sevdiği turuncu kök sebze."],["BOHÇA","Çeyiz eşyalarının sarıldığı dört köşe kumaş."],["HAVLU","Banyodan sonra kurulanmaya yarayan kalın bez; plajda da serilir."]]},{"letters":"KİKPEÖŞK","words":[["KÖPEK","'İnsanın en iyi dostu' denen, havlayan hayvan."],["KEKİK","Kurutulup köftenin ve pizzanın üstüne serpilen kokulu ot."],["KÖŞK","Bahçe içinde güzel konut; Çankaya'daki cumhurbaşkanlığı konutu da böyle anılır."]]},{"letters":"EÜYUZKNÜ","words":[["YÜZÜK","Parmağa takılan halka; nişanda da takılır."],["KUZEN","Amca, dayı, hala ya da teyze çocuğu."],["YÜK","Kamyonun ya da gemi ambarının taşıdığı şey; 'sırtındaki …' sözünde de geçer."]]}];
+PACKS.daily={img:'c_kutuphane.jpg',ad:'Günlük Bulmaca',emoji:'🧩',renk:'#ef476f',bg:'linear-gradient(135deg,#ef476f,#b5179e)'};
+const DPZ_START=new Date(2026,11,23);
+function dpzIdx(){ const t=new Date(); t.setHours(0,0,0,0); const n=Math.round((t-DPZ_START)/864e5); return ((n%DAILY_LEVELS.length)+DAILY_LEVELS.length)%DAILY_LEVELS.length; }
 const K=k=> pack==="main"?k:pack+"_"+k;
 let LEVELS = pack==="main"?MAIN_LEVELS:CATS[pack].levels;
 let INFO = pack==="main"?MAIN_INFO:Object.assign({},MAIN_INFO,CATS[pack].info);
@@ -1808,6 +1911,7 @@ function startLevel(i,fromMap){
   const T=TIERS[tierOf(i)]; $("lvl").innerHTML=`<span class="zp" style="background:${T.g}">${pack!=="main"?PACKS[pack].emoji+" ":""}${T.emoji} ${T.ad}</span>`;
   if(i>0 && tierOf(i)!==tierOf(i-1) && !store.get(K("seen_tier"+tierOf(i)),false)){ store.set(K("seen_tier"+tierOf(i)),true); setTimeout(()=>toast(`${T.emoji} ${T.ad} rütbesine yükseldin! Kelime başı +${T.odul} 🪙`),300); }
   buildGrid(); buildWheel(); setQuestion(); try{ applyScene(i); }catch(e){}
+  if(pack==="daily"){ $("lvl").innerHTML=`<span class="zp" style="background:${PACKS.daily.bg}">🧩 Günlük Bulmaca</span>`; $("place").textContent="☀️ "+new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long"}); }
   if(autoFound()){ saveProg(); refreshGrid(); }
   const first=L.words.findIndex(w=>!w.found); if(first>=0) selectWord(first); else setTimeout(win,600);
 }
@@ -1943,8 +2047,10 @@ function autoFound(){ let any=false;
   L.words.forEach(x=>{ if(!x.found && wordCells(x).every(c=>cellShown(c.x+","+c.y))){ x.found=true; any=true;
     wordCells(x).forEach((c,k)=>{ const el=cellMap.get(c.x+","+c.y).el; setTimeout(()=>{ el.classList.add("pop"); setTimeout(()=>el.classList.remove("pop"),400); },k*70); }); } });
   return any; }
-function win(){ { const c=store.get("lvCount",0)+1; store.set("lvCount",c); if(c%3===0) store.set("adDue",1); if(c===8||c===29||c===80) askReview("lv"+c); }
+function win(){ { const c=store.get("lvCount",0)+1; store.set("lvCount",c); if(c%3===0) store.set("adDue",1); if(c===8||c===29||c===80) askReview("lv"+c);
+    try{ invProgress(c); }catch(e){} try{ if(c>=3&&!noAds&&!store.get("offerT",0)){ store.set("offerT",Date.now()); D.offerPop=1; } }catch(e){} }
   SFX.win();
+  if(pack==="daily"){ dailyWin(); return; }
   if(replay){ winReplay(); return; }
   coins+=50; store.set("coins",coins); $("coins").textContent=coins;
   $("winRew").style.display=""; 
@@ -1955,6 +2061,7 @@ function win(){ { const c=store.get("lvCount",0)+1; store.set("lvCount",c); if(c
   $("winTitle").textContent = rankUp ? `${T.emoji} ${T.ad} oldun!` : ["Harika! 🎉","Süpersin! 🎉","Bravo! 🎉","Muhteşem! 🎉"][lv%4];
   $("winLevel").textContent = last ? "Bu yolun sonuna geldin! Yeni seviyeler yakında." : `${lv+2}. seviyeye hoş geldin!`;
   $("winCoins").textContent = 50;
+  $("winDbl").classList.remove("hidden"); $("winDbl").disabled=false;
   $("winNext").textContent = last ? "" : `📍 Sıradaki durak: ${placeName(lv+1)}`;
   $("btnNext").textContent = last ? "Baştan Oyna" : "Devam Et ▶";
   const sp=[...document.querySelectorAll("#winStars span")]; sp.forEach(x=>x.classList.remove("on"));
@@ -1984,7 +2091,7 @@ function winReplay(){
   const best=Math.max(st,oSt);
   $("winTitle").textContent = st>oSt ? "Yıldızlarını artırdın! 🎉" : "Tekrar bitirdin! 🎉";
   $("winLevel").textContent = `${lv+1}. bölümü yeniden tamamladın.`;
-  $("winRew").style.display="none";
+  $("winRew").style.display="none"; $("winDbl").classList.add("hidden");
   $("winNext").textContent = "Daha önce geçtiğin bölümlerden altın kazanılmaz.";
   $("btnNext").textContent = "🗺️ Haritaya Dön";
   const sp=[...document.querySelectorAll("#winStars span")]; sp.forEach(x=>x.classList.remove("on"));
@@ -1992,8 +2099,10 @@ function winReplay(){
   confetti($("winConf"),30);
   $("ovWin").classList.remove("hidden");
 }
-$("winClose").onclick=()=>{ $("ovWin").classList.add("hidden"); if(replay){ replay=false; startLevel(lv); } openMap(); };
-$("btnNext").onclick=()=>{ $("ovWin").classList.add("hidden");
+$("winDbl").onclick=()=>{ const b=$("winDbl"); if(b.disabled) return;
+  showAd(()=>{ addCoins(50); $("winCoins").textContent=100; b.classList.add("hidden"); store.set("adDue",0); toast("+50 🪙 daha! Bu bölümden 100 🪙 kazandın"); try{ SFX.win(); }catch(e){} },"🪙","+50 🪙 altın"); };
+$("winClose").onclick=()=>{ if(pack==="daily"){ $("ovWin").classList.add("hidden"); showHome(); return; } $("ovWin").classList.add("hidden"); if(replay){ replay=false; startLevel(lv); } openMap(); };
+$("btnNext").onclick=()=>{ $("ovWin").classList.add("hidden"); if(D.offerPop){ D.offerPop=0; setTimeout(()=>{ try{ if(offerActive()) openOffer(); }catch(e){} },700); } if(pack==="daily"){ showHome(); return; }
   if(replay){ replay=false; startLevel(lv); openMap(); return; } const n = lv>=LEVELS.length-1 ? 0 : lv+1; if(n===0){ LEVELS.forEach((_,i)=>store.set(K("prog_"+i),null)); }
   // her 3 bölümde bir geçiş reklamı
   startLevel(n); if(store.get("adDue",0)){ store.set("adDue",0); setTimeout(()=>{ try{ showInterstitial(()=>{}); }catch(e){} },350); } };
@@ -2006,7 +2115,7 @@ function levelStars(i){ const d=store.get(K("done_"+i),false); if(!d) return 0; 
 // lvl/{kategori}/{uid} = {l: bulunduğu bölüm, t: son oynama, n: ismin baş harfi}
 const CROWD_DAYS=7; let crowdRef=null, crowdPack=null, crowdRaw={};
 function crowdPut(force){ try{
-  if(!D.fb||!D.uid||!window.firebase) return; const k="crowdPut_"+pack, last=store.get(k,null)||{};
+  if(!D.fb||!D.uid||!window.firebase||pack==="daily") return; const k="crowdPut_"+pack, last=store.get(k,null)||{};
   if(!force && last.l===unlocked && Date.now()-(last.t||0)<6*3600e3) return;
   const nm=(myName()||"O").trim().charAt(0).toLocaleUpperCase("tr")||"O";
   firebase.database().ref(`lvl/${pack}/${D.uid}`).set({l:unlocked,t:Date.now(),n:nm}).then(()=>store.set(k,{l:unlocked,t:Date.now()})).catch(()=>{});
@@ -2131,14 +2240,14 @@ let mapFrom=null;
 // gitmiyordu ve altta açık kalan oyun ekranı görünüyordu.)
 $("mapBack").onclick=()=>{ $("map").classList.add("hidden"); if(mapFrom==="cats"){ mapFrom=null; openCats(); } else showHome(); };
 $("btnHomeBtn").onclick=()=>showHome();
-$("btnLvBack").onclick=()=>{ mapFrom= pack!=="main" ? "cats" : null; openMap(); };
+$("btnLvBack").onclick=()=>{ if(pack==="daily"){ showHome(); return; } mapFrom= pack!=="main" ? "cats" : null; openMap(); };
 window.addEventListener("resize",()=>{ if(L){ buildGrid(); drawLines(); } });
 let lastGH=0;
 try{ new ResizeObserver(()=>{ const h=$("gridWrap").clientHeight; if(L && Math.abs(h-lastGH)>2){ lastGH=h; buildGrid(); } }).observe($("gridWrap")); }catch(e){}
 
 
 // ---------- ELMAS / BİLGİ ----------
-function setGems(n){ gems=n; store.set("gems",gems); $("gems").textContent=gems; }
+function setGems(n){ gems=n; store.set("gems",gems); $("gems").textContent=gems; try{ $("hsGems").textContent=gems; }catch(e){} }
 function openShop(){ $("ovShop").classList.remove("hidden"); }
 $("hsGemBtn").onclick=openShop;
 function addCoins(n){ coins+=n; store.set("coins",coins); try{ $("coins").textContent=coins; }catch(e){} try{ $("hsCoins").textContent=coins; }catch(e){} }
@@ -2255,7 +2364,7 @@ function sadTrombone(){ if(!soundOn) return; try{ AC(); const t0=actx.currentTim
     o.connect(g); g.connect(lp); o.start(t); o.stop(t+len+.02); });
 }catch(e){} }
 const SFX={ ok:()=>{beep([[660,.12],[990,.18]]);buzz(30);}, bad:()=>{beep([[200,.2]]);buzz([40,40,40]);}, win:()=>{beep([[523,.15],[659,.15],[784,.15],[1047,.3]]);buzz(120);} };
-function showHome(){ try{ $("hsCoins").textContent=coins; $("hsGems").textContent=gems; $("hsStars").textContent=["main","spor","sanat","tarih","araba","cografya","bilim"].reduce((a,p)=>a+packStars(p),0); }catch(e){} $("hCont").textContent = `${PACKS[pack].emoji} ${PACKS[pack].ad} · ${TIERS[tierOf(lv)].emoji} ${TIERS[tierOf(lv)].ad}`; $("home").classList.remove("hidden"); }
+function showHome(){ if(pack==="daily") leaveDaily(); try{ renderEvtBtn(); }catch(e){} try{ renderDpzBtn(); renderOffer(); }catch(e){} try{ $("hsCoins").textContent=coins; $("hsGems").textContent=gems; $("hsStars").textContent=["main","spor","sanat","tarih","araba","cografya","bilim"].reduce((a,p)=>a+packStars(p),0); }catch(e){} $("hCont").textContent = `${PACKS[pack].emoji} ${PACKS[pack].ad} · ${TIERS[tierOf(lv)].emoji} ${TIERS[tierOf(lv)].ad}`; $("home").classList.remove("hidden"); }
 function hideHome(){ $("home").classList.add("hidden"); }
 function syncToggles(){ try{ $("admUpdRow").classList.toggle("hidden",!isAdmin()); }catch(e){} $("tSound").classList.toggle("on",soundOn); $("tVib").classList.toggle("on",vibOn); }
 $("hStart").onclick=()=>{ hideHome(); beep([[523,.08],[784,.12]]); if(L) buildGrid(); };
@@ -2286,9 +2395,11 @@ $("btnResetYes").onclick=()=>{ try{ Object.keys(localStorage).filter(k=>k.starts
 
 // ---------- KATEGORİLER ----------
 function setPack(p){
-  pack=p; store.set("pack",p);
-  LEVELS = p==="main"?MAIN_LEVELS:CATS[p].levels;
-  INFO = p==="main"?MAIN_INFO:Object.assign({},MAIN_INFO,CATS[p].info);
+  const SP=x=>x==="daily";
+  if(SP(p)&&!SP(pack)) dpzPrev=pack;
+  pack=p; if(!SP(p)) store.set("pack",p);
+  LEVELS = p==="main"?MAIN_LEVELS: p==="daily"?[DAILY_LEVELS[dpzIdx()]] : CATS[p].levels;
+  INFO = (p==="main"||SP(p))?MAIN_INFO:Object.assign({},MAIN_INFO,CATS[p].info);
   unlocked=store.get(K("unlocked"),0); infoOpen=store.get(K("info"),{}); fixUnlocked();
   lv=Math.min(store.get(K("lv"),0),LEVELS.length-1);
   startLevel(lv);
@@ -2387,14 +2498,14 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="126";
+const APP_VER="127";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
 // ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
-const STORE_VER="1.0.13";
+const STORE_VER="1.0.14";
 const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
 function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
@@ -2521,9 +2632,10 @@ function showInterstitial(cb){ if(noAds){ cb&&cb(); return; } adReward=cb||(()=>
   $("adNote").textContent="Reklam bitince devam edebilirsin · Reklamsız oynamak için: Ayarlar → Reklamları Kaldır"; $("btnAdDone").textContent="Kapat";
   $("ovAd").classList.remove("hidden"); let n=5; $("adCount").textContent=n; const b=$("btnAdDone"); b.disabled=true; b.style.opacity=.4;
   clearInterval(adTimer); adTimer=setInterval(()=>{ n--; $("adCount").textContent=Math.max(n,0); if(n<=0){ clearInterval(adTimer); b.disabled=false; b.style.opacity=1; } },1000); }
-function showAd(onDone,icon){ if(noAds){ setTimeout(()=>{ try{ onDone&&onDone(); }catch(e){} },150); return; }
+function showAd(onDone,icon,label){ if(noAds){ setTimeout(()=>{ try{ onDone&&onDone(); }catch(e){} },150); return; }
   icon=icon||"💎"; const amt= icon==="🪙"?100:1, w= icon==="❤️"?"can ":icon==="🪙"?"altın ":icon==="🎡"?"çevirme hakkı ":"";
-  $("adNote").textContent=`Reklam bitince ${amt} ${icon} ${w}kazanacaksın`; $("btnAdDone").textContent=`Kapat ve ${amt} ${icon} ${w}al`;
+  const lb=label||`${amt} ${icon} ${w}`.trim();
+  $("adNote").textContent=`Reklam bitince ${lb} kazanacaksın`; $("btnAdDone").textContent=`Kapat ve ${lb} al`;
   adReward=onDone; $("ovAd").classList.remove("hidden");
   let n=5; $("adCount").textContent=n; const b=$("btnAdDone"); b.disabled=true; b.style.opacity=.4;
   clearInterval(adTimer); adTimer=setInterval(()=>{ n--; $("adCount").textContent=Math.max(n,0); if(n<=0){ clearInterval(adTimer); b.disabled=false; b.style.opacity=1; } },1000);
@@ -2584,6 +2696,7 @@ const NAT=(()=>{
     key(pid){ return Object.keys(CFG.products).find(k=>CFG.products[k]===pid); },
     grant(pid,fresh){ const k=N.key(pid); if(!k) return;
       if(CFG.consumable[k]){ if(fresh){ setGems(gems+CFG.consumable[k]); $("ovShop").classList.add("hidden"); toast(`+${CFG.consumable[k]} 💎 hesabına eklendi`); } return; }
+      if(k==='noads'&&fresh){ try{ offerBonus(); }catch(e){} }
       if(k==='noads'&&!noAds){ noAds=true; store.set("noAds",1); renderNoAds(); fresh&&toast("🚫 Reklamlar kaldırıldı, teşekkürler!"); }
       if(k==='unlim'&&!unlimited){ unlimited=true; store.set("unlimLives",1); $("ovLife").classList.add("hidden"); renderLives(); fresh&&toast("♾️ Sınırsız can açıldı!"); } },
     async buy(key){ if(!st){ toast("Mağazaya bağlanılamadı, birazdan tekrar dene."); return; }
@@ -2599,7 +2712,7 @@ const NAT=(()=>{
 })();
 // reklam ve satın alma düğmeleri: telefonda gerçek, tarayıcıda deneme
 { const demoAd=showAd, demoInter=showInterstitial;
-  showAd=function(onDone,icon){ if(noAds||!NAT.native) return demoAd(onDone,icon); NAT.showReward(()=>{ try{ onDone&&onDone(); }catch(e){} }); };
+  showAd=function(onDone,icon,label){ if(noAds||!NAT.native) return demoAd(onDone,icon,label); NAT.showReward(()=>{ try{ onDone&&onDone(); }catch(e){} }); };
   showInterstitial=function(cb){ if(noAds||!NAT.native) return demoInter(cb); NAT.showInter(()=>{ try{ cb&&cb(); }catch(e){} }); };
   if(NAT.native){
     document.querySelectorAll("[data-gem]").forEach(b=>b.onclick=()=>NAT.buy("gem"+b.dataset.gem));
@@ -2863,7 +2976,7 @@ async function saveProfile(){
   store.set("pname",myName()); setAv($("dAvatar"),myName(),myPh());
   if(!(D.db&&D.uid)) return; statBackup();
   if(!D.profLoaded && !(await loadProfile())) return; // profil okunamadıysa sunucudaki sonuçların üstüne yazma
-  try{ await D.db.doc("profiles/"+D.uid).set(Object.assign({name:myName(),...(D.fix1?{fix1:1}:{}),...(D.fix2?{fix2:1}:{}),...(D.g100k?{g100k:1}:{}),...(D.g5kB?{g5kB:1}:{}),bd:myBd(),ph:myPh(),wins:D.stat.w,losses:D.stat.l,draws:D.stat.d,updated:Date.now(),...(D.wkKeep||{}),[wkey()]:Math.max(myWeekWins(),(D.wkKeep||{})[wkey()]||0)}, ...DCATS.map(([c])=>({["w_"+c]:catStat(c).w,["l_"+c]:catStat(c).l})))); }catch(e){}
+  try{ await D.db.doc("profiles/"+D.uid).set(Object.assign({name:myName(),...(D.fix1?{fix1:1}:{}),...(D.fix2?{fix2:1}:{}),...(D.g100k?{g100k:1}:{}),...(D.g5kB?{g5kB:1}:{}),...(store.get("invBy","")?{invBy:store.get("invBy",""),invOk:store.get("invOk",0)?1:0}:{}),bd:myBd(),ph:myPh(),wins:D.stat.w,losses:D.stat.l,draws:D.stat.d,updated:Date.now(),...(D.wkKeep||{}),[wkey()]:Math.max(myWeekWins(),(D.wkKeep||{})[wkey()]||0)}, ...DCATS.map(([c])=>({["w_"+c]:catStat(c).w,["l_"+c]:catStat(c).l})))); }catch(e){}
 }
 // sıralama: önce cihazdaki son liste anında gösterilir, sunucudan yenisi gelince güncellenir
 let rankCache={}; try{ rankCache=JSON.parse(localStorage.getItem("bc_rankCache")||"{}")||{}; }catch(e){}
@@ -3700,7 +3813,9 @@ async function nativeSchedule(){ if(!NAT.LN||nfPerm()!=="granted"||nfBusy) retur
     const now=new Date(), list=[];
     // her gün öğlen ve akşam birer hatırlatma (oyundan 3 saatten yakın olanlar atlanır), 7 gün boyunca
     let id=1; for(let d=0; d<=7 && id<=14; d++){ for(const [h,m] of [[13,0],[20,30]]){ const at=new Date(now); at.setDate(at.getDate()+d); at.setHours(h,m,0,0);
-      if(at-now<3*3600e3) continue; const [t,b]=(h===20&&(d===1||d===3||d===6))?nfPersonal(d):NOTIFS[nfNext(at)]; list.push({id:id++,title:t,body:b,schedule:{at,allowWhileIdle:true}}); if(id>14) break; } }
+      if(at-now<3*3600e3) continue; let [t,b]=(h===20&&(d===1||d===3||d===6))?nfPersonal(d):NOTIFS[nfNext(at)];
+      // seri hatırlatma: yarın akşam hâlâ girmediyse günlük ödül serisi bozulmak üzere
+      if(h===20&&d===1){ try{ const ds=dsState(); if(ds.claimed){ const nx=(ds.day%7)+1, r=DS_REW[nx-1]; t="🔥 Serin bozulmak üzere!"; b=`${nx}. gün ödülün seni bekliyor: +${r.n} ${r.t==="coin"?"🪙 altın":"💎 elmas"}. Bugün girmezsen seri sıfırlanır!`; } }catch(e){} } list.push({id:id++,title:t,body:b,schedule:{at,allowWhileIdle:true}}); if(id>14) break; } }
     // uzun süre girmeyenlere: 10, 14, 21 ve 30. günlerde kişiye özel "seni özledik"
     [10,14,21,30].forEach((d,j)=>{ const at=new Date(now); at.setDate(at.getDate()+d); at.setHours(19,30,0,0); const [t,b]=nfPersonal(j); list.push({id:60+j,title:t,body:b,schedule:{at,allowWhileIdle:true}}); });
     const lt=store.get("lifeT",0); if(!unlimited&&lives<LIFE_MAX&&lt){ const ms=lt+LIFE_REGEN*(LIFE_MAX-lives)-Date.now(); if(ms>60e3) list.push({id:50,title:NOTIFS[1][0],body:NOTIFS[1][1],schedule:{at:new Date(Date.now()+ms),allowWhileIdle:true}}); }
@@ -3731,7 +3846,119 @@ document.addEventListener("visibilitychange",()=>{ clearTimeout(nfLifeT); if(!do
 renderSpin();
 showHome();
 // oyuna her gün ilk girişte çark kendiliğinden açılır
-function startPopups(){ const st=spinState(); if(st.free>0 && !store.get("spinShown",0)){ store.set("spinShown",1); openSpin(); } else setTimeout(maybeAskNotif,1500); }
+// ===== Paylaşım (WhatsApp, Instagram… telefonun paylaş menüsü) =====
+const DL_LINK="https://mubbo1.github.io/bulmaca-carki/indir.html";
+async function shareText(txt){
+  try{ const SH=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share; if(SH&&NAT.native){ await SH.share({text:txt,dialogTitle:"Paylaş"}); return; } }catch(e){ if(e&&/cancel/i.test(String(e.message||e))) return; }
+  try{ if(navigator.share){ await navigator.share({text:txt}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  const wa="https://wa.me/?text="+encodeURIComponent(txt);
+  if(NAT.native){ location.href="whatsapp://send?text="+encodeURIComponent(txt); setTimeout(()=>{ if(document.visibilityState==="visible") location.href=wa; },1200); } else window.open(wa,"_blank"); }
+// ===== Arkadaşını davet et =====
+const INV_GEM=10, INV_MAX=10;
+function renderInv(){ const c=myCode(); $("invMy").textContent=c||"······";
+  const n=store.get("invN",0), cl=(store.get("invClaimed",[])||[]).length;
+  $("invStat").textContent= n? `Davet ettiğin: ${n} kişi · Kazandığın: ${cl*INV_GEM} 💎` : "Henüz kimseyi davet etmedin.";
+  const by=store.get("invBy","");
+  $("invEnterBox").classList.toggle("hidden", !!by&&!!store.get("invOk",0));
+  if(by){ $("invIn").value=store.get("invCode",""); $("invIn").disabled=true; $("invGo").disabled=true;
+    const left=Math.max(0,(store.get("invAt",0)+5)-store.get("lvCount",0));
+    $("invNote").textContent= left? `✅ Davet kodu kaydedildi. ${left} bölüm daha geç, 10 💎 senin!` : "✅ Davet ödülünü aldın!"; }
+  else { $("invIn").disabled=false; $("invGo").disabled=false; $("invNote").textContent="Seni davet edenin kodunu yaz, 5 bölüm geçince 10 💎 senin!"; } }
+function openInv(){ renderInv(); $("ovInv").classList.remove("hidden"); const c=myCode(); $("invMy").style.cssText=c?"":"font-size:20px;letter-spacing:0"; if(!c){ $("invMy").textContent="Bağlanıyor…"; setTimeout(()=>{ if(!$("ovInv").classList.contains("hidden")&&myCode()) openInv(); },2500); } checkInvites(); }
+$("hInv").onclick=openInv; $("invClose").onclick=()=>$("ovInv").classList.add("hidden");
+$("invShare").onclick=()=>{ const c=myCode(); if(!c){ toast("Online bağlantı bekleniyor, birazdan tekrar dene"); return; }
+  shareText(`Bulmaca Çarkı'nı oynuyorum, sen de gel! 🎡\nHarfleri kaydır, bulmacayı çöz, birlikte düello yapalım.\n\n🎁 Davet kodum: ${c}\nOyunu indir, kodu 🤝 Davet bölümüne yaz; 5 bölüm geçince ikimize de 10 💎!\n\n${DL_LINK}?d=${c}`); };
+$("invIn").addEventListener("input",()=>{ $("invIn").value=$("invIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6); });
+$("invGo").onclick=async()=>{ const code=$("invIn").value.trim().toUpperCase(); if(store.get("invBy","")) return;
+  if(code.length!==6){ toast("Kod 6 haneli olmalı"); return; }
+  if(!(D.uid&&window.firebase)){ toast("Online bağlantı bekleniyor, birazdan tekrar dene"); return; }
+  if(code===myCode()){ toast("Bu senin kendi kodun 🙂"); return; }
+  $("invGo").disabled=true;
+  try{ const uid=(await firebase.database().ref("codes/"+code).get()).val(); if(!uid){ toast("Bu koda ait oyuncu bulunamadı"); $("invGo").disabled=false; return; }
+    store.set("invBy",uid); store.set("invCode",code); store.set("invAt",store.get("lvCount",0)); store.set("invOk",0);
+    try{ saveProfile(); }catch(e){} try{ if(!isFriend(uid)) sendFrReq(uid,""); }catch(e){}
+    toast("✅ Davet kodu kaydedildi! 5 bölüm geç, 10 💎 kazan"); renderInv(); }
+  catch(e){ toast("Kod kontrol edilemedi, tekrar dene"); $("invGo").disabled=false; } };
+function invProgress(c){ if(!store.get("invBy","")||store.get("invOk",0)) return; if(c<store.get("invAt",0)+5) return;
+  store.set("invOk",1); setGems(gems+INV_GEM); try{ saveProfile(); }catch(e){}
+  setTimeout(()=>toast(`🤝 Davet ödülü: +${INV_GEM} 💎 kazandın!`),1800); }
+async function checkInvites(){ try{ if(!(D.uid&&window.firebase)) return;
+    const sn=await firebase.database().ref("profiles").orderByChild("invBy").equalTo(D.uid).get(); const v=sn.val()||{};
+    const ids=Object.keys(v); store.set("invN",ids.length);
+    const cl=store.get("invClaimed",[])||[]; let add=0, names=[];
+    ids.forEach(id=>{ if(v[id]&&v[id].invOk&&!cl.includes(id)&&cl.length<INV_MAX){ cl.push(id); add++; names.push(cleanName(v[id].name||"Arkadaşın")); } });
+    if(add){ store.set("invClaimed",cl); setGems(gems+add*INV_GEM); try{ showPrize({t:"gem",n:add*INV_GEM},`🤝 ${names.slice(0,2).join(", ")}${names.length>2?" ve diğerleri":""} davetinle oyuna katıldı!`); }catch(e){ toast(`🤝 Davet ödülü: +${add*INV_GEM} 💎`); } }
+    if(!$("ovInv").classList.contains("hidden")) renderInv(); }catch(e){} }
+setTimeout(()=>checkInvites(),9000); setInterval(()=>{ if(!document.hidden) checkInvites(); },10*60*1000);
+// ===== Başlangıç paketi (48 saat, yeni oyunculara) =====
+const OFFER_MS=48*3600e3;
+function offerActive(){ const t=store.get("offerT",0); return !!t&&!noAds&&!store.get("offerUsed",0)&&Date.now()-t<OFFER_MS; }
+function offerLeft(){ const ms=Math.max(0,store.get("offerT",0)+OFFER_MS-Date.now()); const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4); return {ms,h,m}; }
+function renderOffer(){ const on=offerActive(); $("hOffer").classList.toggle("hidden",!on); if(!on) return;
+  const l=offerLeft(); $("hOfferT").textContent= l.h>0 ? `Paket · ${l.h} sa` : `Paket · ${l.m} dk`; $("offTime").textContent=`⏳ Teklifin bitmesine ${l.h} saat ${l.m} dakika kaldı`;
+  try{ const pr=NAT.native&&NAT.price&&NAT.price("noads"); $("offBuy").textContent=`Satın Al · ${pr||"199,99 ₺"}`; }catch(e){} }
+function openOffer(){ if(!offerActive()) return; renderOffer(); $("ovOffer").classList.remove("hidden"); }
+function offerBonus(){ if(!offerActive()) return; store.set("offerUsed",1); setGems(gems+30); $("ovOffer").classList.add("hidden"); renderOffer(); setTimeout(()=>toast("⭐ Başlangıç paketi: +30 💎 hediye!"),1200); }
+$("hOffer").onclick=openOffer; $("offClose").onclick=()=>$("ovOffer").classList.add("hidden");
+$("offBuy").onclick=()=>{ if(noAds){ $("ovOffer").classList.add("hidden"); return; }
+  if(NAT.native){ NAT.buy("noads"); return; }
+  offerBonus(); noAds=true; store.set("noAds",1); renderNoAds(); toast("Deneme: ⭐ paket alındı (ödeme alınmadı)"); };
+renderOffer(); setInterval(renderOffer,60000);
+// ===== Kış: ana ekranda hafif kar (Aralık–Şubat) =====
+function snowIn(el,n){ if(!el||el.dataset.on) return; el.dataset.on=1; let h=""; for(let i=0;i<n;i++){ const sz=5+Math.random()*6, d=9+Math.random()*9, dl=-Math.random()*d; h+=`<i style="left:${Math.random()*100}%;font-size:${sz}px;animation-duration:${d}s;animation-delay:${dl}s">❄</i>`; } el.innerHTML=h; }
+const winterOn=()=>{ const m=new Date().getMonth(); return m===11||m===0||m===1; };
+function renderEvtBtn(){ const on=winterOn(); $("homeSnow").classList.toggle("hidden",!on); if(on) snowIn($("homeSnow"),12); }
+renderEvtBtn();
+// ===== Günlük Bulmaca =====
+const dpzDoneToday=()=>store.get("dpzDone","")===todayKey();
+function renderDpzBtn(){ try{ $("hDpz").classList.toggle("has",!dpzDoneToday()); }catch(e){} }
+function openDpz(){ const dn=dpzDoneToday(), t=new Date();
+  $("dpzDate").textContent=t.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
+  if(dn){ const m=new Date(t); m.setHours(24,0,0,0); const left=Math.max(0,m-t), h=Math.floor(left/36e5), mi=Math.floor(left%36e5/6e4);
+    $("dpzSt").innerHTML=`✅ Bugünkü bulmacayı çözdün!<br>Yeni bulmaca <b>${h} saat ${mi} dakika</b> sonra.`; $("dpzGo").classList.add("hidden"); }
+  else { $("dpzSt").textContent="Bugünkü bulmacayı çöz, ödülü kap!"; $("dpzGo").classList.remove("hidden"); }
+  $("ovDpz").classList.remove("hidden"); }
+function startDaily(){ const k=todayKey();
+  if(store.get("dpzDay","")!==k){ ["daily_prog_0","daily_done_0","daily_hintUsed_0","daily_lv","daily_unlocked"].forEach(x=>{ try{ localStorage.removeItem("bc_"+x); }catch(e){} }); store.set("dpzDay",k); }
+  $("ovDpz").classList.add("hidden"); hideHome(); setPack("daily"); }
+function leaveDaily(){ const p=dpzPrev&&dpzPrev!=="daily"&&PACKS[dpzPrev]?dpzPrev:"main"; setPack(p); }
+function dailyWin(){
+  if(dpzDoneToday()||replay){ $("winTitle").textContent="Bugünkü bulmacayı zaten çözdün 🎉"; $("winRew").style.display="none"; $("winCoins").textContent=0; }
+  else { store.set("dpzDone",todayKey()); addCoins(100); setGems(gems+1); store.set("dpzCount",store.get("dpzCount",0)+1);
+    $("winTitle").textContent="🧩 Günlük Bulmaca tamam!"; $("winRew").style.display=""; $("winCoins").textContent=100; }
+  $("winLevel").textContent="Yarın yeni bulmaca seni bekliyor!";
+  $("winNext").textContent= $("winRew").style.display==="none" ? "" : "💎 +1 elmas da hesabına eklendi";
+  $("winDbl").classList.add("hidden"); $("btnNext").textContent="🏠 Ana Sayfa";
+  const sp=[...document.querySelectorAll("#winStars span")]; sp.forEach(x=>x.classList.remove("on"));
+  sp.forEach((x,k)=>setTimeout(()=>{ x.classList.add("on"); beep([[700+k*200,.12]]); },450+k*380));
+  confetti($("winConf"),40); store.set("daily_done_0",true); renderDpzBtn();
+  $("ovWin").classList.remove("hidden"); }
+$("hDpz").onclick=openDpz; $("dpzGo").onclick=startDaily; $("dpzClose").onclick=()=>$("ovDpz").classList.add("hidden");
+renderDpzBtn();
+// ===== Günlük giriş serisi (7 gün) =====
+const DS_REW=[{t:"coin",n:50},{t:"coin",n:75},{t:"coin",n:100},{t:"gem",n:1},{t:"coin",n:150},{t:"gem",n:2},{t:"gem",n:5}];
+const dayKeyOf=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function dsState(){ const today=todayKey(), y=new Date(); y.setDate(y.getDate()-1); const yk=dayKeyOf(y);
+  const last=store.get("dsLast",""), d=store.get("dsDay",0);
+  if(last===today) return {claimed:true, day:d};
+  return {claimed:false, day: last===yk ? (d%7)+1 : 1}; }
+function dsGive(r,mult){ const n=r.n*mult; if(r.t==="coin") addCoins(n); else setGems(gems+n); return n; }
+function renderStreak(){ const st=dsState(), cur=st.day;
+  $("dsSub").textContent= st.claimed ? `Bugünkü ödülünü aldın · Seri: ${cur}. gün 🔥` : (cur===1 ? "Bugün serinin 1. günü!" : `Harika! Serin devam ediyor: ${cur}. gün 🔥`);
+  $("dsGrid").innerHTML=DS_REW.map((r,i)=>{ const k=i+1, cls=(k===7?" big":"")+(k<cur||(st.claimed&&k===cur)?" done":"")+(!st.claimed&&k===cur?" today":"");
+    return `<div class="dscell${cls}"><div class="dn">${k}. Gün</div><div class="di">${r.t==="coin"?"🪙":"💎"}</div><div class="dv">${r.t==="coin"?"+":"+"}${r.n}</div></div>`; }).join("");
+  $("dsDbl").classList.toggle("hidden",st.claimed); $("dsTake").textContent= st.claimed?"Kapat":"🎁 Ödülü al"; }
+function openStreak(){ renderStreak(); $("ovStreak").classList.remove("hidden"); }
+function dsClaim(mult){ const st=dsState(); if(st.claimed) return; const r=DS_REW[st.day-1];
+  store.set("dsLast",todayKey()); store.set("dsDay",st.day); const n=dsGive(r,mult);
+  renderStreak(); try{ SFX.win(); }catch(e){}
+  setTimeout(()=>{ $("ovStreak").classList.add("hidden"); const f=D.afterStreak; D.afterStreak=null; try{ D.afterPrize=f; showPrize({t:r.t,n},`+${n} ${r.t==="coin"?"🪙 altın":"💎 elmas"} kazandın!`); }catch(e){ D.afterPrize=null; toast(`+${n} ${r.t==="coin"?"🪙":"💎"}`); f&&setTimeout(f,600); } },500); }
+$("dsTake").onclick=()=>{ if(dsState().claimed){ $("ovStreak").classList.add("hidden"); const f=D.afterStreak; D.afterStreak=null; f&&setTimeout(f,300); return; } dsClaim(1); };
+$("dsDbl").onclick=()=>{ const st=dsState(); if(st.claimed) return; const r=DS_REW[st.day-1];
+  showAd(()=>dsClaim(2), r.t==="coin"?"🪙":"💎", `+${r.n*2} ${r.t==="coin"?"🪙 altın":"💎 elmas"}`); };
+$("dsClose").onclick=()=>{ if(!dsState().claimed) dsClaim(1); else $("dsTake").onclick(); };
+function startPopups(){ if(!dsState().claimed){ D.afterStreak=startPopups2; openStreak(); return; } startPopups2(); }
+function startPopups2(){ const st=spinState(); if(st.free>0 && !store.get("spinShown",0)){ store.set("spinShown",1); openSpin(); } else setTimeout(maybeAskNotif,1500); }
 const hasRealName=()=>{ const n=String(store.get("pname","")||"").trim(); return n.length>=2 && !/^oyuncu\d*$/i.test(n) && !badName(n); };
 setTimeout(async()=>{ try{
   if(!hasRealName()){ // oyunu silip yükleyenlerin ismi sunucudan gelebilir: kısa bir süre bekle
@@ -3774,7 +4001,7 @@ function showPrize(p,msg){ const n=p.n||1;
   // animasyonu yeniden başlat
   ["prizeIcon","prizeAmt"].forEach(id=>{ const el=$(id); el.style.animation="none"; void el.offsetWidth; el.style.animation=""; });
   confetti($("prizeConf"),50); try{ haptic("success"); }catch(e){} }
-$("prizeOk").onclick=()=>$("ovPrize").classList.add("hidden");
+$("prizeOk").onclick=()=>{ $("ovPrize").classList.add("hidden"); const f=D.afterPrize; D.afterPrize=null; f&&setTimeout(f,350); };
 // ===== altın simgesi: iPhone'da 🪙 gri/gümüş görünüyor → altın renkli rozetle değiştir =====
 (function(){ const RX=/🪙/; const skip=n=>{ const p=n.parentNode; return !p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName); };
   function fix(node){ if(node.nodeType===3){ if(!RX.test(node.nodeValue)||skip(node)) return;
