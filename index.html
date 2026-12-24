@@ -2698,14 +2698,14 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="129";
+const APP_VER="130";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
 // ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
-const STORE_VER="1.0.16";
+const STORE_VER="1.0.17";
 const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
 function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
@@ -2988,6 +2988,14 @@ function badName(n){ const t=normName(n); if(!t.trim()) return false;
 const cleanName=n=>{ n=String(n||"").slice(0,16); return badName(n)?"Oyuncu":(n||"Oyuncu"); };
 function nameOk(){ const n=$("dName").value.trim(); if(n && badName(n)){ toast("🚫 Bu isim uygun değil. Argo veya küfür içeren isimler yasak."); $("dName").value=""; $("dName").focus(); setAv($("dAvatar"),"",myPh()); return false; } return true; }
 const myName=()=>{ const n=($("dName").value.trim()||"Oyuncu").slice(0,16); return badName(n)?"Oyuncu":n; };
+// İsim tekliği: yeni seçilen isim başka bir oyuncuda varsa alınamaz (eski aynı isimler kalır)
+const nmKey=n=>String(n||"").toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
+async function nameTaken(n){ const k=nmKey(n); if(!k) return false;
+  for(let i=0;i<24&&!(D.uid&&window.firebase&&firebase.apps&&firebase.apps.length);i++) await new Promise(r=>setTimeout(r,250));
+  try{ if(!window.firebase||!firebase.apps||!firebase.apps.length) return false;
+    const s=await Promise.race([firebase.database().ref("profiles").get(), new Promise((_,r)=>setTimeout(()=>r("to"),7000))]);
+    let t=false; s.forEach(c=>{ if(c.key!==D.uid){ const v=c.val(); if(v&&nmKey(v.name)===k) t=true; } }); return t;
+  }catch(e){ return false; } }
 const initials=n=>(n||"?").trim().slice(0,1).toLocaleUpperCase("tr-TR");
 const okPh=ph=>typeof ph==="string" && ph.length<20000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(ph);
 function setAv(el,name,ph){ if(okPh(ph)){ el.innerHTML=""; const im=new Image(); im.src=ph; im.alt=""; el.appendChild(im); } else el.textContent=initials(name); }
@@ -3743,8 +3751,9 @@ $("duelBack").onclick=()=>{
     D.quick=false; D.retries=0; leaveDuel(); dShow("dLobby"); try{ renderStats(); renderLives(); }catch(e){} return; }
   leaveDuel(); $("duel").classList.add("hidden"); showHome(); };
 document.querySelectorAll(".dtabs button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".dtabs button").forEach(x=>x.classList.toggle("on",x===b)); $("dTabPlay").classList.toggle("hidden",b.dataset.tab!=="play"); $("dTabRank").classList.toggle("hidden",b.dataset.tab!=="rank"); if(b.dataset.tab==="rank") loadRank(); });
-$("dName").addEventListener("change",saveProfile);
-$("dName").addEventListener("change",()=>{ if(nameOk()) saveProfile(); });
+$("dName").addEventListener("change",async()=>{ if(!nameOk()) return; const v=$("dName").value.trim(); const prev=store.get("pname","");
+  if(v && nmKey(v)!==nmKey(prev) && await nameTaken(v)){ toast("🙅 \""+v+"\" ismini başka bir oyuncu kullanıyor. Farklı bir isim seç."); $("dName").value=prev; setAv($("dAvatar"),prev,myPh()); return; }
+  saveProfile(); });
 $("dName").addEventListener("input",()=>{ setAv($("dAvatar"),$("dName").value,myPh()); });
 $("dAvatar").onclick=()=>$("dPhoto").click();
 // ---------- +18 fotoğraf kontrolü (NSFWJS, cihazda çalışır; fotoğraf hiçbir yere gönderilmez) ----------
@@ -3903,7 +3912,9 @@ function nmCheck(show){ const v=$("nmInput").value.trim(); $("nmCnt").textConten
 $("nmInput").addEventListener("input",()=>nmCheck(true));
 $("nmInput").addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("nmGo").click(); });
 function openNameAsk(){ $("nmInput").value=""; nmCheck(false); $("ovName").classList.remove("hidden"); setTimeout(()=>{ try{$("nmInput").focus();}catch(e){} },300); }
-$("nmGo").onclick=()=>{ if(!nmCheck(true)) return; const v=$("nmInput").value.trim().slice(0,16); store.set("pname",v); try{ $("dName").value=v; }catch(e){} try{ saveProfile(); }catch(e){} try{ crowdPut(true); }catch(e){} $("ovName").classList.add("hidden"); toast("👋 Hoş geldin "+v+"!"); const nx=D.nmAfter; D.nmAfter=null; if(nx) setTimeout(nx,700); };
+$("nmGo").onclick=async()=>{ if(!nmCheck(true)) return; const v=$("nmInput").value.trim().slice(0,16);
+  if(D.nmBusy) return; D.nmBusy=1; $("nmGo").disabled=true; $("nmGo").textContent="Kontrol ediliyor…"; const tk=await nameTaken(v); D.nmBusy=0; $("nmGo").textContent="Başla";
+  if(tk){ $("nmErr").textContent="Bu isim alınmış, başka bir isim yaz"; $("nmInput").classList.add("err"); $("nmGo").disabled=true; return; } $("nmGo").disabled=false; store.set("pname",v); try{ $("dName").value=v; }catch(e){} try{ saveProfile(); }catch(e){} try{ crowdPut(true); }catch(e){} $("ovName").classList.add("hidden"); toast("👋 Hoş geldin "+v+"!"); const nx=D.nmAfter; D.nmAfter=null; if(nx) setTimeout(nx,700); };
 window.openNameAsk=openNameAsk;
 function openSpin(){ spinState(); drawSpin(); $("spinRes").textContent=""; renderSpin(); $("ovSpin").classList.remove("hidden"); }
 function doSpin(dir){ if(spinning) return; const st=spinState(); if(st.free<=0) return;
