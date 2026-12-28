@@ -57,6 +57,42 @@
   #wheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .L{position:absolute;width:22%;height:22%;margin:-11% 0 0 -11%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,8vw,34px);font-weight:800;color:#1b262c;pointer-events:none;transition:background .1s}
   .L.on{background:var(--acc);color:#fff}
+
+  /* Hediye sandığı (her 10 bölümde) */
+  #ovChest{background:radial-gradient(circle at 50% 40%,#5b2fa0,#1a0f3a 72%);flex-direction:column;justify-content:flex-start;overflow:hidden;user-select:none}
+  #ovChest .cbar{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex;gap:6px;z-index:8}
+  #ovChest .cct{background:#0008;border:1px solid #ffffff30;border-radius:20px;padding:5px 10px;font-weight:900;font-size:15px;color:#fff;transition:transform .15s}
+  #ovChest .cct.bump{transform:scale(1.3);background:#ffd16655}
+  #ovChest h2{margin:calc(70px + env(safe-area-inset-top)) 0 4px;font-size:30px;color:#ffd166;text-shadow:0 3px 0 #0007}
+  #chSub{font-size:16px;color:#fff;opacity:.9;min-height:22px;text-align:center;padding:0 16px}
+  #chStage{position:relative;width:min(60vw,240px);aspect-ratio:1;margin-top:120px;cursor:pointer}
+  #chStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2}
+  #chOpen{opacity:0}
+  #chRays{pointer-events:none;position:absolute;left:50%;top:48%;width:230%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(#ffd16638 0 8deg,transparent 8deg 16deg);-webkit-mask:radial-gradient(#000 25%,transparent 68%);mask:radial-gradient(#000 25%,transparent 68%);opacity:0;scale:.3;z-index:0}
+  #chGlow{pointer-events:none;position:absolute;left:50%;top:52%;width:90%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff1a8,#ffd16600 68%);opacity:0;z-index:1}
+  #chFlash{position:absolute;inset:0;background:#fff7d0;opacity:0;pointer-events:none;z-index:9}
+  #ovChest.shake #chClosed{animation:chShake .12s linear infinite}
+  #ovChest.charge #chGlow{opacity:.8;transition:opacity 1.2s}
+  @keyframes chShake{0%{transform:rotate(0) translateX(0)}25%{transform:rotate(-3deg) translateX(-4px)}75%{transform:rotate(3deg) translateX(4px)}100%{transform:rotate(0)}}
+  #ovChest.opened #chClosed{opacity:0}
+  #ovChest.opened #chOpen{opacity:1;animation:chPop .5s cubic-bezier(.2,1.6,.4,1)}
+  #ovChest.opened #chRays{opacity:1;scale:1;transition:scale .6s,opacity .6s;animation:chSpin 14s linear infinite}
+  #ovChest.opened #chGlow{opacity:1}
+  @keyframes chPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+  @keyframes chSpin{to{rotate:360deg}}
+  #chItems{position:absolute;left:-50%;right:-50%;top:-50%;display:flex;justify-content:center;gap:10px;z-index:4;pointer-events:none}
+  #chItems .it{width:80px;height:94px;background:#1a0f3ad9;border:2px solid #ffffff55;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#fff;opacity:0;transform:translateY(120px) scale(.3)}
+  #chItems .it b{font-size:32px;line-height:38px}#chItems .it small{font-size:12px;font-weight:700;opacity:.85}
+  #chItems .it.rare{border-color:#ffd166;box-shadow:0 0 18px #ffd166aa}
+  #ovChest.opened #chItems .it{animation:chFly .6s cubic-bezier(.2,1.4,.4,1) forwards}
+  #ovChest.opened #chItems .it:nth-child(2){animation-delay:.15s}#ovChest.opened #chItems .it:nth-child(3){animation-delay:.3s}
+  @keyframes chFly{to{opacity:1;transform:none}}
+  #ovChest .cbtn{position:relative;z-index:5;margin-top:34px;width:min(86vw,320px);min-height:54px;border:0;border-radius:18px;font-weight:900;font-size:20px;font-family:inherit;cursor:pointer}
+  #chGo{background:linear-gradient(#ffd166,#f4a300);color:#3a2500;box-shadow:0 6px 0 #a86b00}
+  #chAd{background:#8b5cf6;color:#fff;font-size:17px!important;box-shadow:0 5px 0 #5b33b8;margin-top:14px!important}
+  #ovChest .cfly{position:absolute;z-index:10;font-size:32px;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.8,.6),top .7s cubic-bezier(.3,-.6,.7,1),transform .7s}
+  #ovChest.gone #chStage,#ovChest.gone #chItems{transition:opacity .4s,transform .4s;opacity:0;transform:scale(.7)}
+
   .overlay{position:absolute;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:30}
   .box{background:#fff;color:#1b262c;border-radius:22px;padding:24px;width:86%;text-align:center}
   .box h2{margin:0 0 6px;font-size:30px}
@@ -1270,6 +1306,14 @@
     <div class="note demoOnly">Deneme sürümü: gerçek reklam ve ödeme yok. Mağazalara çıkınca gerçek reklam ve uygulama içi satın alma bağlanacak.</div>
   </div></div>
 
+  <div class="overlay hidden" id="ovChest">
+    <div class="cbar"><span class="cct" id="chC0">🪙 <i>0</i></span><span class="cct" id="chC1">💡 <i>0</i></span><span class="cct" id="chC2">💎 <i>0</i></span></div>
+    <h2>🎁 Hediye Sandığı!</h2><div id="chSub"></div>
+    <div id="chStage"><div id="chRays"></div><div id="chGlow"></div><img id="chClosed" src="img/chest_closed.webp" alt=""><img id="chOpen" src="img/chest_open.webp" alt=""><div id="chItems"></div></div>
+    <button class="cbtn" id="chGo">👆 Sandığa dokun</button>
+    <button class="cbtn hidden" id="chAd">📺 Reklam izle, 2 katı al</button>
+    <div id="chFlash"></div>
+  </div>
   <div class="overlay hidden" id="ovAd"><div class="box" id="adBox">
     <div>Reklam</div>
     <div class="big" id="adCount">5</div>
@@ -2268,17 +2312,18 @@ function win(){ { const c=store.get("lvCount",0)+1; store.set("lvCount",c); if(c
   sp.forEach((x,k)=>{ if(k<st) setTimeout(()=>{ x.classList.add("on"); beep([[700+k*200,.12]]); haptic("light"); },450+k*380); });
   setTimeout(()=>{ try{ applause(); }catch(e){} },450+st*380); confetti($("winConf"),40);
   store.set(K("done_"+lv),true);
+  if((lv+1)%10===0 && !store.get(K("chest_"+lv),false)){ store.set(K("chest_"+lv),true); D.chestDue=1; }
   $("ovWin").classList.remove("hidden");
 }
 
 // ---------- BUTONLAR ----------
 $("btnShuffle").onclick=()=>shuffleLetters();
 $("btnHint").onclick=()=>{
-  if(coins<25){ needFunds("coin",25,"İpucu almak için"); return; }
+  if(freeHints<=0 && coins<25){ needFunds("coin",25,"İpucu almak için"); return; }
   let wi = (selWord>=0 && !L.words[selWord].found) ? selWord : L.words.findIndex(w=>!w.found);
   if(wi<0) return;
   const w=L.words[wi]; const cs=wordCells(w).filter(c=>!cellShown(c.x+","+c.y));
-  if(cs.length){ w.revealed.add(cs[0].k); if(replay) rHints++; else store.set(K("hintUsed_"+lv),store.get(K("hintUsed_"+lv),0)+1); coins-=25; store.set("coins",coins); $("coins").textContent=coins; }
+  if(cs.length){ w.revealed.add(cs[0].k); if(replay) rHints++; else store.set(K("hintUsed_"+lv),store.get(K("hintUsed_"+lv),0)+1); if(freeHints>0){ freeHints--; store.set("fHint",freeHints); hintBtn(); } else { coins-=25; store.set("coins",coins); $("coins").textContent=coins; } }
   selWord=wi;
   if(autoFound()){ SFX.ok(); flash("good",w.w); const next=L.words.findIndex(x=>!x.found); saveProg();
     if(next<0){ refreshGrid(); setQuestion(); setTimeout(win,800); return; }
@@ -2301,11 +2346,57 @@ function winReplay(){
 }
 $("winDbl").onclick=()=>{ const b=$("winDbl"); if(b.disabled) return;
   showAd(()=>{ addCoins(50); $("winCoins").textContent=100; b.classList.add("hidden"); store.set("adDue",0); toast("+50 🪙 daha! Bu bölümden 100 🪙 kazandın"); try{ SFX.win(); }catch(e){} },"🪙","+50 🪙 altın"); };
-$("winClose").onclick=()=>{ if(pack==="daily"){ $("ovWin").classList.add("hidden"); showHome(); return; } $("ovWin").classList.add("hidden"); if(replay){ replay=false; startLevel(lv); } openMap(); };
-$("btnNext").onclick=()=>{ $("ovWin").classList.add("hidden"); if(D.offerPop){ D.offerPop=0; setTimeout(()=>{ try{ if(offerActive()) openOffer(); }catch(e){} },700); } if(pack==="daily"){ showHome(); return; }
+$("winClose").onclick=()=>{ if(D.chestDue&&pack!=="daily"){ D.chestDue=0; $("ovWin").classList.add("hidden"); openChest(()=>$("winClose").onclick()); return; } if(pack==="daily"){ $("ovWin").classList.add("hidden"); showHome(); return; } $("ovWin").classList.add("hidden"); if(replay){ replay=false; startLevel(lv); } openMap(); };
+$("btnNext").onclick=()=>{ if(D.chestDue&&pack!=="daily"){ D.chestDue=0; $("ovWin").classList.add("hidden"); openChest(()=>$("btnNext").onclick()); return; } $("ovWin").classList.add("hidden"); if(D.offerPop){ D.offerPop=0; setTimeout(()=>{ try{ if(offerActive()) openOffer(); }catch(e){} },700); } if(pack==="daily"){ showHome(); return; }
   if(replay){ replay=false; startLevel(lv); openMap(); return; } const n = lv>=LEVELS.length-1 ? 0 : lv+1; if(n===0){ LEVELS.forEach((_,i)=>store.set(K("prog_"+i),null)); }
   // her 3 bölümde bir geçiş reklamı
   startLevel(n); if(store.get("adDue",0)){ store.set("adDue",0); setTimeout(()=>{ try{ showInterstitial(()=>{}); }catch(e){} },350); } };
+
+// ---------- HEDİYE SANDIĞI (her 10 bölümde bir) ----------
+let freeHints=store.get("fHint",0);
+function hintBtn(){ try{ $("btnHint").innerHTML= freeHints>0 ? `💡<small>🎁${freeHints}</small>` : "💡<small>25</small>"; }catch(e){} }
+const CH={ phase:0, rw:[], mult:1, after:null };
+function chTone(f,t0,d,type,v,f2){ if(!soundOn) return; try{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(f,a.currentTime+t0); if(f2) o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+d);
+  g.gain.setValueAtTime(0,a.currentTime+t0); g.gain.linearRampToValueAtTime(v||.2,a.currentTime+t0+.01); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d); o.connect(g).connect(a.destination); o.start(a.currentTime+t0); o.stop(a.currentTime+t0+d+.05); }catch(e){} }
+function chKnock(t0,v,fq){ if(!soundOn) return; try{ const a=AC(), n=a.sampleRate*.06|0, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type="bandpass"; f.frequency.value=fq; f.Q.value=3; const g=a.createGain(); g.gain.value=v; s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime+t0); }catch(e){} }
+const CHS={ shake(){ for(let i=0;i<14;i++) chKnock(i*.1-i*i*.0015,.35+i*.03,500+i*40); chTone(400,0,1.4,"sine",.06,1600); chTone(800,.2,1.2,"triangle",.04,2400); },
+  open(){ chKnock(0,.9,250); chTone(180,0,.35,"sine",.35,60); [523,659,784,1047,1319,1568].forEach((f,i)=>{ chTone(f,.05+i*.07,.9,"triangle",.16); chTone(f*2,.05+i*.07,.6,"sine",.05); }); for(let i=0;i<10;i++) chTone(2000+Math.random()*2500,.45+Math.random()*.6,.25,"sine",.05); },
+  item(i){ chTone([1047,1319,1568][i%3],0,.4,"triangle",.18); chTone([2094,2638,3136][i%3],0,.25,"sine",.05); },
+  coin(){ const f=2200+Math.random()*900; chTone(f,0,.18,"square",.05); chTone(f*1.5,.02,.22,"sine",.07); },
+  done(){ [784,988,1175,1568].forEach((f,i)=>chTone(f,i*.09,.5,"triangle",.15)); } };
+function chDraw(){ $("chItems").innerHTML=CH.rw.map(x=>`<div class="it${x.rare?" rare":""}"><b>${x.ic}</b>+${x.n*CH.mult}<small>${x.t}</small></div>`).join(""); }
+function openChest(after){ const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  CH.phase=0; CH.mult=1; CH.after=after;
+  CH.rw=[{ic:"🪙",n:r(5,15)*10,t:"Altın",k:0},{ic:"💡",n:r(1,2),t:"İpucu",k:1}]; if(Math.random()<.15) CH.rw.push({ic:"💎",n:r(1,2),t:"Elmas",rare:1,k:2});
+  const o=$("ovChest"); o.classList.remove("shake","charge","opened","gone"); $("chItems").innerHTML="";
+  $("chC0").querySelector("i").textContent=coins; $("chC1").querySelector("i").textContent=freeHints; $("chC2").querySelector("i").textContent=gems;
+  $("chSub").textContent=`Tebrikler! ${lv+1}. bölümü tamamladın`; $("chGo").textContent="👆 Sandığa dokun"; $("chGo").classList.remove("hidden"); $("chAd").classList.add("hidden");
+  o.classList.remove("hidden"); }
+function chOpen(){ if(CH.phase) return; CH.phase=1; const o=$("ovChest");
+  $("chGo").classList.add("hidden"); $("chSub").textContent="Açılıyor…"; o.classList.add("shake","charge"); CHS.shake(); haptic("light");
+  // ödüller açılır açılmaz hesaba yazılır (uygulama kapanırsa kaybolmasın)
+  CH.rw.forEach(x=>{ if(x.k===0) addCoins(x.n); else if(x.k===1){ freeHints+=x.n; store.set("fHint",freeHints); hintBtn(); } else setGems(gems+x.n); });
+  setTimeout(()=>{ const f=$("chFlash"); f.style.transition="none"; f.style.opacity=.9; requestAnimationFrame(()=>{ f.style.transition="opacity .5s"; f.style.opacity=0; });
+    o.classList.remove("shake"); CHS.open(); haptic("medium"); chDraw(); o.classList.add("opened"); CH.rw.forEach((_,i)=>setTimeout(()=>CHS.item(i),350+i*150));
+    $("chSub").textContent="Ödüllerin hazır!"; $("chGo").textContent="✅ Topla"; $("chGo").classList.remove("hidden"); $("chAd").classList.remove("hidden"); $("chAd").disabled=false; $("chAd").textContent="📺 Reklam izle, 2 katı al"; CH.phase=2; },1400); }
+function chCount(k,add){ const c=$("chC"+k), i=c.querySelector("i"), a=+i.textContent, b=a+add, t0=performance.now(); c.classList.add("bump"); setTimeout(()=>c.classList.remove("bump"),300);
+  (function step(t){ const p=Math.min(1,(t-t0)/600); i.textContent=Math.round(a+(b-a)*p); if(p<1) requestAnimationFrame(step); })(t0); }
+function chCollect(){ CH.phase=3; const o=$("ovChest"), ob=o.getBoundingClientRect(); $("chGo").classList.add("hidden"); $("chAd").classList.add("hidden");
+  [...document.querySelectorAll("#chItems .it")].forEach((el,i)=>{ const x=CH.rw[i], tg=$("chC"+x.k).getBoundingClientRect(), sr=el.getBoundingClientRect(), n=x.k===0?6:3;
+    for(let j=0;j<n;j++){ const f=document.createElement("div"); f.className="cfly"; f.textContent=x.ic; f.style.left=(sr.left-ob.left+sr.width/2-16+(Math.random()-.5)*30)+"px"; f.style.top=(sr.top-ob.top+10)+"px"; o.appendChild(f);
+      setTimeout(()=>{ f.style.left=(tg.left-ob.left+6)+"px"; f.style.top=(tg.top-ob.top-6)+"px"; f.style.transform="scale(.45)"; },60+i*180+j*70);
+      setTimeout(()=>{ f.remove(); CHS.coin(); if(j===n-1) chCount(x.k,x.n*CH.mult); },820+i*180+j*70); }
+    setTimeout(()=>{ el.style.animation="none"; el.style.transition="opacity .3s,transform .3s"; el.style.opacity=0; el.style.transform="scale(.6)"; },80+i*180); });
+  $("chSub").textContent="Ödüller hesabına eklendi!";
+  setTimeout(()=>{ CHS.done(); o.classList.add("gone"); },1500);
+  setTimeout(()=>{ o.classList.add("hidden"); o.classList.remove("gone","opened","charge"); const a=CH.after; CH.after=null; CH.phase=0; try{ a&&a(); }catch(e){} },2400); }
+$("chStage").onclick=()=>{ if(CH.phase===0) chOpen(); };
+$("chGo").onclick=()=>{ if(CH.phase===0) chOpen(); else if(CH.phase===2) chCollect(); };
+$("chAd").onclick=()=>{ if(CH.phase!==2||$("chAd").disabled) return; $("chAd").disabled=true;
+  showAd(()=>{ CH.mult=2; CH.rw.forEach(x=>{ if(x.k===0) addCoins(x.n); else if(x.k===1){ freeHints+=x.n; store.set("fHint",freeHints); hintBtn(); } else setGems(gems+x.n); });
+    chDraw(); document.querySelectorAll("#chItems .it").forEach(e=>{ e.style.animation="none"; e.style.opacity=1; e.style.transform="none"; }); $("chAd").textContent="✔️ 2 katı alındı"; CHS.done(); store.set("adDue",0); },"🎁","ödüllerin 2 katını"); };
+hintBtn();
 const ZONES=[
  {ad:"Çırak Yolu",emoji:"🌱",alt:"Kolay sorular",img:"orman.jpg",renk:"#2a9d8f",bg:["#1d5e4a","#0f3b30"],deco:["🌳","🌲","🍃","🌼","🐦"]},
  {ad:"Kalfa Tepesi",emoji:"🔥",alt:"Orta zorlukta sorular",img:"z_kalfa.jpg",renk:"#f4a261",bg:["#7a4a1e","#4a2a10"],deco:["⛰️","🏜️","🌵","🦅","🔥"]},
@@ -2698,14 +2789,14 @@ function applyScene(i){
 
 // ================= FIREBASE BAĞLANTISI (GitHub Pages / kendi sitemiz) =================
 // ---------- otomatik güncelleme: yeni sürüm yayınlanınca sayfa kendini yeniler ----------
-const APP_VER="130";
+const APP_VER="131";
 (function(){ if(!/github\.io$/.test(location.hostname)) return;
   const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=(v||"").trim();
     if(v && v!==APP_VER){ const u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); } }).catch(()=>{});
   chk(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
 })();
 // ---------- MAĞAZADA YENİ SÜRÜM VAR MI? Varsa "Yeni bölümler geldi" ekranı (her açılışta, güncelleyene kadar) ----------
-const STORE_VER="1.0.17";
+const STORE_VER="1.0.18";
 const verGt=(a,b)=>{ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 function appPlat(){ try{ const C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()?C.getPlatform():"web"; }catch(e){ return "web"; } }
 function storeUrl(){ const p=appPlat(); return p==="android"?"market://details?id=com.bulmacacarki.game":p==="ios"?"itms-apps://itunes.apple.com/app/id"+APPSTORE_ID:"https://apps.apple.com/tr/app/id"+APPSTORE_ID; }
